@@ -42,7 +42,7 @@ export const socials = [
 
 export const hero = {
   // Debajo del nombre: a qué me dedico (el puesto sale de `profile.role`)
-  tagline: 'Hago aplicaciones web y multiplataforma a medida.',
+  tagline: 'Creo aplicaciones web y multiplataforma a medida, de la idea a la puesta en marcha.',
   cta: 'Ver proyectos',
   hintWheel: 'Gira la rueda para avanzar',
   hintTouch: 'Desliza hacia arriba para avanzar',
@@ -59,15 +59,15 @@ export const about = {
   timeline: [
     {
       title: 'Deportista profesional',
-      text: 'Años de competición y entrenamiento diario dentro de un equipo.',
+      text: 'Años de competición y entrenamiento diario. De ahí vienen mi disciplina y mi forma de trabajar en equipo.',
     },
     {
       title: 'Formación en desarrollo',
-      text: 'Aprendí desarrollo web y backend: Angular, FastAPI, Java y bases de datos.',
+      text: 'Me formé en desarrollo web y backend con Angular, FastAPI, Java y bases de datos.',
     },
     {
       title: 'Desarrollador en Zebra Ventures',
-      text: 'Es donde trabajo actualmente.',
+      text: 'Mi etapa actual: formo parte de su equipo de desarrollo de software.',
     },
   ],
   valuesTitle: 'Cómo trabajo',

@@ -143,8 +143,9 @@ import { technologies } from '../../data/site';
     }
   }
 
-  /* Móvil: filas con el logo a la izquierda, nombre y área en una línea, descripción debajo */
-  @media (max-width: 699px) {
+  /* Móvil (y tablet con poca altura): filas con el logo a la izquierda, nombre y área
+     en una línea, descripción debajo */
+  @media (max-width: 699px), (max-width: 1099px) and (max-height: 900px) {
     .stack {
       grid-template-columns: minmax(0, 1fr);
       gap: 0;

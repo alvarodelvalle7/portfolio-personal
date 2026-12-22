@@ -43,8 +43,9 @@ Mientras esté vacío, el formulario abre el programa de correo del visitante co
 - [src/scripts/fullpage.ts](src/scripts/fullpage.ts): Swiper vertical con rueda, teclado (flechas, AvPág/RePág),
   swipe, puntos laterales y menú. La URL cambia con la sección (`#proyectos`) y los giros de rueda
   durante la transición (0,8 s) se ignoran. Con "reducir movimiento" el cambio es instantáneo.
-- En pantallas de menos de 500 px de alto (móvil en horizontal, zoom alto) la web pasa a ser una página
-  normal con scroll, porque ahí el contenido no cabe en una sola pantalla.
+- En pantallas de menos de 500 px de alto (móvil en horizontal, zoom alto), de menos de 540 px en
+  móvil o de menos de 580 px con ancho de tablet, la web pasa a ser una página normal con scroll, porque ahí el contenido no
+  cabe en una sola pantalla. El valor está en [src/scripts/config.ts](src/scripts/config.ts).
 - Cuando algo no cabe en la pantalla se usan pestañas ([src/scripts/tabs.ts](src/scripts/tabs.ts)) o
   carrusel ([src/scripts/carousel.ts](src/scripts/carousel.ts)), nunca scroll.
 - Dentro de `.fullpage__track` (src/pages/index.astro) solo puede haber secciones: los componentes de

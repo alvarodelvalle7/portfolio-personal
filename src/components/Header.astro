@@ -95,8 +95,13 @@ const isHome = variant === 'home';
     inset: 0 0 auto;
     z-index: 50;
     height: var(--header-h);
-    background: color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter: blur(12px);
+    background: var(--bg);
+  }
+
+  /* En pantalla completa nada pasa por debajo de la cabecera: sin fondo propio,
+     se ve el mismo fondo que la sección */
+  :global(.fp) .site-header {
+    background: transparent;
   }
 
   .site-header__inner {

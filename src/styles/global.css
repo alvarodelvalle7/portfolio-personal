@@ -4,6 +4,17 @@
    menú, títulos y botones; Exo 2 para los textos largos, que Orbitron no lee bien.
    ========================================================================= */
 
+/* Orbitron 900 con los contornos solapados fusionados, solo para el texto en contorno:
+   la fuente original tiene piezas superpuestas (R, Q, A…) y el trazo las dibujaba por dentro.
+   Generada desde @fontsource-variable/orbitron con fontTools (instancer, overlap=REMOVE).
+   Licencia OFL en src/assets/fonts/OFL.txt. */
+@font-face {
+  font-family: 'Orbitron Outline';
+  src: url('../assets/fonts/orbitron-900-outline.woff2') format('woff2');
+  font-weight: 900;
+  font-display: swap;
+}
+
 :root {
   --font-display: 'Orbitron Variable', 'Arial Black', sans-serif;
   --font-body: 'Exo 2 Variable', system-ui, sans-serif;

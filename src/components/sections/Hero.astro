@@ -1,6 +1,6 @@
 ---
 /**
- * Sección 1 · Inicio: nombre, frase, botón "Ver proyectos" y pista de la rueda.
+ * Sección 1 · Inicio: nombre, a qué me dedico, botón "Ver proyectos" y pista de la rueda.
  * A la derecha, la foto de perfil recortada, fundida con el fondo negro.
  */
 import { Image } from 'astro:assets';
@@ -32,7 +32,10 @@ const contactHash = sections[sections.length - 1].hash;
         <span class="hero__name-outline">{firstName}</span>
         <span>{lastName}</span>
       </h1>
-      <p class="hero__tagline" data-reveal style="--i: 2">{hero.tagline}</p>
+      <p class="hero__tagline" data-reveal style="--i: 2">
+        <strong>{profile.role}.</strong>
+        {hero.tagline}
+      </p>
       <div data-reveal style="--i: 3">
         <a class="btn" href={`#${projectsHash}`}>{hero.cta}</a>
       </div>
@@ -107,16 +110,25 @@ const contactHash = sections[sections.length - 1].hash;
     text-transform: uppercase;
   }
 
+  /* Fuente propia sin contornos solapados (ver @font-face en global.css) */
   .hero__name-outline {
+    font-family: 'Orbitron Outline', var(--font-display);
     color: transparent;
     -webkit-text-stroke: 1.5px var(--ink);
   }
 
   .hero__tagline {
-    max-width: 34ch;
+    max-width: 46ch;
+    text-wrap: balance;
     color: var(--ink-muted);
     font-size: var(--text-lg);
     line-height: 1.5;
+  }
+
+  .hero__tagline strong {
+    display: block;
+    color: var(--ink);
+    font-weight: 600;
   }
 
   /* ---------- Pista para avanzar: rueda en escritorio, swipe en pantallas táctiles ---------- */

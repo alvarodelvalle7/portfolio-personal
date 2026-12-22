@@ -7,15 +7,15 @@
 export const profile = {
   name: 'Alvaro del Valle',
   initials: 'AV',
-  role: 'Desarrollador freelance',
+  role: 'Desarrollador de software',
   // Email público de contacto (pendiente: sustituir por el real).
   email: 'hola@ejemplo.com',
 };
 
 export const seo = {
-  title: 'Alvaro del Valle | Webs y apps para clubes deportivos y entrenadores',
+  title: 'Alvaro del Valle | Desarrollador de software',
   description:
-    'Desarrollador freelance. Creo webs y aplicaciones a medida para clubes deportivos y entrenadores: gestión interna, estadísticas desde vídeo y comunicación con jugadores.',
+    'Desarrollador de software. Hago aplicaciones web y multiplataforma a medida: gestión de clubes deportivos, estadísticas desde vídeo y comunicación con jugadores.',
   locale: 'es_ES',
   ogImage: 'og.png', // dentro de /public
 };
@@ -41,7 +41,8 @@ export const socials = [
 ];
 
 export const hero = {
-  tagline: 'Desarrollo webs y aplicaciones a medida para clubes deportivos y entrenadores.',
+  // Debajo del nombre: a qué me dedico (el puesto sale de `profile.role`)
+  tagline: 'Hago aplicaciones web y multiplataforma a medida.',
   cta: 'Ver proyectos',
   hintWheel: 'Gira la rueda para avanzar',
   hintTouch: 'Desliza hacia arriba para avanzar',
@@ -52,7 +53,7 @@ export const about = {
   photoAlt: 'Retrato de Alvaro del Valle',
   intro: [
     'Durante años fui deportista profesional. Conozco por dentro el día a día de un club: entrenamientos, convocatorias, viajes y todo el trabajo que no se ve.',
-    'Hoy me dedico al desarrollo de software. Trabajo como freelance para que clubes y entrenadores dediquen menos tiempo a la gestión y más al deporte.',
+    'Hoy me dedico al desarrollo de software: hago aplicaciones web y multiplataforma a medida, por ejemplo para que clubes y entrenadores dediquen menos tiempo a la gestión y más al deporte.',
   ],
   timelineTitle: 'Trayectoria',
   timeline: [
@@ -65,13 +66,11 @@ export const about = {
       text: 'Aprendí desarrollo web y backend: Angular, FastAPI, Java y bases de datos.',
     },
     {
-      title: 'Desarrollador freelance',
-      text: 'Ahora creo herramientas a medida para clubes y entrenadores.',
+      title: 'Desarrollador en Zebra Ventures',
+      text: 'Es donde trabajo actualmente.',
     },
   ],
   valuesTitle: 'Cómo trabajo',
-  // Nombres cortos de las pestañas que aparecen en pantallas pequeñas (en móvil no cabe uno largo)
-  tabs: ['Perfil', 'Trayectoria', 'Valores'],
   values: [
     { title: 'Escuchar primero', text: 'Antes de proponer nada, entiendo cómo funciona tu club.' },
     { title: 'Claridad', text: 'Plazos, precios y avances explicados sin tecnicismos.' },
@@ -112,11 +111,12 @@ export const technologies = {
   title: 'Tecnologías',
   intro: 'Las herramientas con las que trabajo a diario.',
   items: [
-    { name: 'Angular', area: 'Frontend', text: 'Webs y paneles de gestión rápidos y fáciles de usar.' },
-    { name: 'FastAPI', area: 'Backend', text: 'APIs en Python para conectar la web con los datos.' },
-    { name: 'Java / Spring Boot', area: 'Backend', text: 'Servicios robustos para proyectos de mayor tamaño.' },
-    { name: 'PostgreSQL', area: 'Datos', text: 'Base de datos fiable para guardar la información del club.' },
-    { name: 'Python', area: 'Datos y vídeo', text: 'Análisis de datos y procesado de vídeo.' },
+    // `icon`: nombre del logo en src/components/TechIcon.astro
+    { name: 'Angular', icon: 'angular', area: 'Frontend', text: 'Webs y paneles de gestión rápidos y fáciles de usar.' },
+    { name: 'FastAPI', icon: 'fastapi', area: 'Backend', text: 'APIs en Python para conectar la web con los datos.' },
+    { name: 'Java / Spring Boot', icon: 'springboot', area: 'Backend', text: 'Servicios robustos para proyectos de mayor tamaño.' },
+    { name: 'PostgreSQL', icon: 'postgresql', area: 'Datos', text: 'Base de datos fiable para guardar la información del club.' },
+    { name: 'Python', icon: 'python', area: 'Datos y vídeo', text: 'Análisis de datos y procesado de vídeo.' },
   ],
 };
 

@@ -26,7 +26,7 @@ No hace falta tocar componentes:
 | Textos de todas las secciones, email, redes, SEO | [src/data/site.ts](src/data/site.ts) |
 | Proyectos (tarjetas del carrusel) | [src/data/projects.ts](src/data/projects.ts) + imagen en `src/assets/projects/` |
 | Foto del inicio | [src/assets/perfil.png](src/assets/perfil.png): recorte con fondo transparente, vertical |
-| Foto de "Sobre mí" | [src/assets/perfil-busto.png](src/assets/perfil-busto.png): busto, proporción 4:5 |
+| Logos de tecnologías | [src/components/TechIcon.astro](src/components/TechIcon.astro) (trazados de [Simple Icons](https://simpleicons.org)); cada tecnología elige el suyo con `icon` en site.ts |
 | Imagen al compartir el enlace (Open Graph) | [public/og.png](public/og.png) (1200 × 630) |
 | Aviso legal y privacidad | [src/pages/aviso-legal.astro](src/pages/aviso-legal.astro) |
 
@@ -55,7 +55,7 @@ Mientras esté vacío, el formulario abre el programa de correo del visitante co
 ```
 src/
 ├── data/          # contenido: textos y proyectos
-├── assets/        # imágenes que Astro optimiza
+├── assets/        # imágenes que Astro optimiza y la fuente del texto en contorno (fonts/)
 ├── components/    # cabecera, puntos, footer, logo… y sections/ con las 7 secciones
 ├── layouts/       # <head> con SEO, Open Graph y fuentes (Orbitron y Exo 2)
 ├── pages/         # index (portada) y aviso-legal

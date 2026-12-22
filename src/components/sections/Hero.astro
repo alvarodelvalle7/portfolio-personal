@@ -1,51 +1,35 @@
 ---
 /**
- * Sección 1 · Inicio: logo, nombre, frase, botón "Ver proyectos" y pista de la rueda.
- * A la derecha, una jugada de pizarra táctica que se dibuja al cargar la página.
+ * Sección 1 · Inicio: nombre, frase, botón "Ver proyectos" y pista de la rueda.
+ * A la derecha, la foto de perfil recortada, fundida con el fondo negro.
  */
-import Logo from '../Logo.astro';
-import { hero, profile, sections } from '../../data/site';
+import { Image } from 'astro:assets';
+import photo from '../../assets/perfil.png';
+import { about, hero, profile, sections } from '../../data/site';
 
 const [firstName, ...rest] = profile.name.split(' ');
 const lastName = rest.join(' ');
 const projectsHash = sections.find((s) => s.hash === 'proyectos')?.hash ?? sections[1].hash;
-
-// ---------- Jugada (coordenadas en un campo de 520 × 340) ----------
-type Pt = [number, number];
-const own: Pt[] = [[96, 250], [196, 96], [318, 232], [420, 118]]; // fichas propias (O)
-const rivals: Pt[] = [[160, 192], [262, 252], [372, 168], [466, 236]]; // rivales (X)
-const passes: { from: Pt; ctrl: Pt; to: Pt }[] = [
-  { from: [108, 236], ctrl: [120, 150], to: [184, 106] },
-  { from: [208, 106], ctrl: [300, 128], to: [312, 216] },
-  { from: [332, 222], ctrl: [400, 210], to: [414, 134] },
-  { from: [432, 122], ctrl: [482, 126], to: [500, 164] },
-];
-
-/** Punta de flecha orientada según la tangente final de la curva. */
-const arrowHead = (ctrl: Pt, to: Pt, len = 13, spread = 0.5) => {
-  const angle = Math.atan2(to[1] - ctrl[1], to[0] - ctrl[0]);
-  const p = (a: number): Pt => [to[0] - len * Math.cos(a), to[1] - len * Math.sin(a)];
-  const [a, b] = [p(angle - spread), p(angle + spread)];
-  return `M${a[0].toFixed(1)} ${a[1].toFixed(1)} L${to[0]} ${to[1]} L${b[0].toFixed(1)} ${b[1].toFixed(1)}`;
-};
-
-const court = [
-  'M12 12H508V328H12Z', // banda y fondo
-  'M260 12V328', // medio campo
-  'M260 122a48 48 0 1 1 0 96a48 48 0 1 1 0-96', // círculo central
-  'M12 112H64V228H12', // área izquierda
-  'M508 112H456V228H508', // área derecha
-];
+const contactHash = sections[sections.length - 1].hash;
 ---
 
 <section class="section hero" data-hash="inicio" aria-labelledby="inicio-title">
   <div class="section__inner hero__inner">
+    <div class="hero__photo" data-reveal style="--i: 0">
+      <Image
+        class="hero__img"
+        src={photo}
+        alt={about.photoAlt}
+        widths={[360, 540, 760]}
+        sizes="(max-width: 899px) 70vw, 40vh"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+
     <div class="hero__text">
-      <div class="hero__logo" data-reveal style="--i: 0">
-        <Logo size={60} />
-      </div>
       <h1 id="inicio-title" class="hero__name" data-reveal style="--i: 1">
-        <span>{firstName}</span>
+        <span class="hero__name-outline">{firstName}</span>
         <span>{lastName}</span>
       </h1>
       <p class="hero__tagline" data-reveal style="--i: 2">{hero.tagline}</p>
@@ -54,124 +38,97 @@ const court = [
       </div>
     </div>
 
-    <div class="hero__play" aria-hidden="true">
-      <svg class="play" viewBox="0 0 520 340" fill="none" stroke-linecap="round" stroke-linejoin="round">
-        {court.map((d, i) => <path class="play__court" d={d} pathLength="1" data-draw style={`--delay: ${0.15 + i * 0.1}s`} />)}
-        {
-          own.map(([x, y], i) => (
-            <circle class="play__own" cx={x} cy={y} r="13" data-pop style={`--delay: ${0.75 + i * 0.08}s`} />
-          ))
-        }
-        {
-          rivals.map(([x, y], i) => (
-            <path
-              class="play__rival"
-              d={`M${x - 10} ${y - 10}L${x + 10} ${y + 10}M${x + 10} ${y - 10}L${x - 10} ${y + 10}`}
-              data-pop
-              style={`--delay: ${0.8 + i * 0.08}s`}
-            />
-          ))
-        }
-        {
-          passes.map((p, i) => (
-            <g>
-              <path
-                class="play__pass"
-                d={`M${p.from[0]} ${p.from[1]}Q${p.ctrl[0]} ${p.ctrl[1]} ${p.to[0]} ${p.to[1]}`}
-                pathLength="1"
-                data-draw
-                style={`--delay: ${1.35 + i * 0.45}s; --dur: 0.42s`}
-              />
-              <path class="play__pass" d={arrowHead(p.ctrl, p.to)} data-fade style={`--delay: ${1.72 + i * 0.45}s`} />
-            </g>
-          ))
-        }
-      </svg>
-    </div>
-
-    <a class="hero__hint" href={`#${sections[1].hash}`}>
-      <svg class="hero__mouse" viewBox="0 0 20 30" width="18" height="27" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+    <a class="hero__hint label" href={`#${sections[1].hash}`}>
+      <svg class="hero__mouse" viewBox="0 0 20 30" width="16" height="24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
         <rect x="1" y="1" width="18" height="28" rx="9"></rect>
         <path class="hero__wheel" d="M10 7v5" stroke-linecap="round"></path>
       </svg>
       <span class="hero__hint-wheel">{hero.hintWheel}</span>
       <span class="hero__hint-touch">{hero.hintTouch}</span>
     </a>
+
+    <a class="hero__contact label" href={`#${contactHash}`}>Contacto</a>
   </div>
 </section>
 
 <style>
   .hero__inner {
     position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-    align-items: center;
-    gap: clamp(1.5rem, 4vw, 4.5rem);
+    justify-content: center;
   }
 
+  /* ---------- Foto ---------- */
+  .hero__photo {
+    position: absolute;
+    top: calc(var(--header-h) + 0.5rem);
+    bottom: 0;
+    right: clamp(var(--dots-space), 9vw, 9rem);
+    aspect-ratio: 758 / 1434;
+    pointer-events: none;
+  }
+
+  /* Halo de luz detrás de la figura: separa la camiseta negra del fondo negro */
+  .hero__photo::before {
+    content: '';
+    position: absolute;
+    inset: -4% -45% 10%;
+    background: radial-gradient(closest-side, rgb(255 255 255 / 0.11), rgb(255 255 255 / 0.03) 60%, transparent);
+  }
+
+  .hero__img {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: bottom;
+    /* La parte baja se funde con el fondo */
+    mask-image: linear-gradient(to bottom, #000 70%, transparent 97%);
+  }
+
+  /* ---------- Texto ---------- */
   .hero__text {
     position: relative;
     z-index: 1;
     display: grid;
     justify-items: start;
-    gap: clamp(1rem, 2.6vh, 1.75rem);
+    gap: clamp(1.1rem, 3vh, 2rem);
+    max-width: 60%;
+    padding-top: 8vh; /* como en la referencia, el bloque queda algo por debajo del centro */
   }
 
-  .hero__logo {
-    color: var(--accent);
-  }
-
-  /* El nombre es el elemento tipográfico protagonista: condensado y grande, como en un marcador */
+  /* El nombre es el protagonista: primera línea solo en contorno, segunda en blanco */
   .hero__name {
     display: grid;
     font-family: var(--font-display);
-    font-size: clamp(4rem, 1.5rem + 10vmin, 9.5rem);
-    font-weight: 800;
-    line-height: 0.84;
-    letter-spacing: -0.01em;
+    font-size: min(clamp(2.25rem, 0.5rem + 5vw, 6rem), 12vh);
+    font-weight: 900;
+    line-height: 1.02;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  .hero__name-outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--ink);
   }
 
   .hero__tagline {
-    max-width: 30ch;
+    max-width: 34ch;
+    color: var(--ink-muted);
     font-size: var(--text-lg);
-    line-height: 1.45;
+    line-height: 1.5;
   }
 
-  .play {
-    width: 100%;
-    height: auto;
-  }
-
-  .play__court {
-    stroke: var(--line);
-    stroke-width: 2.5;
-  }
-
-  .play__own {
-    stroke: var(--accent);
-    stroke-width: 4;
-  }
-
-  .play__rival {
-    stroke: var(--mark);
-    stroke-width: 4;
-  }
-
-  .play__pass {
-    stroke: var(--ink);
-    stroke-width: 3;
-  }
-
-  /* Pista para avanzar: rueda en escritorio, swipe en pantallas táctiles */
+  /* ---------- Pista para avanzar: rueda en escritorio, swipe en pantallas táctiles ---------- */
   .hero__hint {
     position: absolute;
     left: var(--gutter);
-    bottom: clamp(0.75rem, 3.5vh, 2.25rem);
+    bottom: clamp(1rem, 4vh, 2.5rem);
+    z-index: 1;
     display: inline-flex;
     align-items: center;
-    gap: 0.65rem;
+    gap: 0.85rem;
     color: var(--ink-muted);
-    font-size: var(--text-sm);
     text-decoration: none;
   }
 
@@ -198,54 +155,26 @@ const court = [
     display: none;
   }
 
-  /* Animaciones de la jugada: solo al cargar y solo si el usuario no pide reducir movimiento */
+  /* ---------- "Contacto" en vertical, en el borde derecho ---------- */
+  .hero__contact {
+    position: absolute;
+    right: max(var(--gutter), var(--dots-space));
+    bottom: clamp(1rem, 4vh, 2.5rem);
+    z-index: 1;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    color: var(--ink-muted);
+    font-size: 0.75rem;
+    text-decoration: none;
+  }
+
+  .hero__contact:hover {
+    color: var(--ink);
+  }
+
   @media (prefers-reduced-motion: no-preference) {
-    .play [data-draw] {
-      stroke-dasharray: 1;
-      animation: play-draw var(--dur, 0.8s) var(--ease-out) var(--delay, 0s) both;
-    }
-
-    .play [data-pop] {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: play-pop 0.4s var(--ease-out) var(--delay, 0s) both;
-    }
-
-    .play [data-fade] {
-      animation: play-fade 0.15s linear var(--delay, 0s) both;
-    }
-
     .hero__wheel {
       animation: wheel 1.8s ease-in-out infinite;
-    }
-  }
-
-  @keyframes play-draw {
-    from {
-      stroke-dashoffset: 1;
-    }
-    to {
-      stroke-dashoffset: 0;
-    }
-  }
-
-  @keyframes play-pop {
-    from {
-      opacity: 0;
-      transform: scale(0.4);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
-
-  @keyframes play-fade {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
     }
   }
 
@@ -261,17 +190,53 @@ const court = [
     }
   }
 
-  /* Móvil y tablet: la jugada queda de fondo, detrás del texto */
+  /* En pantallas bajas el enlace vertical chocaría con el indicador de secciones */
+  @media (max-height: 699px) {
+    .hero__contact {
+      display: none;
+    }
+  }
+
+  /* ---------- Móvil y tablet: la foto queda de fondo y el texto abajo ---------- */
   @media (max-width: 899px) {
     .hero__inner {
-      grid-template-columns: minmax(0, 1fr);
+      justify-content: flex-end;
+      padding-bottom: clamp(4rem, 11vh, 6rem);
     }
 
-    .hero__play {
+    .hero__photo {
+      top: calc(var(--header-h) + 0.25rem);
+      bottom: 14%;
+      left: 50%;
+      right: auto;
+      translate: -42% 0; /* `translate` y no `transform`: este lo usa la animación de entrada */
+    }
+
+    /* El texto se lee sobre un degradado que oscurece la parte baja de la foto */
+    .hero__inner::after {
+      content: '';
       position: absolute;
-      inset: auto calc(var(--gutter) * -1) clamp(3rem, 9vh, 5rem) 18%;
-      opacity: 0.3;
+      inset: 35% 0 0;
+      background: linear-gradient(to bottom, transparent, rgb(10 10 12 / 0.85) 45%, var(--bg) 70%);
       pointer-events: none;
     }
+
+    .hero__text {
+      max-width: none;
+      padding-top: 0;
+    }
+
+    .hero__name {
+      font-size: clamp(2.1rem, 0.6rem + 7.4vw, 4rem);
+    }
+
+    .hero__contact {
+      display: none;
+    }
+  }
+
+  /* En la vista con scroll (pantallas muy bajas) la foto no puede tapar el texto */
+  :global(html:not(.fp)) .hero__photo {
+    opacity: 0.35;
   }
 </style>

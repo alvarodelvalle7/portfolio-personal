@@ -1,28 +1,27 @@
 ---
 /**
- * Logo AV: una ficha de pizarra táctica (círculo) con el monograma.
- * La pata derecha de la A es la izquierda de la V.
- * Usa currentColor para adaptarse al tema.
+ * Logo AV futurista: letras de corte recto, la A sin vértice (Λ) con medio travesaño
+ * y la V pegada en paralelo, de modo que entre ambas queda una doble diagonal.
+ * Usa currentColor para heredar el color del texto.
  */
 interface Props {
   class?: string;
-  size?: number;
+  /** Ancho en px; el alto es la mitad. */
+  width?: number;
 }
-const { class: className, size = 40 } = Astro.props;
+const { class: className, width = 52 } = Astro.props;
 ---
 
 <svg
   class:list={['logo', className]}
-  width={size}
-  height={size}
-  viewBox="0 0 48 48"
-  fill="none"
-  stroke="currentColor"
-  stroke-linecap="round"
-  stroke-linejoin="round"
+  width={width}
+  height={width / 2}
+  viewBox="2 4 48 24"
+  fill="currentColor"
   aria-hidden="true"
   focusable="false"
 >
-  <circle cx="24" cy="24" r="21.5" stroke-width="2.5"></circle>
-  <path d="M12 34 20 14 28 34 36 14M15.2 26h9.6" stroke-width="3.5"></path>
+  <polygon points="2.83,28 11.83,4 20.17,4 29.17,28 23.83,28 16,7.12 8.17,28"></polygon>
+  <polygon points="22.83,4 28.17,4 36,24.88 43.83,4 49.17,4 40.17,28 31.83,28"></polygon>
+  <rect x="9.5" y="19.2" width="8" height="2.6"></rect>
 </svg>

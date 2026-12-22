@@ -1,6 +1,6 @@
 ---
-import '@fontsource-variable/big-shoulders-display';
-import '@fontsource-variable/atkinson-hyperlegible-next';
+import '@fontsource-variable/orbitron';
+import '@fontsource-variable/exo-2';
 import '../styles/global.css';
 import { profile, seo } from '../data/site';
 import { STATIC_MODE_QUERY } from '../scripts/config';
@@ -29,8 +29,7 @@ const ogImage = new URL(url(seo.ogImage), Astro.site);
     <meta name="author" content={profile.name} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
-    <meta name="theme-color" content="#f4f6f7" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#18271f" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#0a0a0c" />
 
     <!-- Open Graph: vista previa al compartir el enlace -->
     <meta property="og:type" content="website" />
@@ -47,20 +46,10 @@ const ogImage = new URL(url(seo.ogImage), Astro.site);
 
     <!--
       Se ejecuta antes de pintar la página para evitar parpadeos:
-      1) aplica el tema guardado (o el del sistema);
-      2) activa el modo de una sola pantalla si la ventana tiene altura suficiente.
+      activa el modo de una sola pantalla si la ventana tiene altura suficiente.
     -->
     <script is:inline define:vars={{ fullpage, STATIC_MODE_QUERY }}>
-      const root = document.documentElement;
-      let theme = null;
-      try {
-        theme = localStorage.getItem('theme');
-      } catch (e) {}
-      if (theme !== 'light' && theme !== 'dark') {
-        theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      }
-      root.dataset.theme = theme;
-      if (fullpage && !matchMedia(STATIC_MODE_QUERY).matches) root.classList.add('fp');
+      if (fullpage && !matchMedia(STATIC_MODE_QUERY).matches) document.documentElement.classList.add('fp');
     </script>
   </head>
   <body>

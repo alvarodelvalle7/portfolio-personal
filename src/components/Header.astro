@@ -1,11 +1,12 @@
 ---
 /**
- * Cabecera fija (RF2): logo, menú a cada sección y cambio de tema.
- * Tiene fondo propio para que el contenido nunca se lea por debajo.
+ * Cabecera fija (RF2) al estilo del header de referencia:
+ * logo a la izquierda, menú en mayúsculas espaciadas y redes a la derecha.
+ * Tiene fondo propio para que nada se lea por debajo (por ejemplo la foto del inicio).
  * En la página de aviso legal (variant="page") solo muestra "Volver al inicio".
  */
 import Logo from './Logo.astro';
-import ThemeToggle from './ThemeToggle.astro';
+import SocialIcons from './SocialIcons.astro';
 import { profile, sections } from '../data/site';
 import { url } from '../utils/url';
 
@@ -19,16 +20,15 @@ const isHome = variant === 'home';
 <header class="site-header">
   <div class="site-header__inner">
     <a class="site-header__brand" href={isHome ? `#${sections[0].hash}` : url()}>
-      <Logo size={38} />
-      <span class="site-header__name">{profile.name}</span>
-      <span class="sr-only">, ir al inicio</span>
+      <Logo width={52} />
+      <span class="sr-only">{profile.name}, ir al inicio</span>
     </a>
 
     {
       isHome ? (
         <nav class="site-nav" aria-label="Secciones" data-site-nav>
           <button
-            class="site-nav__toggle"
+            class="site-nav__toggle label"
             type="button"
             aria-expanded="false"
             aria-controls="site-nav-list"
@@ -48,13 +48,13 @@ const isHome = variant === 'home';
           </ul>
         </nav>
       ) : (
-        <a class="site-header__back" href={url()}>
+        <a class="site-header__back label" href={url()}>
           Volver al inicio
         </a>
       )
     }
 
-    <ThemeToggle />
+    <SocialIcons class="site-header__socials" />
   </div>
 </header>
 
@@ -95,9 +95,8 @@ const isHome = variant === 'home';
     inset: 0 0 auto;
     z-index: 50;
     height: var(--header-h);
-    background: color-mix(in srgb, var(--board) 92%, transparent);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--line);
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(12px);
   }
 
   .site-header__inner {
@@ -107,79 +106,72 @@ const isHome = variant === 'home';
     padding-inline: var(--gutter);
     display: flex;
     align-items: center;
-    gap: 1rem;
+    gap: clamp(1.5rem, 4vw, 4rem);
   }
 
   .site-header__brand {
     display: inline-flex;
-    align-items: center;
-    gap: 0.65rem;
-    margin-right: auto;
     color: var(--ink);
-    text-decoration: none;
-  }
-
-  .site-header__brand :global(.logo) {
-    color: var(--accent);
-  }
-
-  .site-header__name {
-    font-family: var(--font-display);
-    font-size: 1.35rem;
-    font-weight: 700;
-    letter-spacing: 0.01em;
   }
 
   .site-header__back {
-    font-weight: 700;
-    color: var(--accent);
+    color: var(--ink-muted);
+    text-decoration: none;
   }
 
-  /* ---- Menú ---- */
+  .site-header__back:hover {
+    color: var(--ink);
+  }
+
+  .site-header :global(.site-header__socials) {
+    margin-left: auto;
+    margin-right: -0.6rem;
+  }
+
+  /* ---- Menú: mayúsculas pequeñas y espaciadas, como en la referencia ---- */
   .site-nav__list {
     display: flex;
-    gap: clamp(0.75rem, 1.6vw, 1.5rem);
+    gap: clamp(1.25rem, 2.6vw, 2.75rem);
   }
 
   .site-nav__link {
     position: relative;
     display: block;
-    padding-block: 0.4rem;
+    padding-block: 0.5rem;
     color: var(--ink-muted);
-    font-size: var(--text-sm);
+    font-family: var(--font-display);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    letter-spacing: var(--tracking);
+    text-transform: uppercase;
     text-decoration: none;
+    transition: color 150ms;
   }
 
-  .site-nav__link:hover {
-    color: var(--ink);
-  }
-
-  /* La sección activa se subraya como un trazo de rotulador */
+  .site-nav__link:hover,
   .site-nav__link[aria-current='true'] {
     color: var(--ink);
-    font-weight: 700;
   }
 
+  /* Sección activa: raya fina bajo el texto */
   .site-nav__link[aria-current='true']::after {
     content: '';
     position: absolute;
     left: 0;
-    right: 0;
+    width: 1.25rem;
     bottom: 0;
-    height: 3px;
-    border-radius: 2px;
-    background: var(--accent);
+    height: 2px;
+    background: var(--ink);
   }
 
   .site-nav__toggle {
     display: none;
     align-items: center;
-    gap: 0.55rem;
-    padding: 0.45rem 0.9rem;
-    border: 1.5px solid var(--line);
-    border-radius: 999px;
+    gap: 0.7rem;
+    padding: 0.7rem 0;
+    border: 0;
     background: transparent;
-    font-weight: 700;
+    color: var(--ink);
     cursor: pointer;
   }
 
@@ -187,9 +179,8 @@ const isHome = variant === 'home';
   .site-nav__bars::before,
   .site-nav__bars::after {
     display: block;
-    width: 1rem;
+    width: 1.1rem;
     height: 2px;
-    border-radius: 1px;
     background: currentColor;
   }
 
@@ -210,10 +201,15 @@ const isHome = variant === 'home';
 
   .site-nav__bars::after {
     top: 5px;
+    width: 0.7rem;
   }
 
   /* Móvil y tablet: menú desplegable */
-  @media (max-width: 1023px) {
+  @media (max-width: 1099px) {
+    .site-nav {
+      order: 3;
+    }
+
     .site-nav__toggle {
       display: inline-flex;
     }
@@ -226,8 +222,8 @@ const isHome = variant === 'home';
       right: 0;
       flex-direction: column;
       gap: 0;
-      padding: 0.5rem var(--gutter) 1rem;
-      background: var(--board);
+      padding: 0.75rem var(--gutter) 1.5rem;
+      background: var(--bg);
       border-bottom: 1px solid var(--line);
     }
 
@@ -236,22 +232,16 @@ const isHome = variant === 'home';
     }
 
     .site-nav__link {
-      padding-block: 0.6rem;
-      font-family: var(--font-display);
-      font-size: 1.6rem;
-      font-weight: 700;
+      padding-block: 0.85rem;
+      font-size: 0.875rem;
     }
 
     .site-nav__link[aria-current='true']::after {
-      right: auto;
-      width: 2.5rem;
-      bottom: 0.35rem;
+      bottom: 0.45rem;
     }
-  }
 
-  @media (max-width: 479px) {
-    .site-header__name {
-      display: none;
+    .site-header :global(.site-header__socials) {
+      margin-right: 0;
     }
   }
 </style>

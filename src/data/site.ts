@@ -70,6 +70,8 @@ export const about = {
     },
   ],
   valuesTitle: 'Cómo trabajo',
+  // Nombres cortos de las pestañas que aparecen en pantallas pequeñas (en móvil no cabe uno largo)
+  tabs: ['Perfil', 'Trayectoria', 'Valores'],
   values: [
     { title: 'Escuchar primero', text: 'Antes de proponer nada, entiendo cómo funciona tu club.' },
     { title: 'Claridad', text: 'Plazos, precios y avances explicados sin tecnicismos.' },

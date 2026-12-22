@@ -4,7 +4,7 @@
  * En pantallas pequeñas o bajas se convierte en pestañas para que todo quepa sin scroll.
  */
 import { Image } from 'astro:assets';
-import photo from '../../assets/foto.png';
+import photo from '../../assets/perfil-busto.png';
 import { about } from '../../data/site';
 ---
 
@@ -13,15 +13,13 @@ import { about } from '../../data/site';
     <h2 id="sobre-mi-title" class="heading" data-reveal style="--i: 0">{about.title}</h2>
 
     <div class="tabs__list" data-tabs-list hidden data-reveal style="--i: 1">
-      <button class="tabs__tab" type="button" data-tab>Presentación</button>
-      <button class="tabs__tab" type="button" data-tab>{about.timelineTitle}</button>
-      <button class="tabs__tab" type="button" data-tab>{about.valuesTitle}</button>
+      {about.tabs.map((label) => <button class="tabs__tab" type="button" data-tab>{label}</button>)}
     </div>
 
     <div class="about__grid">
       <div class="about__intro" data-tab-panel>
         <div class="about__photo" data-reveal style="--i: 1">
-          <Image src={photo} alt={about.photoAlt} widths={[160, 320, 480]} sizes="(max-width: 899px) 6rem, 15rem" />
+          <Image src={photo} alt={about.photoAlt} widths={[240, 480, 630]} sizes="(max-width: 899px) 9rem, 15rem" />
         </div>
         <div class="about__text" data-reveal style="--i: 2">
           {about.intro.map((p) => <p>{p}</p>)}
@@ -66,7 +64,7 @@ import { about } from '../../data/site';
     grid-template-areas:
       'photo text text'
       'photo timeline values';
-    gap: clamp(1.25rem, 3vh, 2rem) clamp(1.5rem, 3.5vw, 3.5rem);
+    gap: clamp(1.25rem, 3.5vh, 2.5rem) clamp(1.5rem, 3.5vw, 3.5rem);
     align-items: start;
   }
 
@@ -75,8 +73,18 @@ import { about } from '../../data/site';
     display: contents;
   }
 
+  /* Retrato recortado (cabeza y hombros) dentro de un marco con esquinas, estilo visor */
   .about__photo {
+    --corner: 1rem;
     grid-area: photo;
+    position: relative;
+    padding: 0.6rem;
+    background:
+      linear-gradient(var(--ink), var(--ink)) top left / var(--corner) 1px,
+      linear-gradient(var(--ink), var(--ink)) top left / 1px var(--corner),
+      linear-gradient(var(--ink), var(--ink)) bottom right / var(--corner) 1px,
+      linear-gradient(var(--ink), var(--ink)) bottom right / 1px var(--corner);
+    background-repeat: no-repeat;
   }
 
   .about__photo :global(img) {
@@ -84,8 +92,7 @@ import { about } from '../../data/site';
     height: auto;
     aspect-ratio: 4 / 5;
     object-fit: cover;
-    border-radius: 6px;
-    border: 2px solid var(--line);
+    background: radial-gradient(90% 70% at 50% 35%, #26262b, var(--surface));
   }
 
   .about__text {
@@ -94,12 +101,12 @@ import { about } from '../../data/site';
     gap: 0.75rem;
     max-width: 62ch;
     font-size: var(--text-lg);
-    line-height: 1.5;
+    line-height: 1.55;
   }
 
   .about__block {
     display: grid;
-    gap: 0.9rem;
+    gap: 1rem;
     align-content: start;
   }
 
@@ -111,14 +118,31 @@ import { about } from '../../data/site';
     grid-area: values;
   }
 
-  /* Trayectoria: fichas unidas por una línea, de la más antigua a la actual */
+  .about__block .subheading {
+    color: var(--ink-muted);
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking);
+  }
+
+  .timeline__title,
+  .values__title {
+    font-family: var(--font-display);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* Trayectoria: rombos unidos por una línea, de la etapa más antigua a la actual */
   .timeline {
     display: grid;
-    gap: 0.9rem;
+    gap: 1rem;
   }
 
   .timeline__item {
     position: relative;
+    display: grid;
+    gap: 0.2rem;
     padding-left: 1.75rem;
     font-size: var(--text-sm);
   }
@@ -126,43 +150,52 @@ import { about } from '../../data/site';
   .timeline__item::before {
     content: '';
     position: absolute;
-    left: 0;
+    left: 0.1rem;
     top: 0.3rem;
-    width: 0.85rem;
-    height: 0.85rem;
-    border: 3px solid var(--accent);
-    border-radius: 50%;
+    width: 0.55rem;
+    height: 0.55rem;
+    border: 1px solid var(--ink);
+    transform: rotate(45deg);
   }
 
   .timeline__item:last-child::before {
-    background: var(--accent);
+    background: var(--ink);
   }
 
   .timeline__item:not(:last-child)::after {
     content: '';
     position: absolute;
-    left: calc(0.425rem - 1px);
-    top: 1.35rem;
-    bottom: -0.75rem;
-    width: 2px;
-    background: var(--line);
+    left: calc(0.375rem - 0.5px);
+    top: 1.15rem;
+    bottom: -0.85rem;
+    width: 1px;
+    background: var(--line-strong);
   }
 
-  .timeline__title,
-  .values__title {
-    font-weight: 700;
-    font-size: var(--text-base);
-  }
-
+  /* Valores: cada uno con la ✕ de la referencia */
   .values {
     display: grid;
-    gap: 0.9rem;
+    gap: 1rem;
     font-size: var(--text-sm);
   }
 
   .values li {
-    padding-left: 0.9rem;
-    border-left: 3px solid var(--mark);
+    position: relative;
+    display: grid;
+    gap: 0.2rem;
+    padding-left: 1.75rem;
+  }
+
+  .values li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.2rem;
+    width: 0.75rem;
+    height: 0.75rem;
+    background:
+      linear-gradient(45deg, transparent calc(50% - 1px), var(--ink) 0 calc(50% + 1px), transparent 0),
+      linear-gradient(-45deg, transparent calc(50% - 1px), var(--ink) 0 calc(50% + 1px), transparent 0);
   }
 
   /* ---- Con pestañas activas (ver src/scripts/tabs.ts) ---- */
@@ -172,16 +205,16 @@ import { about } from '../../data/site';
 
   :global(.tabs--on) .about__intro {
     display: flex;
-    gap: 1.25rem;
+    gap: 1.5rem;
     align-items: flex-start;
   }
 
   :global(.tabs--on) .about__photo {
     flex: none;
-    width: clamp(5.5rem, 22vw, 9rem);
+    width: clamp(6rem, 22vw, 10rem);
   }
 
-  :global(.tabs--on) .about__block :global(.subheading) {
+  :global(.tabs--on) .about__block .subheading {
     display: none; /* el nombre ya está en la pestaña */
   }
 
@@ -196,9 +229,11 @@ import { about } from '../../data/site';
     }
 
     :global(.tabs--on) .about__photo {
+      --corner: 0.75rem;
       float: left;
-      width: 5rem;
-      margin: 0.3rem 1rem 0.5rem 0;
+      width: 5.5rem;
+      padding: 0.4rem;
+      margin: 0.2rem 1rem 0.5rem 0;
     }
 
     .about__text {

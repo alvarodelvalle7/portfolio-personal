@@ -25,7 +25,8 @@ No hace falta tocar componentes:
 |---|---|
 | Textos de todas las secciones, email, redes, SEO | [src/data/site.ts](src/data/site.ts) |
 | Proyectos (tarjetas del carrusel) | [src/data/projects.ts](src/data/projects.ts) + imagen en `src/assets/projects/` |
-| Foto de "Sobre mí" | sustituir [src/assets/foto.png](src/assets/foto.png) (vertical, 4:5) |
+| Foto del inicio | [src/assets/perfil.png](src/assets/perfil.png): recorte con fondo transparente, vertical |
+| Foto de "Sobre mí" | [src/assets/perfil-busto.png](src/assets/perfil-busto.png): busto, proporción 4:5 |
 | Imagen al compartir el enlace (Open Graph) | [public/og.png](public/og.png) (1200 × 630) |
 | Aviso legal y privacidad | [src/pages/aviso-legal.astro](src/pages/aviso-legal.astro) |
 
@@ -56,7 +57,7 @@ src/
 ├── data/          # contenido: textos y proyectos
 ├── assets/        # imágenes que Astro optimiza
 ├── components/    # cabecera, puntos, footer, logo… y sections/ con las 7 secciones
-├── layouts/       # <head> con SEO, Open Graph y tema claro/oscuro
+├── layouts/       # <head> con SEO, Open Graph y fuentes (Orbitron y Exo 2)
 ├── pages/         # index (portada) y aviso-legal
 ├── scripts/       # navegación, pestañas, carrusel y formulario
 └── styles/        # tokens de color y tipografía, estilos comunes

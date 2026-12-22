@@ -25,7 +25,7 @@ export const projects: Project[] = [
     description: 'Panel para organizar plantillas, cuotas y calendario de un club amateur.',
     image: gestionClub,
     imageAlt: 'Captura del panel de gestión de un club',
-    technologies: ['Angular', 'FastAPI', 'PostgreSQL'],
+    technologies: ['Angular', 'Python / FastAPI', 'PostgreSQL'],
     url: 'https://github.com/alvarodelvalle7',
   },
   {
@@ -33,7 +33,7 @@ export const projects: Project[] = [
     description: 'Extracción de acciones a partir del vídeo de un partido y resumen por jugador.',
     image: estadisticasVideo,
     imageAlt: 'Gráficas de estadísticas de un partido',
-    technologies: ['Python', 'FastAPI'],
+    technologies: ['Python / FastAPI'],
     url: 'https://github.com/alvarodelvalle7',
   },
   {
@@ -49,7 +49,7 @@ export const projects: Project[] = [
     description: 'Instrucciones para que un asistente de IA prepare sesiones a partir de los datos del equipo.',
     image: agentSkill,
     imageAlt: 'Esquema de una sesión de entrenamiento generada',
-    technologies: ['Python'],
+    technologies: ['Claude'],
     url: 'https://github.com/alvarodelvalle7',
   },
 ];

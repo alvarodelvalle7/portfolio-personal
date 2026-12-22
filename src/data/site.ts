@@ -113,10 +113,10 @@ export const technologies = {
   items: [
     // `icon`: nombre del logo en src/components/TechIcon.astro
     { name: 'Angular', icon: 'angular', area: 'Frontend', text: 'Webs y paneles de gestión rápidos y fáciles de usar.' },
-    { name: 'FastAPI', icon: 'fastapi', area: 'Backend', text: 'APIs en Python para conectar la web con los datos.' },
+    { name: 'Python / FastAPI', icon: 'fastapi', area: 'Backend', text: 'APIs en Python para conectar la web con los datos.' },
     { name: 'Java / Spring Boot', icon: 'springboot', area: 'Backend', text: 'Servicios robustos para proyectos de mayor tamaño.' },
     { name: 'PostgreSQL', icon: 'postgresql', area: 'Datos', text: 'Base de datos fiable para guardar tu información.' },
-    { name: 'Python', icon: 'python', area: 'Datos y vídeo', text: 'Análisis de datos y procesado de vídeo.' },
+    { name: 'Claude', icon: 'claude', area: 'IA', text: 'Agent skills y asistentes de IA para tus procesos.' },
   ],
 };
 

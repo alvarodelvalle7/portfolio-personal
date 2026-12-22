@@ -1,0 +1,28 @@
+---
+/**
+ * Logo AV: una ficha de pizarra táctica (círculo) con el monograma.
+ * La pata derecha de la A es la izquierda de la V.
+ * Usa currentColor para adaptarse al tema.
+ */
+interface Props {
+  class?: string;
+  size?: number;
+}
+const { class: className, size = 40 } = Astro.props;
+---
+
+<svg
+  class:list={['logo', className]}
+  width={size}
+  height={size}
+  viewBox="0 0 48 48"
+  fill="none"
+  stroke="currentColor"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+>
+  <circle cx="24" cy="24" r="21.5" stroke-width="2.5"></circle>
+  <path d="M12 34 20 14 28 34 36 14M15.2 26h9.6" stroke-width="3.5"></path>
+</svg>

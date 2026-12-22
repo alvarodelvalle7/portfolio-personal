@@ -1,0 +1,41 @@
+---
+/** Enlaces a redes sociales (RF5). Se abren en otra pestaña. */
+import { socials } from '../data/site';
+
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<ul class:list={['socials', className]}>
+  {
+    socials.map((s) => (
+      <li>
+        <a href={s.url} target="_blank" rel="noopener noreferrer me">
+          {s.label}
+          <span class="sr-only">(se abre en una pestaña nueva)</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.25rem;
+  }
+
+  .socials a {
+    font-weight: 700;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+    text-decoration-color: var(--line);
+  }
+
+  .socials a:hover {
+    text-decoration-color: var(--accent);
+  }
+</style>

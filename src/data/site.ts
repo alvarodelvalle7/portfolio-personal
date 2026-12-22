@@ -1,0 +1,161 @@
+/**
+ * Todo el texto de la web vive aquí (y los proyectos en `projects.ts`).
+ * Para cambiar información no hace falta tocar componentes: edita este archivo.
+ * Los valores entre [corchetes] o marcados como "pendiente" son provisionales.
+ */
+
+export const profile = {
+  name: 'Alvaro del Valle',
+  initials: 'AV',
+  role: 'Desarrollador freelance',
+  // Email público de contacto (pendiente: sustituir por el real).
+  email: 'hola@ejemplo.com',
+};
+
+export const seo = {
+  title: 'Alvaro del Valle | Webs y apps para clubes deportivos y entrenadores',
+  description:
+    'Desarrollador freelance. Creo webs y aplicaciones a medida para clubes deportivos y entrenadores: gestión interna, estadísticas desde vídeo y comunicación con jugadores.',
+  locale: 'es_ES',
+  ogImage: 'og.png', // dentro de /public
+};
+
+/** Orden de las secciones. `hash` es lo que aparece en la URL (#proyectos). */
+export const sections = [
+  { hash: 'inicio', label: 'Inicio' },
+  { hash: 'sobre-mi', label: 'Sobre mí' },
+  { hash: 'servicios', label: 'Servicios' },
+  { hash: 'proyectos', label: 'Proyectos' },
+  { hash: 'tecnologias', label: 'Tecnologías' },
+  { hash: 'proceso', label: 'Proceso' },
+  { hash: 'contacto', label: 'Contacto' },
+] as const;
+
+export type SectionHash = (typeof sections)[number]['hash'];
+
+/** Redes sociales (pendiente: poner las URL de tus perfiles). */
+export const socials = [
+  { label: 'LinkedIn', url: 'https://www.linkedin.com/' },
+  { label: 'GitHub', url: 'https://github.com/alvarodelvalle7' },
+  { label: 'Instagram', url: 'https://www.instagram.com/' },
+];
+
+export const hero = {
+  tagline: 'Desarrollo webs y aplicaciones a medida para clubes deportivos y entrenadores.',
+  cta: 'Ver proyectos',
+  hintWheel: 'Gira la rueda para avanzar',
+  hintTouch: 'Desliza hacia arriba para avanzar',
+};
+
+export const about = {
+  title: 'Sobre mí',
+  photoAlt: 'Retrato de Alvaro del Valle',
+  intro: [
+    'Durante años fui deportista profesional. Conozco por dentro el día a día de un club: entrenamientos, convocatorias, viajes y todo el trabajo que no se ve.',
+    'Hoy me dedico al desarrollo de software. Trabajo como freelance para que clubes y entrenadores dediquen menos tiempo a la gestión y más al deporte.',
+  ],
+  timelineTitle: 'Trayectoria',
+  timeline: [
+    {
+      title: 'Deportista profesional',
+      text: 'Años de competición y entrenamiento diario dentro de un equipo.',
+    },
+    {
+      title: 'Formación en desarrollo',
+      text: 'Aprendí desarrollo web y backend: Angular, FastAPI, Java y bases de datos.',
+    },
+    {
+      title: 'Desarrollador freelance',
+      text: 'Ahora creo herramientas a medida para clubes y entrenadores.',
+    },
+  ],
+  valuesTitle: 'Cómo trabajo',
+  values: [
+    { title: 'Escuchar primero', text: 'Antes de proponer nada, entiendo cómo funciona tu club.' },
+    { title: 'Claridad', text: 'Plazos, precios y avances explicados sin tecnicismos.' },
+    { title: 'Constancia', text: 'La disciplina del deporte aplicada a cada entrega.' },
+  ],
+};
+
+export const services = {
+  title: 'Servicios',
+  intro: 'Herramientas pensadas para el día a día de un club.',
+  items: [
+    {
+      title: 'Gestión interna de clubes',
+      text: 'Plantillas, cuotas, calendarios y convocatorias en un solo sitio, en lugar de hojas de cálculo sueltas.',
+    },
+    {
+      title: 'Estadísticas desde vídeo',
+      text: 'Datos de partidos y entrenamientos sacados del vídeo, para analizar el rendimiento con números.',
+    },
+    {
+      title: 'Comunicación con jugadores',
+      text: 'Avisos y convocatorias que llegan a cada jugador, familia o miembro del cuerpo técnico.',
+    },
+    {
+      title: 'Agent skills',
+      text: 'Instrucciones y herramientas para que asistentes de IA trabajen con los datos y procesos de tu club.',
+    },
+  ],
+};
+
+export const projectsSection = {
+  title: 'Proyectos',
+  intro: 'Algunos trabajos. Cada uno se abre en su propia web.',
+  linkLabel: 'Ver proyecto',
+};
+
+export const technologies = {
+  title: 'Tecnologías',
+  intro: 'Las herramientas con las que trabajo a diario.',
+  items: [
+    { name: 'Angular', area: 'Frontend', text: 'Webs y paneles de gestión rápidos y fáciles de usar.' },
+    { name: 'FastAPI', area: 'Backend', text: 'APIs en Python para conectar la web con los datos.' },
+    { name: 'Java / Spring Boot', area: 'Backend', text: 'Servicios robustos para proyectos de mayor tamaño.' },
+    { name: 'PostgreSQL', area: 'Datos', text: 'Base de datos fiable para guardar la información del club.' },
+    { name: 'Python', area: 'Datos y vídeo', text: 'Análisis de datos y procesado de vídeo.' },
+  ],
+};
+
+export const process = {
+  title: 'Proceso de trabajo',
+  intro: 'Cuatro pasos, de la primera reunión a la entrega.',
+  steps: [
+    { title: 'Reunión', text: 'Hablamos de tu club, de lo que necesitas y de cómo trabajáis hoy.' },
+    { title: 'Propuesta', text: 'Te envío una propuesta con alcance, plazos y presupuesto cerrados.' },
+    { title: 'Desarrollo', text: 'Construyo la solución y te enseño avances cada poco tiempo.' },
+    { title: 'Entrega y soporte', text: 'La pongo en marcha, te explico cómo usarla y sigo disponible para ajustes.' },
+  ],
+};
+
+export const contact = {
+  title: 'Contacto',
+  intro: '¿Tienes una idea para tu club? Cuéntamela y te responderé lo antes posible.',
+  /**
+   * Dirección a la que se envía el formulario (POST con JSON).
+   * Sirve un servicio externo (p. ej. Formspree) o tu propia API (FastAPI).
+   * Si está vacía, el formulario abre el programa de correo con el mensaje ya escrito.
+   */
+  formEndpoint: '',
+  tabForm: 'Escríbeme',
+  tabOther: 'Otras vías',
+  otherTitle: 'También puedes escribirme a',
+  socialsTitle: 'Redes',
+  privacyNote: 'Solo usaré tus datos para responder a tu mensaje.',
+  submit: 'Enviar mensaje',
+  sending: 'Enviando…',
+  success: 'Mensaje enviado. Gracias, te responderé lo antes posible.',
+  mailtoOpened: 'Se ha abierto tu programa de correo con el mensaje. Solo falta enviarlo.',
+  error: 'No se ha podido enviar el mensaje. Inténtalo de nuevo o escríbeme directamente a',
+  fields: {
+    name: { label: 'Nombre', required: 'Escribe tu nombre.' },
+    email: { label: 'Email', required: 'Escribe tu email.', invalid: 'Escribe un email válido, por ejemplo nombre@club.com.' },
+    message: { label: 'Mensaje', required: 'Escribe tu mensaje.', tooShort: 'El mensaje debe tener al menos 10 caracteres.' },
+  },
+};
+
+export const legal = {
+  title: 'Aviso legal y privacidad',
+  linkLabel: 'Aviso legal',
+};

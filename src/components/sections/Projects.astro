@@ -1,0 +1,173 @@
+---
+/**
+ * Sección 4 · Proyectos (RF3): carrusel de tarjetas con imagen, descripción, tecnologías y enlace.
+ * Cada tarjeta se abre solo mediante su enlace externo, en otra pestaña.
+ * El carrusel evita el scroll cuando hay muchos proyectos.
+ */
+import { Image } from 'astro:assets';
+import CarouselControls from '../CarouselControls.astro';
+import { projects } from '../../data/projects';
+import { projectsSection } from '../../data/site';
+---
+
+<section class="section" data-hash="proyectos" aria-labelledby="proyectos-title">
+  <div class="section__inner">
+    <header class="section__header">
+      <h2 id="proyectos-title" class="heading" data-reveal style="--i: 0">{projectsSection.title}</h2>
+      <p class="lead" data-reveal style="--i: 1">{projectsSection.intro}</p>
+    </header>
+
+    <div class="carousel" data-carousel data-carousel-item="proyecto" data-reveal style="--i: 2">
+      <div class="swiper carousel__viewport">
+        <ul class="swiper-wrapper">
+          {
+            projects.map((project) => (
+              <li class="swiper-slide carousel__slide">
+                <article class="card">
+                  <Image
+                    class="card__image"
+                    src={project.image}
+                    alt={project.imageAlt}
+                    widths={[400, 640, 800]}
+                    sizes="(max-width: 639px) 90vw, (max-width: 1023px) 45vw, 24rem"
+                  />
+                  <div class="card__body">
+                    <h3 class="card__title">
+                      <a class="card__link" href={project.url} target="_blank" rel="noopener noreferrer">
+                        {project.title}
+                        <span class="sr-only">(se abre en una pestaña nueva)</span>
+                      </a>
+                    </h3>
+                    <p class="card__text">{project.description}</p>
+                    <ul class="card__tags" aria-label="Tecnologías">
+                      {project.technologies.map((t) => (
+                        <li>{t}</li>
+                      ))}
+                    </ul>
+                    <span class="card__cta" aria-hidden="true">
+                      {projectsSection.linkLabel}
+                      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 3h7v7M13 3 4 12" />
+                      </svg>
+                    </span>
+                  </div>
+                </article>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <CarouselControls />
+    </div>
+  </div>
+</section>
+
+<style>
+  .carousel__slide {
+    height: auto; /* todas las tarjetas igual de altas */
+  }
+
+  .card {
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1.5px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    transition: border-color 150ms;
+  }
+
+  .card:hover,
+  .card:focus-within {
+    border-color: var(--accent);
+  }
+
+  .card :global(.card__image) {
+    width: 100%;
+    height: clamp(8rem, 26vh, 15rem);
+    object-fit: cover;
+    border-bottom: 1.5px solid var(--line);
+  }
+
+  .card__body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: clamp(0.9rem, 2.2vh, 1.4rem);
+  }
+
+  .card__title {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.05;
+  }
+
+  /* El enlace cubre toda la tarjeta: se puede pulsar en cualquier punto */
+  .card__link {
+    text-decoration: none;
+  }
+
+  .card__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .card__link:focus-visible {
+    outline: none;
+  }
+
+  .card:has(.card__link:focus-visible) {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .card__text {
+    color: var(--ink-muted);
+    font-size: var(--text-sm);
+  }
+
+  .card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .card__tags li {
+    padding: 0.15rem 0.6rem;
+    border: 1.5px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.8125rem;
+  }
+
+  .card__cta {
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* Pantallas bajas (portátiles pequeños): tarjetas más compactas para que todo quepa */
+  @media (max-height: 760px) {
+    .card :global(.card__image) {
+      height: clamp(6.5rem, 18vh, 9rem);
+    }
+
+    .card__body {
+      gap: 0.4rem;
+      padding: 0.8rem 1rem;
+    }
+
+    .card__title {
+      font-size: 1.4rem;
+    }
+  }
+</style>

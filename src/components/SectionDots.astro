@@ -1,0 +1,124 @@
+---
+/**
+ * Indicador lateral de puntos (RF1): marca la sección activa y permite saltar a otra.
+ * Son enlaces a #seccion: el cambio de sección lo hace la navegación por hash.
+ */
+import { sections } from '../data/site';
+---
+
+<nav class="dots" aria-label="Indicador de secciones">
+  <ol class="dots__list">
+    {
+      sections.map((s, i) => (
+        <li>
+          <a class="dots__link" href={`#${s.hash}`} data-dot={s.hash} aria-current={i === 0 ? 'true' : undefined}>
+            <span class="dots__label">{s.label}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+
+<script>
+  import type { SectionChangeDetail } from '../scripts/fullpage';
+
+  const dots = document.querySelectorAll<HTMLAnchorElement>('[data-dot]');
+  document.addEventListener('section:change', (e) => {
+    const { hash } = (e as CustomEvent<SectionChangeDetail>).detail;
+    dots.forEach((dot) => {
+      if (dot.dataset.dot === hash) dot.setAttribute('aria-current', 'true');
+      else dot.removeAttribute('aria-current');
+    });
+  });
+</script>
+
+<style>
+  .dots {
+    position: fixed;
+    top: 50%;
+    right: clamp(0.25rem, 1.2vw, 1.25rem);
+    z-index: 40;
+    transform: translateY(-50%);
+  }
+
+  /* Sin modo pantalla completa (página con scroll) los puntos no hacen falta */
+  :global(html:not(.fp)) .dots {
+    display: none;
+  }
+
+  .dots__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+
+  .dots__link {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+  }
+
+  /* La ficha: anillo vacío; la activa, rellena como un imán de pizarra */
+  .dots__link::before {
+    content: '';
+    width: 0.7rem;
+    height: 0.7rem;
+    border: 2px solid var(--ink-muted);
+    border-radius: 50%;
+    transition:
+      background-color 200ms,
+      border-color 200ms,
+      transform 200ms;
+  }
+
+  .dots__link:hover::before {
+    border-color: var(--ink);
+  }
+
+  .dots__link[aria-current='true']::before {
+    background: var(--accent);
+    border-color: var(--accent);
+    transform: scale(1.3);
+  }
+
+  /* El nombre aparece al pasar el ratón o con el foco del teclado */
+  .dots__label {
+    position: absolute;
+    right: calc(100% + 0.25rem);
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--board);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateX(0.25rem);
+    pointer-events: none;
+    transition:
+      opacity 150ms,
+      transform 150ms;
+  }
+
+  .dots__link:hover .dots__label,
+  .dots__link:focus-visible .dots__label {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (max-width: 639px) {
+    .dots__link {
+      width: 1.6rem;
+      height: 1.6rem;
+    }
+
+    .dots__link::before {
+      width: 0.55rem;
+      height: 0.55rem;
+    }
+  }
+</style>

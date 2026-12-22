@@ -1,0 +1,77 @@
+/**
+ * Carrusel horizontal (Swiper): proyectos siempre y servicios solo en móvil.
+ * Cuando hay más contenido del que cabe, se pasa con flechas, puntos o arrastrando,
+ * en lugar de hacer scroll (requisito del funcional).
+ *
+ * Marcado: <div class="carousel" data-carousel data-carousel-item="proyecto"
+ *               data-carousel-media="(max-width: 699px)">  ← media opcional
+ *            <div class="swiper carousel__viewport"><ul class="swiper-wrapper">…</ul></div>
+ *            <CarouselControls />
+ *          </div>
+ * Con `data-carousel-media`, el carrusel solo existe mientras se cumple esa media query;
+ * el resto del tiempo el contenido se muestra con su maquetación normal.
+ */
+import Swiper from 'swiper';
+import { A11y, Navigation, Pagination } from 'swiper/modules';
+import 'swiper/css';
+
+export function initCarousel(carousel: HTMLElement): void {
+  const viewport = carousel.querySelector<HTMLElement>('.carousel__viewport');
+  if (!viewport) return;
+  const item = carousel.dataset.carouselItem ?? 'elemento';
+  const items = `${item}s`;
+  const Items = items.charAt(0).toUpperCase() + items.slice(1);
+  const media = carousel.dataset.carouselMedia;
+  const mq = media ? matchMedia(media) : null;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let swiper: Swiper | null = null;
+
+  const create = () => {
+    // La clase va antes de crear Swiper: así mide las tarjetas ya maquetadas como carrusel
+    carousel.classList.add('is-carousel');
+    swiper = new Swiper(viewport, {
+      modules: [Navigation, Pagination, A11y],
+      slidesPerView: 1.08,
+      spaceBetween: 16,
+      speed: reducedMotion.matches ? 0 : 450,
+      grabCursor: true,
+      watchOverflow: true, // si caben todos, se ocultan flechas y puntos
+      breakpoints: {
+        640: { slidesPerView: 2, spaceBetween: 20 },
+        1024: { slidesPerView: 3, spaceBetween: 24 },
+      },
+      navigation: {
+        prevEl: carousel.querySelector<HTMLElement>('[data-carousel-prev]'),
+        nextEl: carousel.querySelector<HTMLElement>('[data-carousel-next]'),
+      },
+      pagination: {
+        el: carousel.querySelector<HTMLElement>('[data-carousel-pagination]'),
+        clickable: true,
+      },
+      a11y: {
+        prevSlideMessage: `${Items} anteriores`,
+        nextSlideMessage: `${Items} siguientes`,
+        firstSlideMessage: `Estás en el primer ${item}`,
+        lastSlideMessage: `Estás en el último ${item}`,
+        paginationBulletMessage: `Ir al ${item} {{index}}`,
+        slideLabelMessage: `${item.charAt(0).toUpperCase() + item.slice(1)} {{index}} de {{slidesLength}}`,
+        containerMessage: `Carrusel de ${items}`,
+      },
+    });
+  };
+
+  const destroy = () => {
+    swiper?.destroy(true, true);
+    swiper = null;
+    carousel.classList.remove('is-carousel');
+  };
+
+  const apply = () => {
+    const wanted = !mq || mq.matches;
+    if (wanted && !swiper) create();
+    if (!wanted && swiper) destroy();
+  };
+
+  mq?.addEventListener('change', apply);
+  apply();
+}

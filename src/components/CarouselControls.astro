@@ -1,0 +1,21 @@
+---
+/**
+ * Flechas y puntos de un carrusel (ver src/scripts/carousel.ts).
+ * Los textos accesibles de los botones los pone Swiper (módulo A11y).
+ * Estilos en global.css, sección "Carrusel".
+ */
+---
+
+<div class="carousel__controls">
+  <button class="carousel__btn" type="button" data-carousel-prev>
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M15 5l-7 7 7 7"></path>
+    </svg>
+  </button>
+  <div class="carousel__pagination" data-carousel-pagination></div>
+  <button class="carousel__btn" type="button" data-carousel-next>
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M9 5l7 7-7 7"></path>
+    </svg>
+  </button>
+</div>

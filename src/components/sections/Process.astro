@@ -1,0 +1,141 @@
+---
+/**
+ * Sección 6 · Proceso de trabajo: 4 pasos en orden, dibujados como fichas unidas por pases.
+ */
+import { process } from '../../data/site';
+---
+
+<section class="section" data-hash="proceso" aria-labelledby="proceso-title">
+  <div class="section__inner">
+    <header class="section__header">
+      <h2 id="proceso-title" class="heading" data-reveal style="--i: 0">{process.title}</h2>
+      <p class="lead" data-reveal style="--i: 1">{process.intro}</p>
+    </header>
+
+    <ol class="steps">
+      {
+        process.steps.map((step, i) => (
+          <li class="step" data-reveal style={`--i: ${i + 2}`}>
+            <span class="step__token" aria-hidden="true">
+              {i + 1}
+            </span>
+            <div class="step__body">
+              <h3 class="subheading">{step.title}</h3>
+              <p class="muted">{step.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1rem, 2.5vw, 2rem);
+  }
+
+  .step {
+    position: relative;
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+  }
+
+  .step__token {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border: 3px solid var(--accent);
+    border-radius: 50%;
+    background: var(--board);
+    color: var(--accent);
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 800;
+  }
+
+  .step:last-child .step__token {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  /* El pase hacia el siguiente paso */
+  .step:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    top: 1.75rem;
+    left: 4.25rem;
+    right: calc(-1 * clamp(1rem, 2.5vw, 2rem) + 0.75rem);
+    height: 0;
+    border-top: 3px dashed var(--line);
+  }
+
+  .step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: calc(1.75rem - 6px);
+    right: calc(-1 * clamp(1rem, 2.5vw, 2rem) + 0.75rem);
+    width: 12px;
+    height: 12px;
+    border-top: 3px solid var(--line);
+    border-right: 3px solid var(--line);
+    transform: rotate(45deg) translate(-1px, 1px);
+  }
+
+  .step__body {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  /* Móvil y tablet: pasos en vertical con la línea a la izquierda */
+  @media (max-width: 899px) {
+    .steps {
+      grid-template-columns: minmax(0, 1fr);
+      gap: clamp(0.75rem, 2.2vh, 1.25rem);
+    }
+
+    .step {
+      grid-template-columns: 2.75rem minmax(0, 1fr);
+      gap: 1rem;
+    }
+
+    .step__token {
+      width: 2.75rem;
+      height: 2.75rem;
+      font-size: 1.35rem;
+    }
+
+    .step:not(:last-child)::before {
+      top: 3rem;
+      bottom: calc(-1 * clamp(0.75rem, 2.2vh, 1.25rem) + 0.25rem);
+      left: calc(1.375rem - 1.5px);
+      right: auto;
+      height: auto;
+      border-top: 0;
+      border-left: 3px dashed var(--line);
+    }
+
+    .step:not(:last-child)::after {
+      display: none;
+    }
+
+    .step__body {
+      gap: 0.2rem;
+    }
+
+    .step__body :global(.subheading) {
+      font-size: 1.4rem;
+    }
+
+    .step__body p {
+      font-size: 0.875rem;
+      line-height: 1.45;
+    }
+  }
+</style>

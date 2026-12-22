@@ -1,0 +1,252 @@
+---
+/**
+ * Sección 7 · Contacto (RF4, RF5): formulario con validación, email, redes y footer.
+ * En móvil, formulario y "otras vías" van en pestañas para que todo quepa.
+ *
+ * Envío (ver src/scripts/contact-form.ts): si `contact.formEndpoint` (src/data/site.ts) tiene una URL, se manda ahí como JSON.
+ * Si está vacío, se abre el programa de correo con el mensaje ya escrito.
+ */
+import Footer from '../Footer.astro';
+import SocialLinks from '../SocialLinks.astro';
+import { contact, profile } from '../../data/site';
+
+const messages = {
+  fields: contact.fields,
+  sending: contact.sending,
+  submit: contact.submit,
+  success: contact.success,
+  mailtoOpened: contact.mailtoOpened,
+  error: contact.error,
+};
+---
+
+<section class="section" data-hash="contacto" aria-labelledby="contacto-title">
+  <div class="section__inner contact" data-tabs data-tabs-media="(max-width: 699px)">
+    <div class="contact__main">
+      <header class="section__header">
+        <h2 id="contacto-title" class="heading" data-reveal style="--i: 0">{contact.title}</h2>
+        <p class="lead" data-reveal style="--i: 1">{contact.intro}</p>
+      </header>
+
+      <div class="tabs__list" data-tabs-list hidden data-reveal style="--i: 2">
+        <button class="tabs__tab" type="button" data-tab>{contact.tabForm}</button>
+        <button class="tabs__tab" type="button" data-tab>{contact.tabOther}</button>
+      </div>
+
+      <div class="contact__grid">
+        <div data-tab-panel data-reveal style="--i: 2">
+          <form
+            class="form"
+            novalidate
+            data-contact-form
+            data-endpoint={contact.formEndpoint}
+            data-email={profile.email}
+            data-messages={JSON.stringify(messages)}
+          >
+            <div class="form__row">
+              <div class="field">
+                <label class="field__label" for="cf-name">{contact.fields.name.label}</label>
+                <input class="field__input" id="cf-name" name="name" type="text" autocomplete="name" required aria-describedby="cf-name-error" />
+                <p class="field__error" id="cf-name-error" hidden></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="cf-email">{contact.fields.email.label}</label>
+                <input class="field__input" id="cf-email" name="email" type="email" autocomplete="email" required aria-describedby="cf-email-error" />
+                <p class="field__error" id="cf-email-error" hidden></p>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field__label" for="cf-message">{contact.fields.message.label}</label>
+              <textarea class="field__input field__input--area" id="cf-message" name="message" rows="4" minlength="10" required aria-describedby="cf-message-error"></textarea>
+              <p class="field__error" id="cf-message-error" hidden></p>
+            </div>
+
+            <!-- Campo trampa contra spam: invisible para personas, los bots suelen rellenarlo -->
+            <div class="form__trap" aria-hidden="true">
+              <label>No rellenes este campo <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+            </div>
+
+            <div class="form__actions">
+              <button class="btn" type="submit" data-submit>{contact.submit}</button>
+              <p class="form__note">{contact.privacyNote}</p>
+            </div>
+            <p class="form__status" role="status" data-form-status></p>
+          </form>
+        </div>
+
+        <div class="contact__other" data-tab-panel data-reveal style="--i: 3">
+          <div class="contact__block">
+            <p class="muted">{contact.otherTitle}</p>
+            <a class="contact__email" href={`mailto:${profile.email}`}>{profile.email}</a>
+          </div>
+          <div class="contact__block">
+            <p class="muted">{contact.socialsTitle}</p>
+            <SocialLinks />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-reveal style="--i: 4">
+      <Footer />
+    </div>
+  </div>
+</section>
+
+
+<style>
+  .contact__main {
+    display: grid;
+    gap: clamp(1rem, 3vh, 2rem);
+    margin-block: auto; /* centra el contenido y deja el footer abajo */
+  }
+
+  .contact__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 4rem);
+    align-items: start;
+  }
+
+  /* ---- Formulario ---- */
+  .form {
+    display: grid;
+    gap: clamp(0.75rem, 2vh, 1.1rem);
+  }
+
+  .form__row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .field {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .field__label {
+    font-weight: 700;
+    font-size: var(--text-sm);
+  }
+
+  .field__input {
+    width: 100%;
+    padding: 0.7rem 0.85rem;
+    border: 1.5px solid var(--line);
+    border-radius: 6px;
+    background: var(--surface);
+    font-size: 1rem;
+  }
+
+  .field__input:hover {
+    border-color: var(--ink-muted);
+  }
+
+  .field__input:focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    outline-offset: 0;
+    border-color: var(--accent);
+  }
+
+  .field__input[aria-invalid='true'] {
+    border-color: var(--mark);
+  }
+
+  .field__input--area {
+    resize: none;
+    height: clamp(5.5rem, 16vh, 8.5rem);
+  }
+
+  .field__error {
+    color: var(--mark);
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+
+  .form__trap {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .form__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+  }
+
+  .form__note {
+    color: var(--ink-muted);
+    font-size: 0.875rem;
+  }
+
+  .form__status:empty {
+    display: none;
+  }
+
+  .form__status {
+    padding: 0.65rem 0.9rem;
+    border-left: 4px solid var(--accent);
+    background: var(--surface);
+    font-weight: 700;
+    font-size: var(--text-sm);
+  }
+
+  .form__status[data-type='error'] {
+    border-left-color: var(--mark);
+  }
+
+  /* ---- Otras vías ---- */
+  .contact__other {
+    display: grid;
+    gap: 1.5rem;
+    align-content: start;
+  }
+
+  .contact__block {
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .contact__email {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 1.2rem + 1.5vmin, 2.25rem);
+    font-weight: 700;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.15em;
+    text-decoration-color: var(--accent);
+  }
+
+  @media (max-width: 899px) {
+    .contact__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 699px) {
+    .field__input--area {
+      height: clamp(4.5rem, 12vh, 8.5rem);
+    }
+
+    .form__note {
+      font-size: 0.8125rem;
+    }
+
+    /* Las redes ya están en la pestaña "Otras vías": el footer se queda en una línea */
+    :global(.tabs--on) :global(.footer__socials) {
+      display: none;
+    }
+  }
+
+  @media (max-width: 339px) {
+    .form__row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

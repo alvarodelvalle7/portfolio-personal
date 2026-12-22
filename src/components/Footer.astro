@@ -1,0 +1,45 @@
+---
+/** Footer: copyright, aviso legal y redes. En la portada va dentro de la sección de contacto. */
+import SocialLinks from './SocialLinks.astro';
+import { legal, profile } from '../data/site';
+import { url } from '../utils/url';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <p>© {year} {profile.name}</p>
+  <a href={url('aviso-legal/')}>{legal.linkLabel}</a>
+  <SocialLinks class="footer__socials" />
+</footer>
+
+<style>
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.75rem;
+    padding-top: clamp(0.75rem, 2vh, 1.25rem);
+    border-top: 1px solid var(--line);
+    color: var(--ink-muted);
+    font-size: 0.875rem;
+  }
+
+  .footer :global(.footer__socials) {
+    margin-left: auto;
+  }
+
+  .footer :global(.footer__socials a) {
+    font-weight: 400;
+  }
+
+  @media (max-width: 599px) {
+    .footer {
+      gap: 0.25rem 1.25rem;
+    }
+
+    .footer :global(.footer__socials) {
+      margin-left: 0;
+    }
+  }
+</style>

@@ -1,0 +1,45 @@
+# Publica la web en GitHub Pages cada vez que se sube código a main.
+# La compilación (`npm run build`) incluye `astro check`, así que un error de tipos frena el despliegue.
+name: Desplegar en GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # permite lanzarlo a mano desde la pestaña Actions
+
+# Permisos mínimos por defecto: solo lectura (W10)
+permissions:
+  contents: read
+
+# Un despliegue a la vez y sin cancelar uno a medias (W3)
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      # Acciones fijadas al SHA del commit (W11); el comentario indica la versión
+      - name: Descargar el código
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Instalar dependencias, comprobar, compilar y preparar la web
+        uses: withastro/action@a8b97df764791eb61fbf3338ef713b0e61ae05c5 # v6.1.4
+        with:
+          node-version: 24
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    # Solo esta tarea necesita permiso para publicar en Pages
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar en GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

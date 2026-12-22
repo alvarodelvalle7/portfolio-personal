@@ -1,0 +1,213 @@
+---
+/**
+ * Sección 2 · Sobre mí: foto, presentación, trayectoria y valores.
+ * En pantallas pequeñas o bajas se convierte en pestañas para que todo quepa sin scroll.
+ */
+import { Image } from 'astro:assets';
+import photo from '../../assets/foto.png';
+import { about } from '../../data/site';
+---
+
+<section class="section about" data-hash="sobre-mi" aria-labelledby="sobre-mi-title">
+  <div class="section__inner" data-tabs data-tabs-media="(max-width: 899px), (max-height: 759px)">
+    <h2 id="sobre-mi-title" class="heading" data-reveal style="--i: 0">{about.title}</h2>
+
+    <div class="tabs__list" data-tabs-list hidden data-reveal style="--i: 1">
+      <button class="tabs__tab" type="button" data-tab>Presentación</button>
+      <button class="tabs__tab" type="button" data-tab>{about.timelineTitle}</button>
+      <button class="tabs__tab" type="button" data-tab>{about.valuesTitle}</button>
+    </div>
+
+    <div class="about__grid">
+      <div class="about__intro" data-tab-panel>
+        <div class="about__photo" data-reveal style="--i: 1">
+          <Image src={photo} alt={about.photoAlt} widths={[160, 320, 480]} sizes="(max-width: 899px) 6rem, 15rem" />
+        </div>
+        <div class="about__text" data-reveal style="--i: 2">
+          {about.intro.map((p) => <p>{p}</p>)}
+        </div>
+      </div>
+
+      <div class="about__block about__block--timeline" data-tab-panel data-reveal style="--i: 3">
+        <h3 class="subheading">{about.timelineTitle}</h3>
+        <ol class="timeline">
+          {
+            about.timeline.map((item) => (
+              <li class="timeline__item">
+                <p class="timeline__title">{item.title}</p>
+                <p class="muted">{item.text}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+
+      <div class="about__block about__block--values" data-tab-panel data-reveal style="--i: 4">
+        <h3 class="subheading">{about.valuesTitle}</h3>
+        <ul class="values">
+          {
+            about.values.map((v) => (
+              <li>
+                <p class="values__title">{v.title}</p>
+                <p class="muted">{v.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about__grid {
+    display: grid;
+    grid-template-columns: minmax(10rem, 15rem) minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      'photo text text'
+      'photo timeline values';
+    gap: clamp(1.25rem, 3vh, 2rem) clamp(1.5rem, 3.5vw, 3.5rem);
+    align-items: start;
+  }
+
+  /* En escritorio la foto y el texto se colocan directamente en la rejilla */
+  .about__intro {
+    display: contents;
+  }
+
+  .about__photo {
+    grid-area: photo;
+  }
+
+  .about__photo :global(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 2px solid var(--line);
+  }
+
+  .about__text {
+    grid-area: text;
+    display: grid;
+    gap: 0.75rem;
+    max-width: 62ch;
+    font-size: var(--text-lg);
+    line-height: 1.5;
+  }
+
+  .about__block {
+    display: grid;
+    gap: 0.9rem;
+    align-content: start;
+  }
+
+  .about__block--timeline {
+    grid-area: timeline;
+  }
+
+  .about__block--values {
+    grid-area: values;
+  }
+
+  /* Trayectoria: fichas unidas por una línea, de la más antigua a la actual */
+  .timeline {
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .timeline__item {
+    position: relative;
+    padding-left: 1.75rem;
+    font-size: var(--text-sm);
+  }
+
+  .timeline__item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.3rem;
+    width: 0.85rem;
+    height: 0.85rem;
+    border: 3px solid var(--accent);
+    border-radius: 50%;
+  }
+
+  .timeline__item:last-child::before {
+    background: var(--accent);
+  }
+
+  .timeline__item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: calc(0.425rem - 1px);
+    top: 1.35rem;
+    bottom: -0.75rem;
+    width: 2px;
+    background: var(--line);
+  }
+
+  .timeline__title,
+  .values__title {
+    font-weight: 700;
+    font-size: var(--text-base);
+  }
+
+  .values {
+    display: grid;
+    gap: 0.9rem;
+    font-size: var(--text-sm);
+  }
+
+  .values li {
+    padding-left: 0.9rem;
+    border-left: 3px solid var(--mark);
+  }
+
+  /* ---- Con pestañas activas (ver src/scripts/tabs.ts) ---- */
+  :global(.tabs--on) .about__grid {
+    display: block;
+  }
+
+  :global(.tabs--on) .about__intro {
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-start;
+  }
+
+  :global(.tabs--on) .about__photo {
+    flex: none;
+    width: clamp(5.5rem, 22vw, 9rem);
+  }
+
+  :global(.tabs--on) .about__block :global(.subheading) {
+    display: none; /* el nombre ya está en la pestaña */
+  }
+
+  :global(.tabs--on) .timeline__item,
+  :global(.tabs--on) .values {
+    font-size: var(--text-base);
+  }
+
+  @media (max-width: 599px) {
+    :global(.tabs--on) .about__intro {
+      display: block;
+    }
+
+    :global(.tabs--on) .about__photo {
+      float: left;
+      width: 5rem;
+      margin: 0.3rem 1rem 0.5rem 0;
+    }
+
+    .about__text {
+      display: block;
+      font-size: var(--text-base);
+    }
+
+    .about__text p + p {
+      margin-top: 0.75rem;
+    }
+  }
+</style>

@@ -1,0 +1,257 @@
+---
+/**
+ * Cabecera fija (RF2): logo, menú a cada sección y cambio de tema.
+ * Tiene fondo propio para que el contenido nunca se lea por debajo.
+ * En la página de aviso legal (variant="page") solo muestra "Volver al inicio".
+ */
+import Logo from './Logo.astro';
+import ThemeToggle from './ThemeToggle.astro';
+import { profile, sections } from '../data/site';
+import { url } from '../utils/url';
+
+interface Props {
+  variant?: 'home' | 'page';
+}
+const { variant = 'home' } = Astro.props;
+const isHome = variant === 'home';
+---
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="site-header__brand" href={isHome ? `#${sections[0].hash}` : url()}>
+      <Logo size={38} />
+      <span class="site-header__name">{profile.name}</span>
+      <span class="sr-only">, ir al inicio</span>
+    </a>
+
+    {
+      isHome ? (
+        <nav class="site-nav" aria-label="Secciones" data-site-nav>
+          <button
+            class="site-nav__toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="site-nav-list"
+            data-nav-toggle
+          >
+            <span class="site-nav__bars" aria-hidden="true" />
+            Menú
+          </button>
+          <ul class="site-nav__list" id="site-nav-list">
+            {sections.map((s) => (
+              <li>
+                <a class="site-nav__link" href={`#${s.hash}`} data-nav-link={s.hash}>
+                  {s.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ) : (
+        <a class="site-header__back" href={url()}>
+          Volver al inicio
+        </a>
+      )
+    }
+
+    <ThemeToggle />
+  </div>
+</header>
+
+<script>
+  import type { SectionChangeDetail } from '../scripts/fullpage';
+
+  const nav = document.querySelector<HTMLElement>('[data-site-nav]');
+  const toggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+  const links = document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]');
+
+  const setOpen = (open: boolean) => {
+    nav?.classList.toggle('is-open', open);
+    toggle?.setAttribute('aria-expanded', String(open));
+  };
+
+  toggle?.addEventListener('click', () => setOpen(!nav?.classList.contains('is-open')));
+  links.forEach((link) => link.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && nav?.classList.contains('is-open')) {
+      setOpen(false);
+      toggle?.focus();
+    }
+  });
+
+  // Marca en el menú la sección visible
+  document.addEventListener('section:change', (e) => {
+    const { hash } = (e as CustomEvent<SectionChangeDetail>).detail;
+    links.forEach((link) => {
+      if (link.dataset.navLink === hash) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+  });
+</script>
+
+<style>
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    height: var(--header-h);
+    background: color-mix(in srgb, var(--board) 92%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .site-header__inner {
+    height: 100%;
+    max-width: calc(var(--max-w) + 2 * var(--gutter));
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .site-header__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-right: auto;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .site-header__brand :global(.logo) {
+    color: var(--accent);
+  }
+
+  .site-header__name {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+
+  .site-header__back {
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  /* ---- Menú ---- */
+  .site-nav__list {
+    display: flex;
+    gap: clamp(0.75rem, 1.6vw, 1.5rem);
+  }
+
+  .site-nav__link {
+    position: relative;
+    display: block;
+    padding-block: 0.4rem;
+    color: var(--ink-muted);
+    font-size: var(--text-sm);
+    text-decoration: none;
+  }
+
+  .site-nav__link:hover {
+    color: var(--ink);
+  }
+
+  /* La sección activa se subraya como un trazo de rotulador */
+  .site-nav__link[aria-current='true'] {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .site-nav__link[aria-current='true']::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--accent);
+  }
+
+  .site-nav__toggle {
+    display: none;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.45rem 0.9rem;
+    border: 1.5px solid var(--line);
+    border-radius: 999px;
+    background: transparent;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .site-nav__bars,
+  .site-nav__bars::before,
+  .site-nav__bars::after {
+    display: block;
+    width: 1rem;
+    height: 2px;
+    border-radius: 1px;
+    background: currentColor;
+  }
+
+  .site-nav__bars {
+    position: relative;
+  }
+
+  .site-nav__bars::before,
+  .site-nav__bars::after {
+    content: '';
+    position: absolute;
+    left: 0;
+  }
+
+  .site-nav__bars::before {
+    top: -5px;
+  }
+
+  .site-nav__bars::after {
+    top: 5px;
+  }
+
+  /* Móvil y tablet: menú desplegable */
+  @media (max-width: 1023px) {
+    .site-nav__toggle {
+      display: inline-flex;
+    }
+
+    .site-nav__list {
+      display: none;
+      position: absolute;
+      top: var(--header-h);
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      gap: 0;
+      padding: 0.5rem var(--gutter) 1rem;
+      background: var(--board);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .site-nav.is-open .site-nav__list {
+      display: flex;
+    }
+
+    .site-nav__link {
+      padding-block: 0.6rem;
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 700;
+    }
+
+    .site-nav__link[aria-current='true']::after {
+      right: auto;
+      width: 2.5rem;
+      bottom: 0.35rem;
+    }
+  }
+
+  @media (max-width: 479px) {
+    .site-header__name {
+      display: none;
+    }
+  }
+</style>

@@ -1,11 +1,24 @@
 ---
 /**
- * Sección 3 · Servicios: 4 servicios.
- * Escritorio: rejilla de 2 × 2 separada por líneas finas, con una marca en el cruce.
- * Móvil: carrusel (no caben los cuatro en una pantalla sin hacer scroll).
+ * Sección 3 · Servicios: 3 servicios, cada uno con un icono sobre el título.
+ * Escritorio: tres columnas separadas por líneas finas.
+ * Tablet: tres filas con el icono a la izquierda.
+ * Móvil: carrusel (no caben los tres en una pantalla sin hacer scroll).
  */
 import CarouselControls from '../CarouselControls.astro';
 import { services } from '../../data/site';
+
+// Iconos de línea en una cuadrícula de 24 × 24 (trazo de 1,5)
+const icons: Record<string, string> = {
+  // Ventana del navegador con código
+  web: '<rect x="2.75" y="4.25" width="18.5" height="15.5" rx="1.5"/><path d="M2.75 8.25h18.5"/><path d="M5.25 6.25h.01M7.25 6.25h.01"/><path d="M10 11.75 7.75 14 10 16.25M14 11.75 16.25 14 14 16.25"/>',
+  // Monitor y móvil: la misma aplicación en varios dispositivos
+  multiplatform:
+    '<rect x="1.75" y="4.25" width="13.5" height="10.5" rx="1"/><path d="M6 19.25h5M8.5 14.75v4.5"/><rect x="16.75" y="7.25" width="5.5" height="12.5" rx="1.25"/><path d="M18.9 17.25h1.2"/>',
+  // Chip con un destello: inteligencia artificial
+  agent:
+    '<rect x="5.75" y="5.75" width="12.5" height="12.5" rx="1.5"/><path d="M9.5 2.75v3M14.5 2.75v3M9.5 18.25v3M14.5 18.25v3M2.75 9.5h3M2.75 14.5h3M18.25 9.5h3M18.25 14.5h3"/><path d="M12 8.6l.95 2.45 2.45.95-2.45.95L12 15.4l-.95-2.45L8.6 12l2.45-.95z"/>',
+};
 ---
 
 <section class="section" data-hash="servicios" aria-labelledby="servicios-title">
@@ -21,6 +34,20 @@ import { services } from '../../data/site';
           {
             services.items.map((item, i) => (
               <li class="swiper-slide services__item" data-reveal style={`--i: ${i + 2}`}>
+                <span class="services__icon">
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="30"
+                    height="30"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    set:html={icons[item.icon]}
+                  ></svg>
+                </span>
                 <h3 class="subheading">{item.title}</h3>
                 <p class="muted">{item.text}</p>
               </li>
@@ -34,78 +61,116 @@ import { services } from '../../data/site';
 </section>
 
 <style>
-  /* ---- Escritorio: rejilla de 2 × 2 ---- */
+  /* ---- Escritorio: tres columnas ----
+     Icono, título y texto usan las filas de la rejilla común (subgrid): aunque un título
+     ocupe más líneas que otro, los textos de las tres columnas empiezan a la misma altura. */
   .services__grid {
-    position: relative;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-auto-rows: 1fr; /* filas iguales: el cruce de líneas queda en el centro */
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 0.9rem;
     height: auto;
+    border-block: 1px solid var(--line-strong);
   }
 
   .services__item {
+    grid-row: span 3;
     display: grid;
-    gap: 0.7rem;
+    grid-template-rows: subgrid;
     align-content: start;
     width: auto;
     height: auto;
-    padding: clamp(1.4rem, 4vh, 2.5rem) clamp(1.6rem, 3vw, 2.75rem);
+    padding: clamp(1.5rem, 5vh, 3rem) clamp(1.25rem, 3vw, 2.75rem);
   }
 
-  /* ✕ sobre cada título, como los puntos destacados de la referencia */
-  .services__item::before {
-    content: '';
-    width: 0.8rem;
-    height: 0.8rem;
-    margin-bottom: 0.35rem;
-    background:
-      linear-gradient(45deg, transparent calc(50% - 1px), var(--ink) 0 calc(50% + 1px), transparent 0),
-      linear-gradient(-45deg, transparent calc(50% - 1px), var(--ink) 0 calc(50% + 1px), transparent 0);
-  }
-
-  .services__item p {
-    max-width: 44ch;
-  }
-
-  /* Líneas de la rejilla */
-  .services__item:nth-child(odd) {
-    border-right: 1px solid var(--line-strong);
+  .services__item:first-child {
     padding-left: 0;
   }
 
-  .services__item:nth-child(-n + 2) {
-    border-bottom: 1px solid var(--line-strong);
+  .services__item:last-child {
+    padding-right: 0;
   }
 
-  /* Marca en el cruce de las líneas */
-  .services__grid::after {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 0.6rem;
-    height: 0.6rem;
-    border: 1px solid var(--ink-muted);
-    background: var(--bg);
-    transform: translate(-50%, -50%) rotate(45deg);
-    pointer-events: none;
+  .services__item + .services__item {
+    border-left: 1px solid var(--line-strong);
   }
 
-  /* ---- Móvil sin JS: lista simple ---- */
-  @media (max-width: 699px) {
+  /* Icono dentro de un marco cuadrado que se enciende al pasar el ratón */
+  .services__icon {
+    display: grid;
+    place-items: center;
+    width: 3.75rem;
+    height: 3.75rem;
+    margin-bottom: clamp(0.5rem, 2vh, 1.25rem);
+    border: 1px solid var(--line-strong);
+    color: var(--ink);
+    transition: border-color 200ms;
+  }
+
+  .services__item:hover .services__icon {
+    border-color: var(--ink);
+  }
+
+  .services__item p {
+    max-width: 40ch;
+  }
+
+  /* ---- Tablet: tres filas, icono a la izquierda ---- */
+  @media (max-width: 1099px) {
     .services__grid {
       grid-template-columns: minmax(0, 1fr);
-      grid-auto-rows: auto;
-    }
-
-    .services__grid::after {
-      display: none;
+      row-gap: 0;
     }
 
     .services__item,
-    .services__item:nth-child(odd) {
+    .services__item:first-child,
+    .services__item:last-child {
+      grid-row: auto;
+      grid-template-columns: 3.75rem minmax(0, 1fr);
+      grid-template-rows: auto auto;
+      column-gap: clamp(1.25rem, 3vw, 2rem);
+      row-gap: 0.4rem;
+      padding: clamp(1rem, 2.8vh, 1.75rem) 0;
+    }
+
+    .services__item + .services__item {
+      border-left: 0;
+      border-top: 1px solid var(--line-strong);
+    }
+
+    .services__icon {
+      grid-row: span 2;
+      margin-bottom: 0;
+    }
+
+    .services__item p {
+      max-width: 60ch;
+    }
+  }
+
+  /* ---- Móvil: icono encima del título (sin JS, lista simple; con JS, carrusel) ---- */
+  @media (max-width: 699px) {
+    .services__grid {
+      border-block: 0;
+    }
+
+    .services__item,
+    .services__item:first-child,
+    .services__item:last-child {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: none;
+      gap: 0.6rem;
       padding: 0.85rem 0;
-      border-right: 0;
+    }
+
+    .services__item + .services__item {
+      border-top: 0;
+    }
+
+    .services__icon {
+      grid-row: auto;
+      width: 3rem;
+      height: 3rem;
+      margin-bottom: 0.25rem;
     }
   }
 
@@ -115,8 +180,8 @@ import { services } from '../../data/site';
   }
 
   :global(.is-carousel) .services__item,
-  :global(.is-carousel) .services__item:nth-child(odd),
-  :global(.is-carousel) .services__item:nth-child(-n + 2) {
+  :global(.is-carousel) .services__item:first-child,
+  :global(.is-carousel) .services__item:last-child {
     height: auto;
     padding: 1.4rem 1.25rem;
     border: 1px solid var(--line-strong);

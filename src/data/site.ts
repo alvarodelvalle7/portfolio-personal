@@ -15,7 +15,7 @@ export const profile = {
 export const seo = {
   title: 'Alvaro del Valle | Desarrollador de software',
   description:
-    'Desarrollador de software. Hago aplicaciones web y multiplataforma a medida: gestión de clubes deportivos, estadísticas desde vídeo y comunicación con jugadores.',
+    'Desarrollador de software. Hago aplicaciones web y multiplataforma a medida, agent skills y herramientas internas para empresas y clubes.',
   locale: 'es_ES',
   ogImage: 'og.png', // dentro de /public
 };
@@ -53,7 +53,7 @@ export const about = {
   photoAlt: 'Retrato de Alvaro del Valle',
   intro: [
     'Durante años fui deportista profesional. Conozco por dentro el día a día de un club: entrenamientos, convocatorias, viajes y todo el trabajo que no se ve.',
-    'Hoy me dedico al desarrollo de software: hago aplicaciones web y multiplataforma a medida, por ejemplo para que clubes y entrenadores dediquen menos tiempo a la gestión y más al deporte.',
+    'Hoy me dedico al desarrollo de software: hago aplicaciones web y multiplataforma a medida, también herramientas internas para empresas y clubes.',
   ],
   timelineTitle: 'Trayectoria',
   timeline: [
@@ -72,7 +72,7 @@ export const about = {
   ],
   valuesTitle: 'Cómo trabajo',
   values: [
-    { title: 'Escuchar primero', text: 'Antes de proponer nada, entiendo cómo funciona tu club.' },
+    { title: 'Escuchar primero', text: 'Antes de proponer nada, entiendo cómo funciona tu empresa o club.' },
     { title: 'Claridad', text: 'Plazos, precios y avances explicados sin tecnicismos.' },
     { title: 'Constancia', text: 'La disciplina del deporte aplicada a cada entrega.' },
   ],
@@ -80,23 +80,23 @@ export const about = {
 
 export const services = {
   title: 'Servicios',
-  intro: 'Herramientas pensadas para el día a día de un club.',
+  intro: 'Software a medida para empresas y clubes.',
+  // `icon`: dibujo que aparece sobre el título (ver src/components/sections/Services.astro)
   items: [
     {
-      title: 'Gestión interna de clubes',
-      text: 'Plantillas, cuotas, calendarios y convocatorias en un solo sitio, en lugar de hojas de cálculo sueltas.',
+      icon: 'web',
+      title: 'Desarrollo de aplicaciones web',
+      text: 'Aplicaciones que se usan desde el navegador, sin instalar nada: herramientas internas para empresas y clubes, paneles de gestión y webs.',
     },
     {
-      title: 'Estadísticas desde vídeo',
-      text: 'Datos de partidos y entrenamientos sacados del vídeo, para analizar el rendimiento con números.',
+      icon: 'multiplatform',
+      title: 'Desarrollo de aplicaciones multiplataforma',
+      text: 'Una sola aplicación para móvil y escritorio, también como herramienta interna para el equipo de tu empresa o club.',
     },
     {
-      title: 'Comunicación con jugadores',
-      text: 'Avisos y convocatorias que llegan a cada jugador, familia o miembro del cuerpo técnico.',
-    },
-    {
+      icon: 'agent',
       title: 'Agent skills',
-      text: 'Instrucciones y herramientas para que asistentes de IA trabajen con los datos y procesos de tu club.',
+      text: 'Instrucciones y herramientas para que asistentes de IA trabajen con los datos y procesos internos de tu empresa o club.',
     },
   ],
 };
@@ -115,7 +115,7 @@ export const technologies = {
     { name: 'Angular', icon: 'angular', area: 'Frontend', text: 'Webs y paneles de gestión rápidos y fáciles de usar.' },
     { name: 'FastAPI', icon: 'fastapi', area: 'Backend', text: 'APIs en Python para conectar la web con los datos.' },
     { name: 'Java / Spring Boot', icon: 'springboot', area: 'Backend', text: 'Servicios robustos para proyectos de mayor tamaño.' },
-    { name: 'PostgreSQL', icon: 'postgresql', area: 'Datos', text: 'Base de datos fiable para guardar la información del club.' },
+    { name: 'PostgreSQL', icon: 'postgresql', area: 'Datos', text: 'Base de datos fiable para guardar tu información.' },
     { name: 'Python', icon: 'python', area: 'Datos y vídeo', text: 'Análisis de datos y procesado de vídeo.' },
   ],
 };
@@ -124,7 +124,7 @@ export const process = {
   title: 'Proceso de trabajo',
   intro: 'Cuatro pasos, de la primera reunión a la entrega.',
   steps: [
-    { title: 'Reunión', text: 'Hablamos de tu club, de lo que necesitas y de cómo trabajáis hoy.' },
+    { title: 'Reunión', text: 'Hablamos de tu empresa o club, de lo que necesitas y de cómo trabajáis hoy.' },
     { title: 'Propuesta', text: 'Te envío una propuesta con alcance, plazos y presupuesto cerrados.' },
     { title: 'Desarrollo', text: 'Construyo la solución y te enseño avances cada poco tiempo.' },
     { title: 'Entrega y soporte', text: 'La pongo en marcha, te explico cómo usarla y sigo disponible para ajustes.' },
@@ -133,7 +133,7 @@ export const process = {
 
 export const contact = {
   title: 'Contacto',
-  intro: '¿Tienes una idea para tu club? Cuéntamela y te responderé lo antes posible.',
+  intro: '¿Tienes una idea o necesitas una herramienta interna? Cuéntamela y te responderé lo antes posible.',
   /**
    * Dirección a la que se envía el formulario (POST con JSON).
    * Sirve un servicio externo (p. ej. Formspree) o tu propia API (FastAPI).
@@ -152,7 +152,7 @@ export const contact = {
   error: 'No se ha podido enviar el mensaje. Inténtalo de nuevo o escríbeme directamente a',
   fields: {
     name: { label: 'Nombre', required: 'Escribe tu nombre.' },
-    email: { label: 'Email', required: 'Escribe tu email.', invalid: 'Escribe un email válido, por ejemplo nombre@club.com.' },
+    email: { label: 'Email', required: 'Escribe tu email.', invalid: 'Escribe un email válido, por ejemplo nombre@empresa.com.' },
     message: { label: 'Mensaje', required: 'Escribe tu mensaje.', tooShort: 'El mensaje debe tener al menos 10 caracteres.' },
   },
 };

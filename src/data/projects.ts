@@ -1,16 +1,17 @@
 import type { ImageMetadata } from 'astro';
 import { toLang } from '../i18n';
-import gestionClub from '../assets/projects/gestion-club.png';
-import estadisticasVideo from '../assets/projects/estadisticas-video.png';
-import convocatorias from '../assets/projects/convocatorias.png';
-import agentSkill from '../assets/projects/agent-skill.png';
+import eplay from '../assets/projects/eplay.jpg';
+import bote from '../assets/projects/bote.jpg';
+import zebra from '../assets/projects/zebra.jpg';
+import seke from '../assets/projects/seke.jpg';
+import pdr from '../assets/projects/pdr.jpg';
 
 /**
  * Proyectos que aparecen en el carrusel.
  * Cada tarjeta se abre solo con su enlace externo (no hay página de detalle).
+ * Sin `url` (repositorio privado, en desarrollo) se muestra la etiqueta "En desarrollo" en vez del botón.
  * Para añadir uno: copia su imagen en src/assets/projects/ e impórtala arriba.
  * Los textos van en español (`es`) e inglés (`en`).
- * Los proyectos actuales son de EJEMPLO: sustitúyelos por los reales.
  */
 interface ProjectText {
   title: string;
@@ -22,9 +23,9 @@ interface ProjectData {
   es: ProjectText;
   en: ProjectText;
   image: ImageMetadata;
-  /** Nombres tal como aparecen en la sección Tecnologías, para mostrar su logo. */
+  /** Nombres de las tecnologías; su logo se elige en Projects.astro. */
   technologies: string[];
-  url: string;
+  url?: string;
 }
 
 export type Project = ProjectText & Omit<ProjectData, 'es' | 'en'>;
@@ -32,63 +33,76 @@ export type Project = ProjectText & Omit<ProjectData, 'es' | 'en'>;
 const projects: ProjectData[] = [
   {
     es: {
-      title: 'Gestión de club (ejemplo)',
-      description: 'Panel para organizar plantillas, cuotas y calendario de un club amateur.',
-      imageAlt: 'Captura del panel de gestión de un club',
+      title: 'EPLAY',
+      description: 'App móvil para entrenadores de balonmano: se sube el vídeo de un partido y genera un PDF con sus estadísticas.',
+      imageAlt: 'Portada de EPLAY',
     },
     en: {
-      title: 'Club management (example)',
-      description: 'Panel to organise squads, fees and the calendar of an amateur club.',
-      imageAlt: 'Screenshot of a club management panel',
+      title: 'EPLAY',
+      description: 'Mobile app for handball coaches: upload a match video and get a PDF with its statistics.',
+      imageAlt: 'EPLAY cover',
     },
-    image: gestionClub,
-    technologies: ['Angular', 'Python / FastAPI', 'PostgreSQL'],
-    url: 'https://github.com/alvarodelvalle7',
+    image: eplay,
+    technologies: ['Kotlin Multiplatform', 'Python / FastAPI', 'PostgreSQL', 'Docker'],
   },
   {
     es: {
-      title: 'Estadísticas de partido (ejemplo)',
-      description: 'Extracción de acciones a partir del vídeo de un partido y resumen por jugador.',
-      imageAlt: 'Gráficas de estadísticas de un partido',
+      title: 'Bote',
+      description: 'Aplicación web para gestionar las multas internas de equipos de balonmano y el bote que se junta con ellas.',
+      imageAlt: 'Portada de Bote',
     },
     en: {
-      title: 'Match statistics (example)',
-      description: 'Extracts actions from match video and summarises them per player.',
-      imageAlt: 'Charts with match statistics',
+      title: 'Bote',
+      description: 'Web app to manage the internal fines of handball teams and the pot they add up to.',
+      imageAlt: 'Bote cover',
     },
-    image: estadisticasVideo,
-    technologies: ['Python / FastAPI'],
-    url: 'https://github.com/alvarodelvalle7',
+    image: bote,
+    technologies: ['Angular', 'Rust', 'PostgreSQL', 'Docker'],
   },
   {
     es: {
-      title: 'Convocatorias (ejemplo)',
-      description: 'Avisos de convocatoria con confirmación de asistencia para jugadores y familias.',
-      imageAlt: 'Lista de convocatoria en un móvil',
+      title: 'Prueba técnica Zebra',
+      description: 'Extrae los datos de facturas en PDF (emisor, líneas e importes) y guarda un historial para consultarlos.',
+      imageAlt: 'Detalle de una factura procesada, con datos de prueba',
     },
     en: {
-      title: 'Squad calls (example)',
-      description: 'Squad call notifications with attendance confirmation for players and families.',
-      imageAlt: 'Squad call list on a phone',
+      title: 'Zebra technical test',
+      description: 'Extracts the data from PDF invoices (issuer, lines and amounts) and keeps a searchable history.',
+      imageAlt: 'Detail of a processed invoice, with test data',
     },
-    image: convocatorias,
-    technologies: ['Angular', 'Java / Spring Boot'],
-    url: 'https://github.com/alvarodelvalle7',
+    image: zebra,
+    technologies: ['Angular', 'Python / FastAPI', 'SQLite'],
+    url: 'https://github.com/alvarodelvalle7/prueba_tecnica_zebra',
   },
   {
     es: {
-      title: 'Agent skill para entrenadores (ejemplo)',
-      description: 'Instrucciones para que un asistente de IA prepare sesiones a partir de los datos del equipo.',
-      imageAlt: 'Esquema de una sesión de entrenamiento generada',
+      title: 'Landing page de Seke',
+      description: 'Web de Black Panther Fitness, un servicio de entrenamiento personal online.',
+      imageAlt: 'Portada de la web de Black Panther Fitness',
     },
     en: {
-      title: 'Agent skill for coaches (example)',
-      description: 'Instructions so an AI assistant can plan sessions from the team data.',
-      imageAlt: 'Diagram of a generated training session',
+      title: 'Seke landing page',
+      description: 'Website for Black Panther Fitness, an online personal training service.',
+      imageAlt: 'Home page of the Black Panther Fitness website',
     },
-    image: agentSkill,
-    technologies: ['Claude'],
-    url: 'https://github.com/alvarodelvalle7',
+    image: seke,
+    technologies: ['Astro', 'Tailwind CSS'],
+    url: 'https://blackpantherfitness.vercel.app',
+  },
+  {
+    es: {
+      title: 'Portfolio de Pablo del Rincón',
+      description: 'Web para un cineasta y director creativo, con sus vídeos, una ficha por proyecto y galería de fotos.',
+      imageAlt: 'Portada del portfolio de Pablo del Rincón',
+    },
+    en: {
+      title: 'Pablo del Rincón portfolio',
+      description: 'Website for a filmmaker and creative director, with videos, a page per project and a photo gallery.',
+      imageAlt: 'Home page of Pablo del Rincón’s portfolio',
+    },
+    image: pdr,
+    technologies: ['Astro', 'Tailwind CSS', 'TypeScript'],
+    url: 'https://portfolio-pdr.vercel.app',
   },
 ];
 

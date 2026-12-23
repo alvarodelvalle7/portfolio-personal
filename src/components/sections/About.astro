@@ -1,7 +1,7 @@
 ---
 /**
- * Sección 2 · Sobre mí: presentación, trayectoria y forma de trabajar.
- * Sin pestañas: en pantallas pequeñas se compacta (los textos secundarios se ocultan)
+ * Sección 2 · Sobre mí: presentación y trayectoria.
+ * Sin pestañas: en pantallas bajas se compacta (los textos de la trayectoria se ocultan)
  * para que todo quepa sin scroll.
  */
 import { getContent, sectionHash } from '../../i18n';
@@ -33,20 +33,6 @@ const hash = sectionHash(content, 'about');
           }
         </ol>
       </div>
-    </div>
-
-    <div class="about__block about__block--values" data-reveal style="--i: 3">
-      <h3 class="about__label">{about.valuesTitle}</h3>
-      <ul class="values">
-        {
-          about.values.map((v) => (
-            <li class="values__item">
-              <p class="about__title">{v.title}</p>
-              <p class="about__desc">{v.text}</p>
-            </li>
-          ))
-        }
-      </ul>
     </div>
   </div>
 </section>
@@ -139,39 +125,6 @@ const hash = sectionHash(content, 'about');
     background: var(--line-strong);
   }
 
-  /* Cómo trabajo: tres columnas separadas del resto por una línea */
-  .about__block--values {
-    padding-top: clamp(1.25rem, 3.5vh, 2.25rem);
-    border-top: 1px solid var(--line-strong);
-  }
-
-  .values {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1rem clamp(1.5rem, 4vw, 4rem);
-  }
-
-  .values__item {
-    position: relative;
-    display: grid;
-    gap: 0.25rem;
-    align-content: start;
-    padding-left: 1.75rem;
-  }
-
-  /* La ✕ de la referencia */
-  .values__item::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0.2rem;
-    width: 0.75rem;
-    height: 0.75rem;
-    background:
-      linear-gradient(45deg, transparent calc(50% - 1px), var(--ink) 0 calc(50% + 1px), transparent 0),
-      linear-gradient(-45deg, transparent calc(50% - 1px), var(--ink) 0 calc(50% + 1px), transparent 0);
-  }
-
   /* ---- Tablet y móvil: una columna ---- */
   @media (max-width: 899px) {
     .about__grid {
@@ -183,7 +136,7 @@ const hash = sectionHash(content, 'about');
     }
   }
 
-  /* ---- Móvil: los valores quedan solo con su nombre, en una línea que se parte ---- */
+  /* ---- Móvil ---- */
   @media (max-width: 699px) {
     .about__text {
       gap: 0.6rem;
@@ -208,21 +161,8 @@ const hash = sectionHash(content, 'about');
       line-height: 1.45;
     }
 
-    .values {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem 1.5rem;
-    }
-
     .about__title {
       font-size: 0.75rem;
-    }
-  }
-
-  /* Móviles muy bajos (p. ej. iPhone SE con las barras del navegador): sin "Cómo trabajo" */
-  @media (max-width: 699px) and (max-height: 620px) {
-    .about__block--values {
-      display: none;
     }
   }
 
@@ -235,21 +175,21 @@ const hash = sectionHash(content, 'about');
     }
   }
 
-  /* Móvil, tablet con poca altura y pantallas bajas: "Cómo trabajo" solo con los nombres */
-  @media (max-width: 699px), (max-width: 1099px) and (max-height: 860px), (max-height: 640px) {
-    .values__item .about__desc {
-      display: none;
-    }
-  }
-
-  /* Más bajas aún: la trayectoria también se queda solo con los títulos */
-  @media (max-width: 699px) and (max-height: 820px), (max-width: 1099px) and (max-height: 860px), (max-height: 640px) {
-    .timeline__item .about__desc {
+  /* Pantallas bajas: solo se mantiene el texto de la formación (segunda etapa) */
+  @media (max-width: 699px) and (max-height: 700px), (min-width: 700px) and (max-width: 1099px) and (max-height: 760px), (max-height: 560px) {
+    .timeline__item:not(:nth-child(2)) .about__desc {
       display: none;
     }
 
     .timeline__item:not(:last-child)::after {
       top: 1rem;
+    }
+  }
+
+  /* Muy bajas: la trayectoria se queda solo con los títulos */
+  @media (max-width: 699px) and (max-height: 599px), (max-height: 520px) {
+    .timeline__item .about__desc {
+      display: none;
     }
   }
 </style>

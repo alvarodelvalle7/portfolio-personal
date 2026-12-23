@@ -72,8 +72,8 @@ export const about = {
   title: 'Sobre mí',
   photoAlt: 'Retrato de Alvaro del Valle',
   intro: [
-    'Durante años fui deportista profesional. Conozco por dentro el día a día de un club: entrenamientos, convocatorias, viajes y todo el trabajo que no se ve.',
-    'Hoy me dedico al desarrollo de software: hago aplicaciones web y multiplataforma a medida, también herramientas internas para empresas y clubes.',
+    'He sido jugador profesional de balonmano en la Liga ASOBAL y en División de Honor Plata, e internacional júnior con España. También estudié el grado superior DAM.',
+    'Hoy me dedico al desarrollo de software: hago aplicaciones web y multiplataforma a medida.',
   ],
   timelineTitle: 'Trayectoria',
   timeline: [
@@ -82,19 +82,13 @@ export const about = {
       text: 'Años de competición y entrenamiento diario. De ahí vienen mi disciplina y mi forma de trabajar en equipo.',
     },
     {
-      title: 'Formación en desarrollo',
-      text: 'Me formé en desarrollo web y backend con Angular, FastAPI, Java y bases de datos.',
+      title: 'Grado superior DAM',
+      text: 'Aprendí a programar con Java, Spring Boot y Kotlin.',
     },
     {
       title: 'Desarrollador en Zebra Ventures',
       text: 'Mi etapa actual: formo parte de su equipo de desarrollo de software.',
     },
-  ],
-  valuesTitle: 'Cómo trabajo',
-  values: [
-    { title: 'Escuchar primero', text: 'Antes de proponer nada, entiendo cómo funciona tu empresa o club.' },
-    { title: 'Claridad', text: 'Plazos, precios y avances explicados sin tecnicismos.' },
-    { title: 'Constancia', text: 'La disciplina del deporte aplicada a cada entrega.' },
   ],
 };
 
@@ -106,25 +100,26 @@ export const services = {
     {
       icon: 'web',
       title: 'Desarrollo de aplicaciones web',
-      text: 'Aplicaciones que se usan desde el navegador, sin instalar nada: herramientas internas para empresas y clubes, paneles de gestión y webs.',
+      text: 'Se diseña la interfaz, se programa la lógica del servidor, se guardan los datos y se publica para usarla desde el navegador.',
     },
     {
       icon: 'multiplatform',
       title: 'Desarrollo de aplicaciones multiplataforma',
-      text: 'Una sola aplicación para móvil y escritorio, también como herramienta interna para el equipo de tu empresa o club.',
+      text: 'Con una sola base de código se crean apps para móvil y escritorio: pantallas, lógica y datos compartidos.',
     },
     {
       icon: 'agent',
       title: 'Agent skills',
-      text: 'Instrucciones y herramientas para que asistentes de IA trabajen con los datos y procesos internos de tu empresa o club.',
+      text: 'Se describen tareas paso a paso y se conectan herramientas para que un asistente de IA las haga: consultar datos o generar documentos.',
     },
   ],
 };
 
 export const projectsSection = {
   title: 'Proyectos',
-  intro: 'Algunos trabajos. Cada uno se abre en su propia web.',
+  intro: 'Lo que he hecho y lo que estoy construyendo.',
   linkLabel: 'Ver proyecto',
+  devLabel: 'En desarrollo', // proyectos sin enlace
 };
 
 export const technologies = {
@@ -135,7 +130,9 @@ export const technologies = {
     { name: 'Angular', icon: 'angular', area: 'Frontend', text: 'Webs y paneles de gestión rápidos y fáciles de usar.' },
     { name: 'Python / FastAPI', icon: 'fastapi', area: 'Backend', text: 'APIs en Python para conectar la web con los datos.' },
     { name: 'Java / Spring Boot', icon: 'springboot', area: 'Backend', text: 'Servicios robustos para proyectos de mayor tamaño.' },
+    { name: 'Kotlin Multiplatform', icon: 'kotlin', area: 'Móvil', text: 'Apps para Android, iOS y escritorio con un solo código.' },
     { name: 'PostgreSQL', icon: 'postgresql', area: 'Datos', text: 'Base de datos fiable para guardar tu información.' },
+    { name: 'Docker', icon: 'docker', area: 'DevOps', text: 'Contenedores para que la app funcione igual en todas partes.' },
     { name: 'Claude', icon: 'claude', area: 'IA', text: 'Agent skills y asistentes de IA para tus procesos.' },
   ],
 };

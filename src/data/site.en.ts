@@ -53,8 +53,8 @@ export const about = {
   title: 'About me',
   photoAlt: 'Portrait of Alvaro del Valle',
   intro: [
-    'For years I was a professional athlete. I know what a club looks like from the inside: training, squad calls, travel and all the work nobody sees.',
-    'Today I work in software development: I build custom web and cross-platform apps, including internal tools for companies and clubs.',
+    'I played handball professionally in Spain’s Liga ASOBAL and División de Honor Plata, and for the Spanish junior national team. I also completed the DAM higher degree in app development.',
+    'Today I work in software development: I build custom web and cross-platform apps.',
   ],
   timelineTitle: 'Background',
   timeline: [
@@ -63,19 +63,13 @@ export const about = {
       text: 'Years of competition and daily training. That is where my discipline and my way of working in a team come from.',
     },
     {
-      title: 'Training as a developer',
-      text: 'I trained in web and backend development with Angular, FastAPI, Java and databases.',
+      title: 'DAM higher degree',
+      text: 'I learned to program with Java, Spring Boot and Kotlin.',
     },
     {
       title: 'Developer at Zebra Ventures',
       text: 'Where I am now: I am part of their software development team.',
     },
-  ],
-  valuesTitle: 'How I work',
-  values: [
-    { title: 'Listen first', text: 'Before proposing anything, I learn how your company or club works.' },
-    { title: 'Clarity', text: 'Deadlines, prices and progress explained without jargon.' },
-    { title: 'Consistency', text: 'The discipline of sport applied to every delivery.' },
   ],
 };
 
@@ -86,25 +80,26 @@ export const services = {
     {
       icon: 'web',
       title: 'Web app development',
-      text: 'Apps that run in the browser with nothing to install: internal tools for companies and clubs, admin panels and websites.',
+      text: 'Designing the interface, programming the server logic, storing the data and publishing it to use from the browser.',
     },
     {
       icon: 'multiplatform',
       title: 'Cross-platform app development',
-      text: 'One app for mobile and desktop, also as an internal tool for your company or club team.',
+      text: 'One codebase becomes mobile and desktop apps: screens, logic and data are shared.',
     },
     {
       icon: 'agent',
       title: 'Agent skills',
-      text: 'Instructions and tools so AI assistants can work with your company or club data and internal processes.',
+      text: 'Describing tasks step by step and connecting tools so an AI assistant can do them: query data or generate documents.',
     },
   ],
 };
 
 export const projectsSection = {
   title: 'Projects',
-  intro: 'Some of my work. Each one opens on its own site.',
+  intro: 'What I have built and what I am working on.',
   linkLabel: 'View project',
+  devLabel: 'In development',
 };
 
 export const technologies = {
@@ -114,7 +109,9 @@ export const technologies = {
     { name: 'Angular', icon: 'angular', area: 'Frontend', text: 'Fast, easy-to-use websites and admin panels.' },
     { name: 'Python / FastAPI', icon: 'fastapi', area: 'Backend', text: 'Python APIs that connect the web to your data.' },
     { name: 'Java / Spring Boot', icon: 'springboot', area: 'Backend', text: 'Robust services for larger projects.' },
+    { name: 'Kotlin Multiplatform', icon: 'kotlin', area: 'Mobile', text: 'Android, iOS and desktop apps from one codebase.' },
     { name: 'PostgreSQL', icon: 'postgresql', area: 'Data', text: 'A reliable database to store your information.' },
+    { name: 'Docker', icon: 'docker', area: 'DevOps', text: 'Containers so the app runs the same everywhere.' },
     { name: 'Claude', icon: 'claude', area: 'AI', text: 'Agent skills and AI assistants for your processes.' },
   ],
 };

@@ -15,9 +15,16 @@ const { projectsSection, technologies, ui } = content;
 const projects = getProjects(Astro.currentLocale);
 const hash = sectionHash(content, 'projects');
 
-// Logo de cada tecnología, por su nombre (el de la sección Tecnologías).
-// Si un proyecto usa una que no está allí, se muestra su nombre en texto.
-const techIcons = new Map(technologies.items.map((t) => [t.name, t.icon as TechIconName]));
+// Logo de cada tecnología, por su nombre: las de la sección Tecnologías y las que solo salen en proyectos.
+// Si un proyecto usa una sin logo, se muestra su nombre en texto.
+const techIcons = new Map<string, TechIconName>([
+  ...technologies.items.map((t) => [t.name, t.icon as TechIconName] as const),
+  ['Rust', 'rust'],
+  ['Astro', 'astro'],
+  ['Tailwind CSS', 'tailwindcss'],
+  ['TypeScript', 'typescript'],
+  ['SQLite', 'sqlite'],
+]);
 
 ---
 
@@ -51,11 +58,15 @@ const techIcons = new Map(technologies.items.map((t) => [t.name, t.icon as TechI
                       <span class="project__num">{i + 1}</span>/ {projects.length}
                     </p>
                     <h3 class="project__title">
-                      {/* El enlace cubre todo el proyecto: se puede pulsar en cualquier punto */}
-                      <a class="project__link" href={project.url} target="_blank" rel="noopener noreferrer">
-                        {project.title}
-                        <span class="sr-only">{ui.newTab}</span>
-                      </a>
+                      {project.url ? (
+                        /* El enlace cubre todo el proyecto: se puede pulsar en cualquier punto */
+                        <a class="project__link" href={project.url} target="_blank" rel="noopener noreferrer">
+                          {project.title}
+                          <span class="sr-only">{ui.newTab}</span>
+                        </a>
+                      ) : (
+                        project.title
+                      )}
                     </h3>
                     <p class="project__text">{project.description}</p>
                     <ul class="project__tags" aria-label={ui.techListLabel}>
@@ -71,12 +82,16 @@ const techIcons = new Map(technologies.items.map((t) => [t.name, t.icon as TechI
                         );
                       })}
                     </ul>
-                    <span class="btn project__cta" aria-hidden="true">
-                      {projectsSection.linkLabel}
-                      <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M6 3h7v7M13 3 4 12" />
-                      </svg>
-                    </span>
+                    {project.url ? (
+                      <span class="btn project__cta" aria-hidden="true">
+                        {projectsSection.linkLabel}
+                        <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M6 3h7v7M13 3 4 12" />
+                        </svg>
+                      </span>
+                    ) : (
+                      <p class="project__cta project__status">{projectsSection.devLabel}</p>
+                    )}
                   </div>
                 </article>
               </li>
@@ -248,6 +263,19 @@ const techIcons = new Map(technologies.items.map((t) => [t.name, t.icon as TechI
     --btn-bg: var(--btn-hover);
   }
 
+  /* Proyectos sin enlace: etiqueta en el sitio del botón */
+  .project__status {
+    justify-self: start;
+    padding: 0.7em 1.2em;
+    border: 1px solid var(--line-strong);
+    color: var(--ink-muted);
+    font-family: var(--font-display);
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
   /* ---- Tablet y móvil: imagen arriba, información debajo ---- */
   @media (max-width: 899px) {
     .project {
@@ -319,6 +347,12 @@ const techIcons = new Map(technologies.items.map((t) => [t.name, t.icon as TechI
       background: none;
       color: var(--ink);
       font-size: var(--text-xs);
+    }
+
+    .project__status {
+      justify-self: end;
+      padding: 0.4em 0.7em;
+      color: var(--ink-muted);
     }
   }
 </style>

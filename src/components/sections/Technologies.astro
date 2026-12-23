@@ -1,7 +1,7 @@
 ---
 /**
  * Sección 5 · Tecnologías: una ficha por herramienta con su logo, el área en la que encaja
- * y para qué la uso. Escritorio: fichas en fila. Móvil: filas compactas.
+ * y para qué la uso. Escritorio: fichas en dos filas. Tablet, móvil o poca altura: filas compactas.
  */
 import TechIcon, { type TechIconName } from '../TechIcon.astro';
 import { getContent, sectionHash } from '../../i18n';
@@ -39,7 +39,7 @@ const hash = sectionHash(content, 'technologies');
 <style>
   .stack {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1rem clamp(0.75rem, 1.5vw, 1.25rem);
   }
 
@@ -54,7 +54,7 @@ const hash = sectionHash(content, 'technologies');
     display: grid;
     grid-template-rows: subgrid;
     overflow: hidden;
-    padding: clamp(1.1rem, 2.5vh, 1.6rem) clamp(1rem, 1.4vw, 1.4rem);
+    padding: clamp(0.9rem, 2vh, 1.4rem) clamp(1rem, 1.4vw, 1.4rem);
     border: 1px solid var(--line);
     background:
       linear-gradient(var(--c), var(--c)) top left / var(--corner) 1px,
@@ -74,7 +74,7 @@ const hash = sectionHash(content, 'technologies');
   .tech :global(.tech__icon) {
     width: clamp(2rem, 4.5vh, 2.6rem);
     height: auto;
-    margin-bottom: clamp(1.5rem, 7vh, 4.5rem);
+    margin-bottom: clamp(0.5rem, 2.5vh, 1.75rem);
     color: var(--ink-muted);
     transition: color 200ms;
   }
@@ -132,36 +132,19 @@ const hash = sectionHash(content, 'technologies');
     line-height: 1.5;
   }
 
-  /* Tablet: tres y dos fichas por fila */
-  @media (max-width: 1099px) {
+  /* Tablet, móvil o poca altura: filas con el logo a la izquierda, nombre y área
+     en una línea, descripción debajo. En dos columnas si hay ancho. */
+  @media (max-width: 1099px), (max-height: 819px) {
     .stack {
-      grid-template-columns: repeat(6, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 2rem;
     }
 
     .tech {
-      grid-column: span 2;
-    }
-
-    .tech:nth-child(n + 4) {
-      grid-column: span 3;
-    }
-  }
-
-  /* Móvil (y tablet con poca altura): filas con el logo a la izquierda, nombre y área
-     en una línea, descripción debajo */
-  @media (max-width: 699px), (max-width: 1099px) and (max-height: 900px) {
-    .stack {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 0;
-      border-top: 1px solid var(--line);
-    }
-
-    .tech,
-    .tech:nth-child(n + 4) {
-      grid-column: auto;
       grid-row: auto;
       grid-template-columns: 1.75rem minmax(0, 1fr);
       grid-template-rows: auto auto;
+      align-content: start;
       gap: 0.15rem 0.9rem;
       padding: clamp(0.5rem, 1.4vh, 0.85rem) 0;
       border: 0;
@@ -199,6 +182,46 @@ const hash = sectionHash(content, 'technologies');
       border-top: 0;
       font-size: 0.875rem;
       line-height: 1.45;
+    }
+  }
+
+  @media (max-width: 699px) {
+    .stack {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tech {
+      padding-block: clamp(0.35rem, 0.8vh, 0.75rem);
+    }
+
+    .tech__text {
+      font-size: 0.8125rem;
+      line-height: 1.35;
+    }
+  }
+
+  /* Móviles algo bajos: se quita la frase de entrada para dejar sitio a las siete herramientas */
+  @media (max-width: 699px) and (max-height: 759px) {
+    .lead {
+      display: none;
+    }
+  }
+
+  /* Móviles bajos: solo caben nombre y área */
+  @media (max-width: 699px) and (max-height: 659px) {
+    .tech__text {
+      display: none;
+    }
+
+    .tech {
+      grid-template-rows: auto;
+      align-items: center;
+      padding-block: clamp(0.6rem, 1.8vh, 0.95rem);
+    }
+
+    .tech :global(.tech__icon) {
+      grid-row: auto;
+      margin: 0;
     }
   }
 </style>

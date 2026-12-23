@@ -500,6 +500,7 @@ const flags = {
   /* Móvil y tablet: menú desplegable */
   @media (max-width: 1099px) {
     .site-nav {
+      display: flex; /* sin esto, el botón se apoya en la línea de texto y queda más bajo que el resto */
       order: 3;
     }
 

@@ -4,6 +4,9 @@
    menú, títulos y botones; Exo 2 para los textos largos, que Orbitron no lee bien.
    ========================================================================= */
 
+/* Skeleton de carga de las imágenes (librería skeleton-elements; uso al final de este archivo) */
+@import 'skeleton-elements/css';
+
 /* Orbitron 900 con los contornos solapados fusionados, solo para el texto en contorno:
    la fuente original tiene piezas superpuestas (R, Q, A…) y el trazo las dibujaba por dentro.
    Generada desde @fontsource-variable/orbitron con fontTools (instancer, overlap=REMOVE).
@@ -35,7 +38,7 @@
   --h2: clamp(1.75rem, 1rem + 3.2vmin, 3.25rem);
   --tracking: 0.16em; /* espaciado de las mayúsculas pequeñas */
 
-  /* Paleta */
+  /* Paleta (modo oscuro, el de por defecto; el claro está justo debajo) */
   --bg: #0a0a0c;
   --bg-glow: #17171b; /* foco de luz suave del fondo */
   --surface: #131316;
@@ -45,7 +48,32 @@
   --line: #27272c;
   --line-strong: #3f3f46;
   --mark: #ff6b6b; /* solo para errores */
+  --btn-hover: #d4d4d8;
+  --halo-in: rgb(255 255 255 / 0.11); /* luz detrás de la foto del inicio */
+  --halo-out: rgb(255 255 255 / 0.03);
+  --bg-veil: rgb(10 10 12 / 0.85); /* --bg semitransparente, para fundir la foto en móvil */
+  --sheen: rgb(255 255 255 / 0.025); /* brillo suave de las fichas de tecnologías */
   color-scheme: dark;
+}
+
+/* Modo claro: el mismo estilo en negativo, gris muy claro y frío con tinta casi negra.
+   El script del <head> (BaseLayout) pone data-theme="light" si el visitante lo eligió. */
+:root[data-theme='light'] {
+  --bg: #f2f2f4;
+  --bg-glow: #ffffff;
+  --surface: #e7e7eb;
+  --ink: #0c0c0e;
+  --ink-muted: #4d4d55;
+  --ink-faint: #74747d;
+  --line: #d5d5db;
+  --line-strong: #a8a8b1;
+  --mark: #c81e1e;
+  --btn-hover: #3a3a41;
+  --halo-in: rgb(0 0 0 / 0.07);
+  --halo-out: rgb(0 0 0 / 0.02);
+  --bg-veil: rgb(242 242 244 / 0.85);
+  --sheen: rgb(0 0 0 / 0.02);
+  color-scheme: light;
 }
 
 /* ---------- Base ---------- */
@@ -200,7 +228,7 @@ textarea {
 }
 
 .btn:hover {
-  --btn-bg: #d4d4d8;
+  --btn-bg: var(--btn-hover);
 }
 
 .btn[disabled] {
@@ -469,5 +497,38 @@ textarea {
     padding-top: calc(var(--header-h) + 0.75rem);
     padding-bottom: 1rem;
     gap: 1rem;
+  }
+}
+
+/* ---------- Skeleton de carga (librería skeleton-elements) ----------
+   Bloque con onda de luz en el hueco de una imagen mientras se descarga (src/scripts/skeleton.ts).
+   Solo aparece con JavaScript: sin él, nadie lo quitaría. */
+[data-skeleton] > .media-skeleton {
+  --skeleton-color: var(--line);
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 400ms var(--ease-out);
+}
+
+.project__media > .media-skeleton {
+  inset: 0.6rem; /* el mismo margen que deja el marco de esquinas */
+}
+
+/* En la foto del inicio el bloque ocupa solo la zona de la figura */
+.hero__photo > .media-skeleton {
+  inset: 2% 8% 6%;
+}
+
+.js [data-skeleton]:not(.is-loaded) > .media-skeleton {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-skeleton] > .media-skeleton {
+    animation: none;
   }
 }

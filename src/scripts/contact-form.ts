@@ -18,6 +18,7 @@ interface Messages {
   success: string;
   mailtoOpened: string;
   error: string;
+  mailSubject: string;
 }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -110,7 +111,7 @@ export function initContactForm(form: HTMLFormElement): void {
 
     // Sin servicio de envío configurado: abre el programa de correo con el mensaje
     if (!endpoint) {
-      const subject = encodeURIComponent(`Contacto desde la web: ${data.name}`);
+      const subject = encodeURIComponent(`${msg.mailSubject}: ${data.name}`);
       const body = encodeURIComponent(`${data.message}\n\n${data.name}\n${data.email}`);
       window.location.href = `mailto:${contactEmail}?subject=${subject}&body=${body}`;
       setStatus(msg.mailtoOpened, 'info');

@@ -4,12 +4,16 @@
  * Sin pestañas: en pantallas pequeñas se compacta (los textos secundarios se ocultan)
  * para que todo quepa sin scroll.
  */
-import { about } from '../../data/site';
+import { getContent, sectionHash } from '../../i18n';
+
+const content = getContent(Astro.currentLocale);
+const { about } = content;
+const hash = sectionHash(content, 'about');
 ---
 
-<section class="section about" data-hash="sobre-mi" aria-labelledby="sobre-mi-title">
+<section class="section about" data-hash={hash} aria-labelledby={`${hash}-title`}>
   <div class="section__inner">
-    <h2 id="sobre-mi-title" class="heading" data-reveal style="--i: 0">{about.title}</h2>
+    <h2 id={`${hash}-title`} class="heading" data-reveal style="--i: 0">{about.title}</h2>
 
     <div class="about__grid">
       <div class="about__text" data-reveal style="--i: 1">

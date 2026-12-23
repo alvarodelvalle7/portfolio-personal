@@ -4,29 +4,50 @@
  * logo a la izquierda, menú en mayúsculas espaciadas y redes a la derecha.
  * Tiene fondo propio para que nada se lea por debajo (por ejemplo la foto del inicio).
  * En la página de aviso legal (variant="page") solo muestra "Volver al inicio".
+ * A la derecha: idioma (ES / EN), modo claro u oscuro y redes.
  */
 import Logo from './Logo.astro';
 import SocialIcons from './SocialIcons.astro';
-import { profile, sections } from '../data/site';
-import { url } from '../utils/url';
+import { getContent, languages, otherLang, pageUrl, toLang } from '../i18n';
 
 interface Props {
   variant?: 'home' | 'page';
 }
 const { variant = 'home' } = Astro.props;
 const isHome = variant === 'home';
+const lang = toLang(Astro.currentLocale);
+const { profile, sections, ui } = getContent(lang);
+const page = isHome ? 'home' : 'legal';
+// Hashes de las secciones en el otro idioma, en el mismo orden: al cambiar de idioma
+// se mantiene la sección en la que estás.
+const otherHashes = getContent(otherLang(lang)).sections.map((s) => s.hash);
+
+// Banderas del selector de idioma (dibujadas en SVG, 24 × 16)
+const flags = {
+  es: { name: 'Español', svg: '<path fill="#AA151B" d="M0 0h24v16H0z"/><path fill="#F1BF00" d="M0 4h24v8H0z"/>' },
+  en: {
+    name: 'English',
+    svg:
+      '<clipPath id="flag-uk"><path d="M12 8h12v8zv8H0zH0V0zV0h12z"/></clipPath>' +
+      '<path fill="#012169" d="M0 0h24v16H0z"/>' +
+      '<path stroke="#fff" stroke-width="3.2" d="M0 0l24 16M24 0L0 16"/>' +
+      '<path stroke="#C8102E" stroke-width="2" d="M0 0l24 16M24 0L0 16" clip-path="url(#flag-uk)"/>' +
+      '<path stroke="#fff" stroke-width="5" d="M12 0v16M0 8h24"/>' +
+      '<path stroke="#C8102E" stroke-width="3" d="M12 0v16M0 8h24"/>',
+  },
+} as const;
 ---
 
 <header class="site-header">
   <div class="site-header__inner">
-    <a class="site-header__brand" href={isHome ? `#${sections[0].hash}` : url()}>
+    <a class="site-header__brand" href={isHome ? `#${sections[0].hash}` : pageUrl('home', lang)}>
       <Logo width={52} />
-      <span class="sr-only">{profile.name}, ir al inicio</span>
+      <span class="sr-only">{profile.name}, {ui.homeLink}</span>
     </a>
 
     {
       isHome ? (
-        <nav class="site-nav" aria-label="Secciones" data-site-nav>
+        <nav class="site-nav" aria-label={ui.navLabel} data-site-nav>
           <button
             class="site-nav__toggle label"
             type="button"
@@ -35,9 +56,9 @@ const isHome = variant === 'home';
             data-nav-toggle
           >
             <span class="site-nav__bars" aria-hidden="true" />
-            Menú
+            <span class="site-nav__toggle-text">{ui.menu}</span>
           </button>
-          <ul class="site-nav__list" id="site-nav-list">
+          <ul class="site-nav__list" id="site-nav-list" data-nav-list>
             {sections.map((s) => (
               <li>
                 <a class="site-nav__link" href={`#${s.hash}`} data-nav-link={s.hash}>
@@ -45,16 +66,67 @@ const isHome = variant === 'home';
                 </a>
               </li>
             ))}
+            {/* Raya que se desliza bajo la sección activa (y sigue al ratón) */}
+            <li class="site-nav__indicator" aria-hidden="true" data-nav-indicator />
           </ul>
         </nav>
       ) : (
-        <a class="site-header__back label" href={url()}>
-          Volver al inicio
+        <a class="site-header__back label" href={pageUrl('home', lang)}>
+          {ui.backHome}
         </a>
       )
     }
 
-    <SocialIcons class="site-header__socials" />
+    <div class="site-header__tools">
+      <ul class="lang" aria-label={ui.languageLabel}>
+        {
+          languages.map((l) => (
+            <li>
+              {l === lang ? (
+                <span class="lang__item" aria-current="true" title={flags[l].name}>
+                  <svg class="lang__flag" viewBox="0 0 24 16" width="24" height="16" aria-hidden="true" set:html={flags[l].svg} />
+                  <span class="sr-only">{flags[l].name}</span>
+                </span>
+              ) : (
+                <a
+                  class="lang__item"
+                  href={pageUrl(page, l)}
+                  hreflang={l}
+                  lang={l}
+                  title={ui.otherLanguage}
+                  data-lang-link
+                  data-hashes={isHome ? JSON.stringify(otherHashes) : undefined}
+                >
+                  <svg class="lang__flag" viewBox="0 0 24 16" width="24" height="16" aria-hidden="true" set:html={flags[l].svg} />
+                  <span class="sr-only">{ui.otherLanguage}</span>
+                </a>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+
+      <button
+        class="theme-toggle"
+        type="button"
+        data-theme-toggle
+        data-label-light={ui.themeToLight}
+        data-label-dark={ui.themeToDark}
+        aria-label={ui.themeToLight}
+        title={ui.themeToLight}
+      >
+        <!-- Luna en modo claro y sol en modo oscuro: el icono enseña el modo al que cambias -->
+        <svg class="theme-toggle__sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.2"></circle>
+          <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.55 1.55M17.15 17.15l1.55 1.55M5.3 18.7l1.55-1.55M17.15 6.85l1.55-1.55"></path>
+        </svg>
+        <svg class="theme-toggle__moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"></path>
+        </svg>
+      </button>
+
+      <SocialIcons class="site-header__socials" />
+    </div>
   </div>
 </header>
 
@@ -79,6 +151,73 @@ const isHome = variant === 'home';
     }
   });
 
+  // ---- Raya deslizante bajo la sección activa (solo escritorio) ----
+  const list = document.querySelector<HTMLElement>('[data-nav-list]');
+  const indicator = document.querySelector<HTMLElement>('[data-nav-indicator]');
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const BAR = 20; // ancho de la raya en reposo (1.25rem)
+  let activeLink: HTMLAnchorElement | null = null;
+  let barLeft = 0;
+  let stretchTimer = 0;
+
+  /** Coloca la raya bajo `link`. Con animación, primero se estira hasta él y luego se encoge. */
+  const moveIndicator = (link: HTMLAnchorElement | null, animate = true) => {
+    if (!indicator || !list || !link || link.offsetParent === null) return;
+    const target = link.offsetLeft;
+    // Ya va hacia ese enlace: se deja terminar la animación
+    if (animate && target === barLeft && stretchTimer) return;
+    clearTimeout(stretchTimer);
+    stretchTimer = 0;
+    if (!animate || reduceMotion.matches || !indicator.classList.contains('is-ready')) {
+      indicator.classList.add('is-instant');
+      indicator.style.left = `${target}px`;
+      indicator.style.width = `${BAR}px`;
+      void indicator.offsetWidth; // aplica la posición antes de volver a activar la transición
+      indicator.classList.remove('is-instant');
+      indicator.classList.add('is-ready');
+    } else {
+      const settle = () => {
+        indicator.style.left = `${target}px`;
+        indicator.style.width = `${BAR}px`;
+      };
+      if (target !== barLeft) {
+        // Fase 1: la raya se alarga hasta cubrir el camino entre los dos enlaces
+        indicator.style.left = `${Math.min(barLeft, target)}px`;
+        indicator.style.width = `${Math.abs(target - barLeft) + BAR}px`;
+        // Fase 2: se recoge en el enlace nuevo
+        stretchTimer = window.setTimeout(() => {
+          stretchTimer = 0;
+          settle();
+        }, 210);
+      } else {
+        settle();
+      }
+    }
+    barLeft = target;
+  };
+
+  const setPreview = (on: boolean) => indicator?.classList.toggle('is-preview', on);
+
+  // Al pasar el ratón por el menú, la raya sigue al enlace; al salir, vuelve a la sección activa
+  links.forEach((link) =>
+    link.addEventListener('pointerenter', () => {
+      setPreview(link !== activeLink);
+      moveIndicator(link);
+    }),
+  );
+  list?.addEventListener('pointerleave', () => {
+    setPreview(false);
+    moveIndicator(activeLink);
+  });
+  // Recolocar sin animación si cambia el tamaño o terminan de cargar las fuentes
+  window.addEventListener('resize', () => moveIndicator(activeLink, false));
+  document.fonts?.ready.then(() => moveIndicator(activeLink, false));
+
+  // Enlace al otro idioma: apunta a la misma sección en la que estás
+  const langLink = document.querySelector<HTMLAnchorElement>('[data-lang-link][data-hashes]');
+  const otherHashes: string[] = JSON.parse(langLink?.dataset.hashes ?? '[]');
+  const langBase = langLink?.getAttribute('href') ?? '';
+
   // Marca en el menú la sección visible
   document.addEventListener('section:change', (e) => {
     const { hash } = (e as CustomEvent<SectionChangeDetail>).detail;
@@ -86,6 +225,35 @@ const isHome = variant === 'home';
       if (link.dataset.navLink === hash) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
     });
+    const index = Array.from(links).findIndex((link) => link.dataset.navLink === hash);
+    activeLink = links[index] ?? null;
+    setPreview(false);
+    moveIndicator(activeLink);
+    if (langLink && index > 0 && otherHashes[index]) langLink.href = `${langBase}#${otherHashes[index]}`;
+    else if (langLink) langLink.href = langBase;
+  });
+
+  // Modo claro u oscuro: el script del <head> (BaseLayout) ya lo aplicó antes de pintar;
+  // aquí solo se cambia y se guarda la preferencia.
+  const themeToggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+  const root = document.documentElement;
+  const syncThemeButton = () => {
+    const light = root.dataset.theme === 'light';
+    const label = (light ? themeToggle?.dataset.labelDark : themeToggle?.dataset.labelLight) ?? '';
+    themeToggle?.setAttribute('aria-label', label);
+    themeToggle?.setAttribute('title', label);
+  };
+  syncThemeButton();
+  themeToggle?.addEventListener('click', () => {
+    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem('theme', next);
+    } catch {
+      // Sin almacenamiento (modo privado estricto): el cambio vale para esta visita
+    }
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', getComputedStyle(root).getPropertyValue('--bg').trim());
+    syncThemeButton();
   });
 </script>
 
@@ -111,7 +279,7 @@ const isHome = variant === 'home';
     padding-inline: var(--gutter);
     display: flex;
     align-items: center;
-    gap: clamp(1.5rem, 4vw, 4rem);
+    gap: clamp(1.25rem, 3vw, 3.5rem);
   }
 
   .site-header__brand {
@@ -128,15 +296,108 @@ const isHome = variant === 'home';
     color: var(--ink);
   }
 
-  .site-header :global(.site-header__socials) {
+  /* ---- Herramientas de la derecha: idioma, tema y redes ---- */
+  .site-header__tools {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
     margin-left: auto;
     margin-right: -0.6rem;
   }
 
+  .lang {
+    display: flex;
+    align-items: center;
+  }
+
+  .lang li {
+    display: flex;
+    align-items: center;
+  }
+
+  /* Raya fina entre ES y EN */
+  .lang li + li::before {
+    content: '';
+    display: inline-block;
+    width: 1px;
+    height: 0.8rem;
+    margin-inline: 0.15rem;
+    background: var(--line-strong);
+  }
+
+  .lang__item {
+    display: grid;
+    place-items: center;
+    padding: 0.75rem 0.4rem;
+  }
+
+  /* Bandera con un borde fino: el idioma actual, nítida y enmarcada; el otro, apagado */
+  .lang__flag {
+    display: block;
+    width: 1.375rem;
+    height: auto;
+    outline: 1px solid var(--line-strong);
+    outline-offset: 2px;
+    transition:
+      opacity 200ms,
+      filter 200ms,
+      outline-color 200ms;
+  }
+
+  .lang__item[aria-current='true'] .lang__flag {
+    outline-color: var(--ink);
+  }
+
+  a.lang__item .lang__flag {
+    opacity: 0.55;
+    filter: grayscale(0.6);
+    outline-color: transparent;
+  }
+
+  a.lang__item:hover .lang__flag,
+  a.lang__item:focus-visible .lang__flag {
+    opacity: 1;
+    filter: none;
+    outline-color: var(--line-strong);
+  }
+
+  .theme-toggle {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink-muted);
+    cursor: pointer;
+    transition: color 150ms;
+  }
+
+  .theme-toggle:hover {
+    color: var(--ink);
+  }
+
+  .theme-toggle__moon,
+  :global([data-theme='light']) .theme-toggle__sun {
+    display: none;
+  }
+
+  :global([data-theme='light']) .theme-toggle__moon {
+    display: block;
+  }
+
+  /* Separador fino entre tema y redes */
+  .site-header__tools :global(.site-header__socials) {
+    padding-left: 0.75rem;
+    border-left: 1px solid var(--line);
+  }
+
   /* ---- Menú: mayúsculas pequeñas y espaciadas, como en la referencia ---- */
   .site-nav__list {
+    position: relative;
     display: flex;
-    gap: clamp(1.25rem, 2.6vw, 2.75rem);
+    gap: clamp(1.1rem, 2vw, 2.5rem);
   }
 
   .site-nav__link {
@@ -150,6 +411,7 @@ const isHome = variant === 'home';
     letter-spacing: var(--tracking);
     text-transform: uppercase;
     text-decoration: none;
+    white-space: nowrap;
     transition: color 150ms;
   }
 
@@ -158,8 +420,40 @@ const isHome = variant === 'home';
     color: var(--ink);
   }
 
-  /* Sección activa: raya fina bajo el texto */
-  .site-nav__link[aria-current='true']::after {
+  /* Sección activa (escritorio): una sola raya que se desliza de un enlace a otro.
+     Se estira hacia el enlace nuevo y luego se encoge en él (src: script de abajo). */
+  .site-nav__indicator {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 1.25rem;
+    height: 2px;
+    background: var(--ink);
+    transform-origin: left;
+    pointer-events: none;
+    opacity: 0;
+    transition:
+      left 420ms var(--ease-out),
+      width 420ms var(--ease-out),
+      opacity 200ms,
+      background-color 200ms;
+  }
+
+  .site-nav__indicator.is-ready {
+    opacity: 1;
+  }
+
+  /* Mientras sigue al ratón, la raya se ve más tenue */
+  .site-nav__indicator.is-preview {
+    background: var(--ink-muted);
+  }
+
+  .site-nav__indicator.is-instant {
+    transition: none;
+  }
+
+  /* Sin JavaScript o en el menú desplegable: raya fija bajo el enlace activo */
+  :global(html:not(.js)) .site-nav__link[aria-current='true']::after {
     content: '';
     position: absolute;
     left: 0;
@@ -210,7 +504,7 @@ const isHome = variant === 'home';
   }
 
   /* Móvil y tablet: menú desplegable */
-  @media (max-width: 1099px) {
+  @media (max-width: 1279px) {
     .site-nav {
       order: 3;
     }
@@ -241,12 +535,57 @@ const isHome = variant === 'home';
       font-size: 0.875rem;
     }
 
-    .site-nav__link[aria-current='true']::after {
-      bottom: 0.45rem;
+    .site-nav__indicator {
+      display: none;
     }
 
-    .site-header :global(.site-header__socials) {
+    .site-nav__link[aria-current='true']::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      width: 1.25rem;
+      bottom: 0.45rem;
+      height: 2px;
+      background: var(--ink);
+    }
+
+    .site-header__tools {
       margin-right: 0;
+      gap: 0.25rem;
+    }
+  }
+
+  /* Móvil: el botón del menú solo con las rayas, para que quepa todo en una línea */
+  @media (max-width: 599px) {
+    .site-header__inner {
+      gap: 0.75rem;
+    }
+
+    .site-nav__toggle {
+      padding: 0.7rem 0.35rem;
+    }
+
+    .site-nav__toggle-text {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    .site-header__tools :global(.site-header__socials) {
+      padding-left: 0.25rem;
+      border-left: 0;
+    }
+
+    .site-header__tools :global(.social-icons__link),
+    .theme-toggle {
+      width: 2.1rem;
+    }
+
+    .lang__item {
+      padding-inline: 0.3rem;
     }
   }
 </style>

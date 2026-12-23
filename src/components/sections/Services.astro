@@ -6,7 +6,11 @@
  * Móvil: carrusel (no caben los tres en una pantalla sin hacer scroll).
  */
 import CarouselControls from '../CarouselControls.astro';
-import { services } from '../../data/site';
+import { getContent, sectionHash } from '../../i18n';
+
+const content = getContent(Astro.currentLocale);
+const { services, ui } = content;
+const hash = sectionHash(content, 'services');
 
 // Iconos de línea en una cuadrícula de 24 × 24 (trazo de 1,5)
 const icons: Record<string, string> = {
@@ -21,14 +25,14 @@ const icons: Record<string, string> = {
 };
 ---
 
-<section class="section" data-hash="servicios" aria-labelledby="servicios-title">
+<section class="section" data-hash={hash} aria-labelledby={`${hash}-title`}>
   <div class="section__inner">
     <header class="section__header">
-      <h2 id="servicios-title" class="heading" data-reveal style="--i: 0">{services.title}</h2>
+      <h2 id={`${hash}-title`} class="heading" data-reveal style="--i: 0">{services.title}</h2>
       <p class="lead" data-reveal style="--i: 1">{services.intro}</p>
     </header>
 
-    <div class="carousel services" data-carousel data-carousel-item="servicio" data-carousel-media="(max-width: 699px)">
+    <div class="carousel services" data-carousel data-carousel-item={ui.carouselService} data-carousel-media="(max-width: 699px)">
       <div class="swiper carousel__viewport services__viewport">
         <ul class="swiper-wrapper services__grid">
           {

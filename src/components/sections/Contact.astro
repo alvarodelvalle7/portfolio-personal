@@ -7,8 +7,11 @@
  * Si está vacío, se abre el programa de correo con el mensaje ya escrito.
  */
 import Footer from '../Footer.astro';
-import SocialLinks from '../SocialLinks.astro';
-import { contact, profile } from '../../data/site';
+import { getContent, sectionHash } from '../../i18n';
+
+const content = getContent(Astro.currentLocale);
+const { contact, profile } = content;
+const hash = sectionHash(content, 'contact');
 
 const messages = {
   fields: contact.fields,
@@ -17,14 +20,15 @@ const messages = {
   success: contact.success,
   mailtoOpened: contact.mailtoOpened,
   error: contact.error,
+  mailSubject: contact.mailSubject,
 };
 ---
 
-<section class="section" data-hash="contacto" aria-labelledby="contacto-title">
+<section class="section" data-hash={hash} aria-labelledby={`${hash}-title`}>
   <div class="section__inner contact" data-tabs data-tabs-media="(max-width: 699px), (max-width: 899px) and (max-height: 820px)">
     <div class="contact__main">
       <header class="section__header">
-        <h2 id="contacto-title" class="heading" data-reveal style="--i: 0">{contact.title}</h2>
+        <h2 id={`${hash}-title`} class="heading" data-reveal style="--i: 0">{contact.title}</h2>
         <p class="lead" data-reveal style="--i: 1">{contact.intro}</p>
       </header>
 
@@ -78,10 +82,6 @@ const messages = {
           <div class="contact__block">
             <p class="contact__label">{contact.otherTitle}</p>
             <a class="contact__email" href={`mailto:${profile.email}`}>{profile.email}</a>
-          </div>
-          <div class="contact__block">
-            <p class="contact__label">{contact.socialsTitle}</p>
-            <SocialLinks />
           </div>
         </div>
       </div>
@@ -250,11 +250,6 @@ const messages = {
 
     .form__note {
       font-size: 0.8125rem;
-    }
-
-    /* Las redes ya están en la pestaña "Otras vías": el footer se queda en una línea */
-    :global(.tabs--on) :global(.footer__socials) {
-      display: none;
     }
   }
 

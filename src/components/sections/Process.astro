@@ -2,13 +2,17 @@
 /**
  * Sección 6 · Proceso de trabajo: 4 pasos en orden, numerados y unidos por una línea.
  */
-import { process } from '../../data/site';
+import { getContent, sectionHash } from '../../i18n';
+
+const content = getContent(Astro.currentLocale);
+const { process } = content;
+const hash = sectionHash(content, 'process');
 ---
 
-<section class="section" data-hash="proceso" aria-labelledby="proceso-title">
+<section class="section" data-hash={hash} aria-labelledby={`${hash}-title`}>
   <div class="section__inner">
     <header class="section__header">
-      <h2 id="proceso-title" class="heading" data-reveal style="--i: 0">{process.title}</h2>
+      <h2 id={`${hash}-title`} class="heading" data-reveal style="--i: 0">{process.title}</h2>
       <p class="lead" data-reveal style="--i: 1">{process.intro}</p>
     </header>
 

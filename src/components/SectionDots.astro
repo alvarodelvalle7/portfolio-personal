@@ -3,10 +3,12 @@
  * Indicador lateral de puntos (RF1): marca la sección activa y permite saltar a otra.
  * Son enlaces a #seccion: el cambio de sección lo hace la navegación por hash.
  */
-import { sections } from '../data/site';
+import { getContent } from '../i18n';
+
+const { sections, ui } = getContent(Astro.currentLocale);
 ---
 
-<nav class="dots" aria-label="Indicador de secciones">
+<nav class="dots" aria-label={ui.dotsLabel}>
   <ol class="dots__list">
     {
       sections.map((s, i) => (

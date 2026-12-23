@@ -3,12 +3,13 @@
  * Iconos de redes sociales (RF5) para la cabecera, como los iconos de la derecha del header de referencia.
  * Dibujos de Feather Icons (licencia MIT). Se elige el icono por el nombre de la red en src/data/site.ts.
  */
-import { socials } from '../data/site';
+import { getContent } from '../i18n';
 
 interface Props {
   class?: string;
 }
 const { class: className } = Astro.props;
+const { socials, ui } = getContent(Astro.currentLocale);
 
 const icons: Record<string, string> = {
   linkedin:
@@ -37,7 +38,7 @@ const icons: Record<string, string> = {
             aria-hidden="true"
             set:html={icons[s.label.toLowerCase()] ?? ''}
           />
-          <span class="sr-only">{s.label} (se abre en una pestaña nueva)</span>
+          <span class="sr-only">{s.label} {ui.newTab}</span>
         </a>
       </li>
     ))

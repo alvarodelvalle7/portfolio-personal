@@ -1,16 +1,15 @@
 ---
-/** Footer: copyright, aviso legal y redes. En la portada va dentro de la sección de contacto. */
-import SocialLinks from './SocialLinks.astro';
-import { legal, profile } from '../data/site';
-import { url } from '../utils/url';
+/** Footer: copyright y aviso legal (las redes están en la cabecera). En la portada va dentro de la sección de contacto. */
+import { getContent, pageUrl, toLang } from '../i18n';
+
+const { legal, profile } = getContent(Astro.currentLocale);
 
 const year = new Date().getFullYear();
 ---
 
 <footer class="footer">
   <p>© {year} {profile.name}</p>
-  <a href={url('aviso-legal/')}>{legal.linkLabel}</a>
-  <SocialLinks class="footer__socials" />
+  <a href={pageUrl('legal', toLang(Astro.currentLocale))}>{legal.linkLabel}</a>
 </footer>
 
 <style>
@@ -37,17 +36,9 @@ const year = new Date().getFullYear();
     color: var(--ink);
   }
 
-  .footer :global(.footer__socials) {
-    margin-left: auto;
-  }
-
   @media (max-width: 599px) {
     .footer {
       gap: 0.25rem 1.25rem;
-    }
-
-    .footer :global(.footer__socials) {
-      margin-left: 0;
     }
   }
 </style>

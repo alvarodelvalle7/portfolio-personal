@@ -9,4 +9,10 @@ export default defineConfig({
   base: '/portfolio-personal',
   // Todo el contenido es estático: Astro genera HTML y no envía JS salvo los <script> que escribimos.
   output: 'static',
+  // Español en / e inglés en /en/ (Astro.currentLocale dice el idioma de cada página)
+  i18n: {
+    defaultLocale: 'es',
+    locales: ['es', 'en'],
+    routing: { prefixDefaultLocale: false },
+  },
 });

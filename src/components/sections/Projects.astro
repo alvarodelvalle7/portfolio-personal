@@ -7,8 +7,13 @@
 import { Image } from 'astro:assets';
 import CarouselControls from '../CarouselControls.astro';
 import TechIcon, { type TechIconName } from '../TechIcon.astro';
-import { projects } from '../../data/projects';
-import { projectsSection, technologies } from '../../data/site';
+import { getProjects } from '../../data/projects';
+import { getContent, sectionHash } from '../../i18n';
+
+const content = getContent(Astro.currentLocale);
+const { projectsSection, technologies, ui } = content;
+const projects = getProjects(Astro.currentLocale);
+const hash = sectionHash(content, 'projects');
 
 // Logo de cada tecnología, por su nombre (el de la sección Tecnologías).
 // Si un proyecto usa una que no está allí, se muestra su nombre en texto.
@@ -16,21 +21,22 @@ const techIcons = new Map(technologies.items.map((t) => [t.name, t.icon as TechI
 
 ---
 
-<section class="section" data-hash="proyectos" aria-labelledby="proyectos-title">
+<section class="section" data-hash={hash} aria-labelledby={`${hash}-title`}>
   <div class="section__inner">
     <header class="section__header">
-      <h2 id="proyectos-title" class="heading" data-reveal style="--i: 0">{projectsSection.title}</h2>
+      <h2 id={`${hash}-title`} class="heading" data-reveal style="--i: 0">{projectsSection.title}</h2>
       <p class="lead" data-reveal style="--i: 1">{projectsSection.intro}</p>
     </header>
 
-    <div class="carousel" data-carousel data-carousel-single data-carousel-item="proyecto" data-reveal style="--i: 2">
+    <div class="carousel" data-carousel data-carousel-single data-carousel-item={ui.carouselProject} data-reveal style="--i: 2">
       <div class="swiper carousel__viewport">
         <ul class="swiper-wrapper">
           {
             projects.map((project, i) => (
               <li class="swiper-slide">
                 <article class="project">
-                  <div class="project__media">
+                  <div class="project__media" data-skeleton>
+                    <span class="media-skeleton skeleton-block skeleton-effect-wave" aria-hidden="true"></span>
                     <Image
                       class="project__image"
                       src={project.image}
@@ -48,11 +54,11 @@ const techIcons = new Map(technologies.items.map((t) => [t.name, t.icon as TechI
                       {/* El enlace cubre todo el proyecto: se puede pulsar en cualquier punto */}
                       <a class="project__link" href={project.url} target="_blank" rel="noopener noreferrer">
                         {project.title}
-                        <span class="sr-only">(se abre en una pestaña nueva)</span>
+                        <span class="sr-only">{ui.newTab}</span>
                       </a>
                     </h3>
                     <p class="project__text">{project.description}</p>
-                    <ul class="project__tags" aria-label="Tecnologías">
+                    <ul class="project__tags" aria-label={ui.techListLabel}>
                       {project.technologies.map((t) => {
                         const icon = techIcons.get(t);
                         return icon ? (
@@ -95,6 +101,7 @@ const techIcons = new Map(technologies.items.map((t) => [t.name, t.icon as TechI
 
   /* ---- Imagen en un marco con esquinas de visor ---- */
   .project__media {
+    position: relative;
     --corner: 1.1rem;
     --c: var(--ink-muted);
     padding: 0.6rem;
@@ -111,6 +118,7 @@ const techIcons = new Map(technologies.items.map((t) => [t.name, t.icon as TechI
   }
 
   .project :global(.project__image) {
+    position: relative; /* por encima del skeleton de carga */
     width: 100%;
     height: clamp(10rem, 46vh, 28rem);
     object-fit: cover;
@@ -237,7 +245,7 @@ const techIcons = new Map(technologies.items.map((t) => [t.name, t.icon as TechI
   }
 
   .project:hover .project__cta {
-    --btn-bg: #d4d4d8;
+    --btn-bg: var(--btn-hover);
   }
 
   /* ---- Tablet y móvil: imagen arriba, información debajo ---- */

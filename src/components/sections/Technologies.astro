@@ -4,13 +4,17 @@
  * y para qué la uso. Escritorio: fichas en fila. Móvil: filas compactas.
  */
 import TechIcon, { type TechIconName } from '../TechIcon.astro';
-import { technologies } from '../../data/site';
+import { getContent, sectionHash } from '../../i18n';
+
+const content = getContent(Astro.currentLocale);
+const { technologies } = content;
+const hash = sectionHash(content, 'technologies');
 ---
 
-<section class="section" data-hash="tecnologias" aria-labelledby="tecnologias-title">
+<section class="section" data-hash={hash} aria-labelledby={`${hash}-title`}>
   <div class="section__inner">
     <header class="section__header">
-      <h2 id="tecnologias-title" class="heading" data-reveal style="--i: 0">{technologies.title}</h2>
+      <h2 id={`${hash}-title`} class="heading" data-reveal style="--i: 0">{technologies.title}</h2>
       <p class="lead" data-reveal style="--i: 1">{technologies.intro}</p>
     </header>
 
@@ -57,7 +61,7 @@ import { technologies } from '../../data/site';
       linear-gradient(var(--c), var(--c)) top left / 1px var(--corner),
       linear-gradient(var(--c), var(--c)) bottom right / var(--corner) 1px,
       linear-gradient(var(--c), var(--c)) bottom right / 1px var(--corner),
-      linear-gradient(to bottom, rgb(255 255 255 / 0.025), transparent 60%);
+      linear-gradient(to bottom, var(--sheen), transparent 60%);
     background-repeat: no-repeat;
     transition: border-color 200ms;
   }

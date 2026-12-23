@@ -3,7 +3,7 @@
  * Cuando hay más contenido del que cabe, se pasa con flechas, puntos o arrastrando,
  * en lugar de hacer scroll (requisito del funcional).
  *
- * Marcado: <div class="carousel" data-carousel data-carousel-item="proyecto"
+ * Marcado: <div class="carousel" data-carousel data-carousel-item="proyecto" (o "project")
  *               data-carousel-media="(max-width: 699px)"   ← media opcional
  *               data-carousel-single>                      ← opcional: un elemento por pantalla
  *            <div class="swiper carousel__viewport"><ul class="swiper-wrapper">…</ul></div>
@@ -53,15 +53,27 @@ export function initCarousel(carousel: HTMLElement): void {
         el: carousel.querySelector<HTMLElement>('[data-carousel-pagination]'),
         clickable: true,
       },
-      a11y: {
-        prevSlideMessage: single ? `${Item} anterior` : `${Items} anteriores`,
-        nextSlideMessage: single ? `${Item} siguiente` : `${Items} siguientes`,
-        firstSlideMessage: `Estás en el primer ${item}`,
-        lastSlideMessage: `Estás en el último ${item}`,
-        paginationBulletMessage: `Ir al ${item} {{index}}`,
-        slideLabelMessage: `${Item} {{index}} de {{slidesLength}}`,
-        containerMessage: `Carrusel de ${items}`,
-      },
+      // Textos para lectores de pantalla, en el idioma de la página
+      a11y:
+        document.documentElement.lang === 'en'
+          ? {
+              prevSlideMessage: single ? `Previous ${item}` : `Previous ${items}`,
+              nextSlideMessage: single ? `Next ${item}` : `Next ${items}`,
+              firstSlideMessage: `This is the first ${item}`,
+              lastSlideMessage: `This is the last ${item}`,
+              paginationBulletMessage: `Go to ${item} {{index}}`,
+              slideLabelMessage: `${Item} {{index}} of {{slidesLength}}`,
+              containerMessage: `${Item} carousel`,
+            }
+          : {
+              prevSlideMessage: single ? `${Item} anterior` : `${Items} anteriores`,
+              nextSlideMessage: single ? `${Item} siguiente` : `${Items} siguientes`,
+              firstSlideMessage: `Estás en el primer ${item}`,
+              lastSlideMessage: `Estás en el último ${item}`,
+              paginationBulletMessage: `Ir al ${item} {{index}}`,
+              slideLabelMessage: `${Item} {{index}} de {{slidesLength}}`,
+              containerMessage: `Carrusel de ${items}`,
+            },
     });
   };
 

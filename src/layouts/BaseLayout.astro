@@ -2,25 +2,31 @@
 import '@fontsource-variable/orbitron';
 import '@fontsource-variable/exo-2';
 import '../styles/global.css';
-import { profile, seo } from '../data/site';
+import { getContent, languages, pageUrl, toLang, type Page } from '../i18n';
 import { STATIC_MODE_QUERY } from '../scripts/config';
 import { url } from '../utils/url';
 
 interface Props {
   title?: string;
   description?: string;
+  /** Qué página es, para enlazar su versión en el otro idioma. */
+  page?: Page;
   /** true en la página principal: activa el modo de una sola pantalla. */
   fullpage?: boolean;
 }
 
-const { title = seo.title, description = seo.description, fullpage = false } = Astro.props;
+const lang = toLang(Astro.currentLocale);
+const { profile, seo } = getContent(lang);
+const { title = seo.title, description = seo.description, page = 'home', fullpage = false } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(url(seo.ogImage), Astro.site);
+// Colores de la barra del navegador en móvil (iguales a --bg de cada modo)
+const themeColors = { dark: '#0a0a0c', light: '#f2f2f4' };
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={lang} data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -28,12 +34,15 @@ const ogImage = new URL(url(seo.ogImage), Astro.site);
     <meta name="description" content={description} />
     <meta name="author" content={profile.name} />
     <link rel="canonical" href={canonical} />
+    {languages.map((l) => <link rel="alternate" hreflang={l} href={new URL(pageUrl(page, l), Astro.site)} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL(pageUrl(page, 'es'), Astro.site)} />
     <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
-    <meta name="theme-color" content="#0a0a0c" />
+    <meta name="theme-color" content={themeColors.dark} />
 
     <!-- Open Graph: vista previa al compartir el enlace -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={seo.locale} />
+    <meta property="og:locale:alternate" content={lang === 'es' ? 'en_GB' : 'es_ES'} />
     <meta property="og:site_name" content={profile.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -48,8 +57,17 @@ const ogImage = new URL(url(seo.ogImage), Astro.site);
       Se ejecuta antes de pintar la página para evitar parpadeos:
       activa el modo de una sola pantalla si la ventana tiene altura suficiente.
     -->
-    <script is:inline define:vars={{ fullpage, STATIC_MODE_QUERY }}>
+    <script is:inline define:vars={{ fullpage, STATIC_MODE_QUERY, themeColors }}>
+      // .js: hay JavaScript, así que los skeletons de carga se pueden quitar cuando llegue la imagen
+      document.documentElement.classList.add('js');
       if (fullpage && !matchMedia(STATIC_MODE_QUERY).matches) document.documentElement.classList.add('fp');
+      // Modo claro u oscuro guardado (por defecto, oscuro)
+      try {
+        if (localStorage.getItem('theme') === 'light') {
+          document.documentElement.dataset.theme = 'light';
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', themeColors.light);
+        }
+      } catch {}
     </script>
   </head>
   <body>

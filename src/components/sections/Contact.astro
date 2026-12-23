@@ -37,11 +37,12 @@ const messages = {
         <button class="tabs__tab" type="button" data-tab>{contact.tabOther}</button>
       </div>
 
-      <div class="contact__grid">
-        <div data-tab-panel data-reveal style="--i: 2">
+      <div class="contact__grid" data-reveal style="--i: 2">
+        <div data-tab-panel>
           <form
             class="form"
-            novalidate
+            method="post"
+            action={contact.formEndpoint || undefined}
             data-contact-form
             data-endpoint={contact.formEndpoint}
             data-email={profile.email}
@@ -78,7 +79,7 @@ const messages = {
           </form>
         </div>
 
-        <div class="contact__other" data-tab-panel data-reveal style="--i: 3">
+        <div class="contact__other" data-tab-panel>
           <div class="contact__block">
             <p class="contact__label">{contact.otherTitle}</p>
             <a class="contact__email" href={`mailto:${profile.email}`}>{profile.email}</a>

@@ -11,8 +11,8 @@
 export function initSkeleton(box: HTMLElement): void {
   const img = box.querySelector('img');
   const done = () => box.classList.add('is-loaded');
-  // Ya estaba en caché (o no hay imagen): fuera el skeleton sin esperar
-  if (!img || (img.complete && img.naturalWidth > 0)) return done();
+  // Ya terminó (cargada desde caché o fallida) o no hay imagen: fuera el skeleton sin esperar
+  if (!img || img.complete) return done();
   img.addEventListener('load', done, { once: true });
   img.addEventListener('error', done, { once: true });
 }

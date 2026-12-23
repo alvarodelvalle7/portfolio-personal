@@ -285,6 +285,8 @@ textarea {
 
 .fp .fullpage__track {
   position: relative;
+  /* El zoom no asoma bajo la cabecera, que es transparente para dejar ver el fondo */
+  clip-path: inset(var(--header-h) 0 0);
   width: 100%;
   height: 100%;
   display: flex;
@@ -300,6 +302,13 @@ textarea {
   background: transparent;
   backface-visibility: hidden;
   transition-property: transform, opacity;
+  /* Con teclado o menú, la que sale se apaga pronto y la que entra aparece tarde, para que los
+     dos textos no se mezclen a medio camino (con la rueda lo hace fullpage.ts) */
+  transition-timing-function: ease, cubic-bezier(0.1, 0.7, 0.3, 1);
+}
+
+.fp .section.is-current {
+  transition-timing-function: ease, cubic-bezier(0.7, 0, 0.9, 0.3);
 }
 
 .fp .section__inner {
@@ -495,8 +504,19 @@ textarea {
   transition: opacity 400ms var(--ease-out);
 }
 
-.project__media > .media-skeleton {
-  inset: 0.6rem; /* el mismo margen que deja el marco de esquinas */
+/* Con la imagen ya cargada (o sin JavaScript) la onda no se ve: que tampoco siga animándose */
+[data-skeleton].is-loaded > .media-skeleton,
+html:not(.js) [data-skeleton] > .media-skeleton {
+  animation: none;
+}
+
+/* Sin JavaScript no hay carrusel: las filas de fichas se recorren con scroll horizontal */
+html:not(.js) .carousel__viewport {
+  overflow-x: auto;
+}
+
+html:not(.js) .carousel__viewport > * {
+  column-gap: 1rem;
 }
 
 /* En la foto del inicio el bloque ocupa solo la zona de la figura */

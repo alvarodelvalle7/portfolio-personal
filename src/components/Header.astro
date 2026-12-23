@@ -242,16 +242,31 @@ const flags = {
     themeToggle?.setAttribute('title', label);
   };
   syncThemeButton();
+
+  const applyTheme = (theme: 'light' | 'dark') => {
+    root.dataset.theme = theme;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', getComputedStyle(root).getPropertyValue('--bg').trim());
+    syncThemeButton();
+  };
+
+  // Al volver atrás el navegador puede recuperar la página como estaba: se aplica el tema guardado
+  window.addEventListener('pageshow', (e) => {
+    if (!e.persisted) return;
+    try {
+      applyTheme(localStorage.getItem('theme') === 'light' ? 'light' : 'dark');
+    } catch {
+      // Sin almacenamiento: se queda como está
+    }
+  });
+
   themeToggle?.addEventListener('click', () => {
     const next = root.dataset.theme === 'light' ? 'dark' : 'light';
-    root.dataset.theme = next;
+    applyTheme(next);
     try {
       localStorage.setItem('theme', next);
     } catch {
       // Sin almacenamiento (modo privado estricto): el cambio vale para esta visita
     }
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', getComputedStyle(root).getPropertyValue('--bg').trim());
-    syncThemeButton();
   });
 </script>
 

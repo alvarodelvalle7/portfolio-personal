@@ -9,6 +9,11 @@ export default defineConfig({
   base: '/portfolio-personal',
   // Todo el contenido es estático: Astro genera HTML y no envía JS salvo los <script> que escribimos.
   output: 'static',
+  // El aviso legal pasó a ser la página de privacidad: los enlaces antiguos siguen funcionando
+  redirects: {
+    '/aviso-legal': '/portfolio-personal/privacidad/',
+    '/en/legal-notice': '/portfolio-personal/en/privacy/',
+  },
   // Español en / e inglés en /en/ (Astro.currentLocale dice el idioma de cada página)
   i18n: {
     defaultLocale: 'es',

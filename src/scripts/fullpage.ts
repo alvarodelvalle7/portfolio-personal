@@ -55,19 +55,33 @@ export function initFullpage(container: HTMLElement): void {
   const WHEEL_DISTANCE = 0.6; // fracción de la altura de pantalla que hay que girar para un cambio entero
   const SNAP_AFTER_MS = 140; // sin giros durante este tiempo, la transición se completa sola
   const QUIET_MS = 180; // tras cambiar, hay que dejar de girar (la inercia del trackpad no salta otra)
+  const MIN_GESTURE_PX = 30; // por debajo es un roce del trackpad: no cambia de sección
   let progress = 0; // avance del gesto: de -1 (sección anterior) a 1 (siguiente)
+  let notch = false; // el gesto incluye un "clic" de rueda de ratón (en algunos equipos son muy pocos píxeles)
   let locked = false;
   let snapTimer = 0;
   let quietTimer = 0;
   let onRow = false; // el gesto actual está recorriendo una fila horizontal
   const ROW_SPEED = 2; // píxeles de fila por cada píxel de rueda
 
-  /** Completa el cambio hacia donde se estaba girando. */
+  /** Devuelve la sección actual a su sitio si se había quedado a medias. */
+  const settle = () => {
+    if (!swiper) return;
+    swiper.setTransition(reducedMotion.matches ? 0 : 200);
+    swiper.setTranslate(-swiper.snapGrid[swiper.activeIndex]);
+  };
+
+  const isClearGesture = () => notch || Math.abs(progress) * (swiper?.height ?? 0) * WHEEL_DISTANCE >= MIN_GESTURE_PX;
+
+  /** Completa el cambio hacia donde se estaba girando, o vuelve atrás si apenas se ha movido. */
   const finishGesture = () => {
     clearTimeout(snapTimer);
     const direction = Math.sign(progress);
+    const clear = isClearGesture();
     progress = 0;
+    notch = false;
     if (!swiper || !direction) return;
+    if (!clear) return settle();
     locked = true;
     swiper.slideTo(swiper.activeIndex + direction);
   };
@@ -105,25 +119,33 @@ export function initFullpage(container: HTMLElement): void {
         onRow = true;
         return;
       }
-      if (onRow || sideways) return; // el gesto que llega al final de la fila no cambia de sección
+      if (onRow) return; // el gesto que llega al final de la fila no cambia de sección
     }
+    if (sideways) return;
+    notch ||= Math.abs(delta) >= 4 && Math.abs((e as WheelEvent & { wheelDeltaY?: number }).wheelDeltaY ?? 0) >= 120;
     progress = Math.max(-1, Math.min(1, progress + delta / (swiper.height * WHEEL_DISTANCE)));
     const index = swiper.activeIndex;
     const target = index + Math.sign(progress);
+    clearTimeout(snapTimer);
     if (target < 0 || target >= sections.length) {
+      // No hay sección en ese sentido: si venía a medias del contrario, vuelve a su sitio
       progress = 0;
+      notch = false;
+      settle();
       return;
     }
-    if (reducedMotion.matches) return finishGesture(); // sin animación intermedia
-
-    // La transición se ve en el punto exacto al que se ha girado
-    const from = -swiper.snapGrid[index];
-    swiper.setTransition(0);
-    swiper.setTranslate(from + (-swiper.snapGrid[target] - from) * Math.abs(progress));
-
-    clearTimeout(snapTimer);
-    if (Math.abs(progress) >= 1) finishGesture();
-    else snapTimer = window.setTimeout(finishGesture, SNAP_AFTER_MS);
+    // Giro de golpe: la transición se hace entera desde donde esté
+    if (Math.abs(progress) >= 1) return finishGesture();
+    if (reducedMotion.matches) {
+      // Sin animación intermedia: cambia en cuanto el gesto es claro
+      if (isClearGesture()) return finishGesture();
+    } else {
+      // La transición se ve en el punto exacto al que se ha girado
+      const from = -swiper.snapGrid[index];
+      swiper.setTransition(0);
+      swiper.setTranslate(from + (-swiper.snapGrid[target] - from) * Math.abs(progress));
+    }
+    snapTimer = window.setTimeout(finishGesture, SNAP_AFTER_MS);
   };
 
   // ---------- Modo pantalla completa ----------

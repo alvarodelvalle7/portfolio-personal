@@ -33,6 +33,8 @@ export function initContactForm(form: HTMLFormElement): void {
   const names: FieldName[] = ['name', 'email', 'message'];
   const field = (n: FieldName) => form.elements.namedItem(n) as HTMLInputElement | HTMLTextAreaElement;
   let submitted = false;
+  // La validación la hace este script. Sin JavaScript queda la del navegador y el envío normal (POST).
+  form.noValidate = true;
 
   /** Devuelve el error del campo o '' si es válido. */
   const errorFor = (n: FieldName): string => {

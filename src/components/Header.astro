@@ -1,7 +1,7 @@
 ---
 /**
  * Cabecera fija (RF2) al estilo del header de referencia:
- * logo a la izquierda, menú en mayúsculas espaciadas y redes a la derecha.
+ * logo a la izquierda y, a la derecha, el menú en mayúsculas espaciadas, el idioma y el tema.
  * Tiene fondo propio para que nada se lea por debajo (por ejemplo la foto del inicio).
  * En la página de privacidad (variant="page") solo muestra "Volver al inicio".
  * A la derecha: idioma (ES / EN) y modo claro u oscuro.
@@ -280,8 +280,10 @@ const flags = {
     gap: clamp(1.25rem, 3vw, 3.5rem);
   }
 
+  /* El logo empuja todo lo demás (menú, idioma y tema) a la derecha */
   .site-header__brand {
     display: inline-flex;
+    margin-right: auto;
     color: var(--ink);
   }
 
@@ -299,7 +301,6 @@ const flags = {
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    margin-left: auto;
     margin-right: -0.6rem;
   }
 

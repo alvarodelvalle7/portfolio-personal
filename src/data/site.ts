@@ -64,6 +64,8 @@ export const hero = {
   // Debajo del nombre: a qué me dedico (el puesto sale de `profile.role`)
   tagline: 'Creo aplicaciones web y multiplataforma a medida, de la idea a la puesta en marcha.',
   cta: 'Ver proyectos',
+  hintWheel: 'Gira la rueda para pasar de sección',
+  hintTouch: 'Desliza hacia arriba para pasar de sección',
 };
 
 export const about = {

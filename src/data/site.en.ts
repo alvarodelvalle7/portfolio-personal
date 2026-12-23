@@ -45,6 +45,8 @@ export const ui = {
 export const hero = {
   tagline: 'I build custom web and cross-platform apps, from the first idea to launch.',
   cta: 'See projects',
+  hintWheel: 'Scroll to move between sections',
+  hintTouch: 'Swipe up to move between sections',
 };
 
 export const about = {

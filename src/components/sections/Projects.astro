@@ -1,7 +1,8 @@
 ---
 /**
- * Sección 4 · Proyectos (RF3): un proyecto destacado por pantalla, con imagen grande,
- * descripción, logos de sus tecnologías y enlace. Se pasa de uno a otro con el carrusel (sin scroll).
+ * Sección 4 · Proyectos (RF3): una ficha por proyecto, con imagen, descripción, logos de sus
+ * tecnologías y enlace. Van en una sola fila; si no caben, se desplaza en horizontal
+ * (arrastrando, con las flechas o con la rueda), igual que en Tecnologías.
  * Cada proyecto se abre solo mediante su enlace externo, en otra pestaña.
  */
 import { Image } from 'astro:assets';
@@ -25,7 +26,6 @@ const techIcons = new Map<string, TechIconName>([
   ['TypeScript', 'typescript'],
   ['SQLite', 'sqlite'],
 ]);
-
 ---
 
 <section class="section" data-hash={hash} aria-labelledby={`${hash}-title`}>
@@ -35,65 +35,58 @@ const techIcons = new Map<string, TechIconName>([
       <p class="lead" data-reveal style="--i: 1">{projectsSection.intro}</p>
     </header>
 
-    <div class="carousel" data-carousel data-carousel-single data-carousel-item={ui.carouselProject} data-reveal style="--i: 2">
+    <div class="carousel" data-carousel data-carousel-auto data-carousel-wheel data-carousel-item={ui.carouselProject}>
       <div class="swiper carousel__viewport">
-        <ul class="swiper-wrapper">
+        <ul class="swiper-wrapper projects">
           {
             projects.map((project, i) => (
-              <li class="swiper-slide">
-                <article class="project">
-                  <div class="project__media" data-skeleton>
-                    <span class="media-skeleton skeleton-block skeleton-effect-wave" aria-hidden="true"></span>
-                    <Image
-                      class="project__image"
-                      src={project.image}
-                      alt={project.imageAlt}
-                      widths={[480, 800, 1200]}
-                      sizes="(max-width: 899px) 90vw, 44rem"
-                    />
-                  </div>
+              <li class="swiper-slide project" data-reveal style={`--i: ${i + 2}`}>
+                <div class="project__media" data-skeleton>
+                  <span class="media-skeleton skeleton-block skeleton-effect-wave" aria-hidden="true"></span>
+                  <Image
+                    class="project__image"
+                    src={project.image}
+                    alt={project.imageAlt}
+                    widths={[360, 720, 1000]}
+                    sizes="(max-width: 699px) 80vw, 22rem"
+                  />
+                </div>
 
-                  <div class="project__info">
-                    <p class="project__index" aria-hidden="true">
-                      <span class="project__num">{i + 1}</span>/ {projects.length}
-                    </p>
-                    <h3 class="project__title">
-                      {project.url ? (
-                        /* El enlace cubre todo el proyecto: se puede pulsar en cualquier punto */
-                        <a class="project__link" href={project.url} target="_blank" rel="noopener noreferrer">
-                          {project.title}
-                          <span class="sr-only">{ui.newTab}</span>
-                        </a>
-                      ) : (
-                        project.title
-                      )}
-                    </h3>
-                    <p class="project__text">{project.description}</p>
-                    <ul class="project__tags" aria-label={ui.techListLabel}>
-                      {project.technologies.map((t) => {
-                        const icon = techIcons.get(t);
-                        return icon ? (
-                          <li class="project__tech" title={t}>
-                            <TechIcon name={icon} size={26} />
-                            <span class="sr-only">{t}</span>
-                          </li>
-                        ) : (
-                          <li class="project__tag">{t}</li>
-                        );
-                      })}
-                    </ul>
-                    {project.url ? (
-                      <span class="btn project__cta" aria-hidden="true">
-                        {projectsSection.linkLabel}
-                        <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                          <path d="M6 3h7v7M13 3 4 12" />
-                        </svg>
-                      </span>
+                <h3 class="project__title">
+                  {project.url ? (
+                    /* El enlace cubre toda la ficha: se puede pulsar en cualquier punto */
+                    <a class="project__link" href={project.url} target="_blank" rel="noopener noreferrer">
+                      {project.title}
+                      <span class="sr-only">{ui.newTab}</span>
+                    </a>
+                  ) : (
+                    project.title
+                  )}
+                </h3>
+                <p class="project__text">{project.description}</p>
+                <ul class="project__tags" aria-label={ui.techListLabel}>
+                  {project.technologies.map((t) => {
+                    const icon = techIcons.get(t);
+                    return icon ? (
+                      <li class="project__tech" title={t}>
+                        <TechIcon name={icon} size={24} />
+                        <span class="sr-only">{t}</span>
+                      </li>
                     ) : (
-                      <p class="project__cta project__status">{projectsSection.devLabel}</p>
-                    )}
-                  </div>
-                </article>
+                      <li class="project__tag">{t}</li>
+                    );
+                  })}
+                </ul>
+                {project.url ? (
+                  <span class="project__cta" aria-hidden="true">
+                    {projectsSection.linkLabel}
+                    <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M6 3h7v7M13 3 4 12" />
+                    </svg>
+                  </span>
+                ) : (
+                  <p class="project__status">{projectsSection.devLabel}</p>
+                )}
               </li>
             ))
           }
@@ -106,45 +99,59 @@ const techIcons = new Map<string, TechIconName>([
 </section>
 
 <style>
-  .project {
-    position: relative;
+  /* Una sola fila de fichas. La separación entre ellas la pone el carrusel. */
+  .projects {
     display: grid;
-    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-    align-items: center;
-    gap: clamp(1.5rem, 4.5vw, 4.5rem);
+    grid-auto-flow: column;
+    grid-auto-columns: max-content;
+    grid-template-rows: repeat(5, auto);
   }
 
-  /* ---- Imagen en un marco con esquinas de visor ---- */
-  .project__media {
+  /* Ficha con esquinas de visor, como las de Tecnologías. Sus cinco filas (imagen, título, texto,
+     logos y enlace) son las de la rejilla común (subgrid): así quedan alineadas entre fichas. */
+  .project {
+    --corner: 0.9rem;
+    --c: var(--line-strong);
     position: relative;
-    --corner: 1.1rem;
-    --c: var(--ink-muted);
-    padding: 0.6rem;
+    grid-row: 1 / span 5;
+    width: min(22rem, 80vw);
+    height: auto;
+    display: grid;
+    grid-template-rows: subgrid;
+    row-gap: clamp(0.5rem, 1.4vh, 0.9rem);
+    justify-items: start;
+    overflow: hidden;
+    padding: 0.75rem 0.75rem clamp(0.85rem, 2vh, 1.25rem);
+    border: 1px solid var(--line);
     background:
       linear-gradient(var(--c), var(--c)) top left / var(--corner) 1px,
       linear-gradient(var(--c), var(--c)) top left / 1px var(--corner),
-      linear-gradient(var(--c), var(--c)) top right / var(--corner) 1px,
-      linear-gradient(var(--c), var(--c)) top right / 1px var(--corner),
-      linear-gradient(var(--c), var(--c)) bottom left / var(--corner) 1px,
-      linear-gradient(var(--c), var(--c)) bottom left / 1px var(--corner),
       linear-gradient(var(--c), var(--c)) bottom right / var(--corner) 1px,
-      linear-gradient(var(--c), var(--c)) bottom right / 1px var(--corner);
+      linear-gradient(var(--c), var(--c)) bottom right / 1px var(--corner),
+      linear-gradient(to bottom, var(--sheen), transparent 60%);
     background-repeat: no-repeat;
+    transition: border-color 200ms;
+  }
+
+  .project:hover,
+  .project:focus-within {
+    --c: var(--ink);
+    border-color: var(--line-strong);
+  }
+
+  .project__media {
+    position: relative;
+    justify-self: stretch;
   }
 
   .project :global(.project__image) {
     position: relative; /* por encima del skeleton de carga */
     width: 100%;
-    height: clamp(10rem, 46vh, 28rem);
+    height: clamp(6rem, 24vh, 14rem);
     object-fit: cover;
     border: 1px solid var(--line);
     filter: grayscale(0.5) brightness(0.9);
     transition: filter 300ms;
-  }
-
-  .project:hover .project__media,
-  .project:focus-within .project__media {
-    --c: var(--ink);
   }
 
   .project:hover :global(.project__image),
@@ -152,48 +159,17 @@ const techIcons = new Map<string, TechIconName>([
     filter: none;
   }
 
-  /* ---- Información ---- */
-  .project__info {
-    display: grid;
-    grid-template-areas:
-      'index'
-      'title'
-      'text'
-      'tags'
-      'cta';
-    justify-items: start;
-    gap: clamp(0.7rem, 2vh, 1.1rem);
-  }
-
-  /* Número grande en contorno, como el nombre del inicio */
-  .project__index {
-    grid-area: index;
-    display: flex;
-    align-items: baseline;
-    gap: 0.6rem;
-    color: var(--ink-faint);
-    font-family: var(--font-display);
-    font-size: var(--text-xs);
-    letter-spacing: var(--tracking);
-  }
-
-  .project__num {
-    font-family: 'Orbitron Outline', var(--font-display);
-    font-size: clamp(2.5rem, 1.5rem + 4vh, 4.5rem);
-    font-weight: 900;
-    line-height: 1;
-    letter-spacing: 0.02em;
-    color: transparent;
-    -webkit-text-stroke: 1px var(--ink);
+  .project > :not(.project__media) {
+    margin-inline: 0.35rem;
   }
 
   .project__title {
-    grid-area: title;
+    align-self: end;
     font-family: var(--font-display);
-    font-size: clamp(1.15rem, 0.8rem + 1.3vmin, 1.75rem);
+    font-size: clamp(0.95rem, 0.75rem + 0.6vmin, 1.2rem);
     font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: 0.03em;
+    line-height: 1.25;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
   }
 
@@ -214,25 +190,23 @@ const techIcons = new Map<string, TechIconName>([
 
   .project:has(.project__link:focus-visible) {
     outline: 2px solid var(--ink);
-    outline-offset: 6px;
+    outline-offset: -3px;
   }
 
   .project__text {
-    grid-area: text;
-    max-width: 40ch;
     color: var(--ink-muted);
+    font-size: var(--text-sm);
+    line-height: 1.5;
   }
 
-  /* Por encima del enlace que cubre el proyecto, para que se vea el nombre al pasar el ratón */
+  /* Por encima del enlace que cubre la ficha, para que se vea el nombre al pasar el ratón */
   .project__tags {
-    grid-area: tags;
     position: relative;
     z-index: 2;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.6rem 1.25rem;
-    padding-block: 0.25rem;
+    gap: 0.6rem 1.1rem;
   }
 
   /* Logos sueltos, sin marco */
@@ -246,113 +220,80 @@ const techIcons = new Map<string, TechIconName>([
     color: var(--ink);
   }
 
-  .project__tag {
-    color: var(--ink-muted);
+  .project__tag,
+  .project__cta,
+  .project__status {
     font-family: var(--font-display);
     font-size: var(--text-xs);
     letter-spacing: var(--tracking);
     text-transform: uppercase;
+  }
+
+  .project__tag {
+    color: var(--ink-muted);
   }
 
   .project__cta {
-    grid-area: cta;
-    margin-top: 0.4rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+    padding-top: 0.25rem;
+    color: var(--ink);
   }
 
-  .project:hover .project__cta {
-    --btn-bg: var(--btn-hover);
-  }
-
-  /* Proyectos sin enlace: etiqueta en el sitio del botón */
+  /* Proyectos sin enlace: etiqueta en el sitio del enlace */
   .project__status {
-    justify-self: start;
-    padding: 0.7em 1.2em;
+    padding: 0.35em 0.8em;
     border: 1px solid var(--line-strong);
     color: var(--ink-muted);
-    font-family: var(--font-display);
-    font-size: var(--text-xs);
-    letter-spacing: var(--tracking);
-    text-transform: uppercase;
     white-space: nowrap;
   }
 
-  /* ---- Tablet y móvil: imagen arriba, información debajo ---- */
-  @media (max-width: 899px) {
+  /* Pantalla ancha pero baja: la imagen pasa a la izquierda de cada ficha */
+  @media (min-width: 700px) and (max-height: 699px) {
+    .projects {
+      grid-template-rows: auto;
+    }
+
     .project {
-      grid-template-columns: minmax(0, 1fr);
-      gap: clamp(0.75rem, 2.2vh, 1.25rem);
+      grid-row: auto;
+      width: 34rem;
+      grid-template-columns: 12.5rem minmax(0, 1fr);
+      grid-template-rows: auto auto auto auto;
+      align-content: center;
+      column-gap: 0.75rem;
+      padding-bottom: 0.75rem;
     }
 
-    .project :global(.project__image) {
-      height: clamp(6.5rem, 26vh, 18rem);
-    }
-  }
-
-  /* Tablet con poca altura (p. ej. en horizontal): imagen e información de nuevo en dos columnas */
-  @media (min-width: 700px) and (max-width: 899px) and (max-height: 820px) {
-    .project {
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-      gap: 1.5rem;
-    }
-
-    .project :global(.project__image) {
-      height: clamp(8rem, 42vh, 20rem);
-    }
-  }
-
-  /* Móvil: número y "Ver proyecto" en la misma línea para ahorrar altura */
-  @media (max-width: 699px) {
     .project__media {
-      --corner: 0.8rem;
-      padding: 0.4rem;
-    }
-
-    .project__tech :global(svg) {
-      width: 22px;
-      height: 22px;
+      grid-row: 1 / span 4;
+      align-self: stretch;
     }
 
     .project :global(.project__image) {
-      height: clamp(6rem, 20vh, 12rem);
-    }
-
-    .project__info {
-      grid-template-columns: minmax(0, 1fr) auto;
-      grid-template-areas:
-        'index cta'
-        'title title'
-        'text text'
-        'tags tags';
-      align-items: center;
-      gap: 0.55rem 1rem;
-    }
-
-    .project__num {
-      font-size: 1.9rem;
+      height: 100%;
     }
 
     .project__title {
-      font-size: 1rem;
+      align-self: start;
+    }
+  }
+
+  @media (max-width: 699px) {
+    .project :global(.project__image) {
+      height: clamp(5.5rem, 19vh, 11rem);
     }
 
     .project__text {
-      font-size: 0.9375rem;
+      font-size: 0.875rem;
       line-height: 1.45;
     }
+  }
 
-    /* El botón pasa a ser un enlace de texto */
-    .project__cta {
-      margin: 0;
-      padding: 0;
-      background: none;
-      color: var(--ink);
-      font-size: var(--text-xs);
-    }
-
-    .project__status {
-      justify-self: end;
-      padding: 0.4em 0.7em;
-      color: var(--ink-muted);
+  /* Móviles algo bajos: se quita la frase de entrada para dejar sitio a la ficha */
+  @media (max-width: 699px) and (max-height: 699px) {
+    .lead {
+      display: none;
     }
   }
 </style>

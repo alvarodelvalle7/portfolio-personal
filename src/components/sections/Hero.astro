@@ -1,6 +1,6 @@
 ---
 /**
- * Sección 1 · Inicio: nombre, a qué me dedico, botón "Ver proyectos" y redes.
+ * Sección 1 · Inicio: nombre, a qué me dedico, botón "Ver proyectos", redes y aviso de la rueda.
  * A la derecha, la foto de perfil recortada, fundida con el fondo negro.
  */
 import { Image } from 'astro:assets';
@@ -15,6 +15,7 @@ const hash = sectionHash(content, 'home');
 const [firstName, ...rest] = profile.name.split(' ');
 const lastName = rest.join(' ');
 const projectsHash = sectionHash(content, 'projects');
+const aboutHash = sectionHash(content, 'about');
 const contactHash = sectionHash(content, 'contact');
 ---
 
@@ -47,6 +48,15 @@ const contactHash = sectionHash(content, 'contact');
         <SocialIcons />
       </div>
     </div>
+
+    <a class="hero__hint label" href={`#${aboutHash}`}>
+      <svg class="hero__mouse" viewBox="0 0 20 30" width="16" height="24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <rect x="1" y="1" width="18" height="28" rx="9"></rect>
+        <path class="hero__wheel" d="M10 7v5" stroke-linecap="round"></path>
+      </svg>
+      <span class="hero__hint-wheel">{hero.hintWheel}</span>
+      <span class="hero__hint-touch">{hero.hintTouch}</span>
+    </a>
 
     <a class="hero__contact label" href={`#${contactHash}`}>{ui.contactSide}</a>
   </div>
@@ -129,13 +139,48 @@ const contactHash = sectionHash(content, 'contact');
     font-weight: 600;
   }
 
-  /* ---------- Pista para avanzar: rueda en escritorio, swipe en pantallas táctiles ---------- */
   /* Botón y redes en la misma línea */
   .hero__actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 0.75rem 1.25rem;
+  }
+
+  /* ---------- Pista para avanzar: rueda en escritorio, swipe en pantallas táctiles ---------- */
+  .hero__hint {
+    position: absolute;
+    left: var(--gutter);
+    bottom: clamp(1rem, 4vh, 2.5rem);
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85rem;
+    color: var(--ink-muted);
+    text-decoration: none;
+  }
+
+  .hero__hint:hover {
+    color: var(--ink);
+  }
+
+  .hero__hint-touch {
+    display: none;
+  }
+
+  @media (hover: none), (pointer: coarse) {
+    .hero__hint-wheel,
+    .hero__mouse {
+      display: none;
+    }
+
+    .hero__hint-touch {
+      display: inline;
+    }
+  }
+
+  :global(html:not(.fp)) .hero__hint {
+    display: none;
   }
 
   /* ---------- "Contacto" en vertical, en el borde derecho ---------- */
@@ -153,6 +198,24 @@ const contactHash = sectionHash(content, 'contact');
 
   .hero__contact:hover {
     color: var(--ink);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__wheel {
+      animation: wheel 1.8s ease-in-out infinite;
+    }
+  }
+
+  @keyframes wheel {
+    0%,
+    100% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    60% {
+      transform: translateY(5px);
+      opacity: 0.2;
+    }
   }
 
   /* En pantallas bajas se quita el enlace vertical */

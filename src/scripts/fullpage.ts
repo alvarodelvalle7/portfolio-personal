@@ -2,17 +2,18 @@
  * Navegación de una sola pantalla (RF1).
  *
  * Usa Swiper en vertical con:
- *  - Mousewheel: un giro de rueda = una sección; `thresholdTime` ignora giros durante la transición.
+ *  - Rueda y trackpad (código propio, más abajo): la transición avanza al ritmo del scroll y,
+ *    al soltar, se completa sola. Como mucho una sección por gesto.
  *  - Keyboard: flechas arriba/abajo y AvPág/RePág.
  *  - Touch (incluido en Swiper): swipe vertical en móvil.
  *  - HashNavigation: la URL cambia con la sección (#proyectos) y un enlace a #x lleva a esa sección.
- *    Por eso el menú y los puntos laterales son simples enlaces <a href="#x">.
- *  - EffectCreative: la sección actual sale (sube, se reduce y se funde) y entra la siguiente.
+ *    Por eso el menú es una lista de enlaces <a href="#x">.
+ *  - EffectCreative: la sección actual crece y se desvanece mientras la siguiente aparece desde atrás.
  *
  * En pantallas muy bajas (STATIC_MODE_QUERY) se desactiva y la web se recorre con scroll normal.
  */
 import Swiper from 'swiper';
-import { EffectCreative, HashNavigation, Keyboard, Mousewheel } from 'swiper/modules';
+import { EffectCreative, HashNavigation, Keyboard } from 'swiper/modules';
 import { STATIC_MODE_QUERY, TRANSITION_MS } from './config';
 
 export interface SectionChangeDetail {
@@ -37,7 +38,7 @@ export function initFullpage(container: HTMLElement): void {
   let observer: IntersectionObserver | null = null;
   let current = -1;
 
-  /** Marca la sección visible y avisa al menú y a los puntos. */
+  /** Marca la sección visible y avisa al menú. */
   const setCurrent = (index: number) => {
     if (index === current || index < 0) return;
     current = index;
@@ -49,13 +50,64 @@ export function initFullpage(container: HTMLElement): void {
 
   const indexFromHash = () => hashes.indexOf(decodeURIComponent(location.hash.slice(1)));
 
+  // ---------- Rueda y trackpad ----------
+  const WHEEL_DISTANCE = 0.6; // fracción de la altura de pantalla que hay que girar para un cambio entero
+  const SNAP_AFTER_MS = 140; // sin giros durante este tiempo, la transición se completa sola
+  const QUIET_MS = 180; // tras cambiar, hay que dejar de girar (la inercia del trackpad no salta otra)
+  let progress = 0; // avance del gesto: de -1 (sección anterior) a 1 (siguiente)
+  let locked = false;
+  let snapTimer = 0;
+  let quietTimer = 0;
+
+  /** Completa el cambio hacia donde se estaba girando. */
+  const finishGesture = () => {
+    clearTimeout(snapTimer);
+    const direction = Math.sign(progress);
+    progress = 0;
+    if (!swiper || !direction) return;
+    locked = true;
+    swiper.slideTo(swiper.activeIndex + direction);
+  };
+
+  const onWheel = (e: WheelEvent) => {
+    if (!swiper || e.ctrlKey) return; // Ctrl + rueda es el zoom del navegador
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    // Un cuadro de texto con scroll propio se desplaza normal hasta llegar a su borde
+    const box = (e.target as Element).closest('textarea');
+    if (box && (e.deltaY > 0 ? box.scrollTop + box.clientHeight < box.scrollHeight - 1 : box.scrollTop > 0)) return;
+    e.preventDefault();
+
+    clearTimeout(quietTimer);
+    quietTimer = window.setTimeout(() => (locked = false), QUIET_MS);
+    if (locked || swiper.animating) return;
+
+    const delta = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaY; // Firefox puede dar líneas en vez de píxeles
+    progress = Math.max(-1, Math.min(1, progress + delta / (swiper.height * WHEEL_DISTANCE)));
+    const index = swiper.activeIndex;
+    const target = index + Math.sign(progress);
+    if (target < 0 || target >= sections.length) {
+      progress = 0;
+      return;
+    }
+    if (reducedMotion.matches) return finishGesture(); // sin animación intermedia
+
+    // La transición se ve en el punto exacto al que se ha girado
+    const from = -swiper.snapGrid[index];
+    swiper.setTransition(0);
+    swiper.setTranslate(from + (-swiper.snapGrid[target] - from) * Math.abs(progress));
+
+    clearTimeout(snapTimer);
+    if (Math.abs(progress) >= 1) finishGesture();
+    else snapTimer = window.setTimeout(finishGesture, SNAP_AFTER_MS);
+  };
+
   // ---------- Modo pantalla completa ----------
   const enableFullpage = () => {
     html.classList.add('fp');
     current = -1;
 
     swiper = new Swiper(container, {
-      modules: [Mousewheel, Keyboard, HashNavigation, EffectCreative],
+      modules: [Keyboard, HashNavigation, EffectCreative],
       direction: 'vertical',
       wrapperClass: 'fullpage__track',
       slideClass: 'section',
@@ -68,30 +120,32 @@ export function initFullpage(container: HTMLElement): void {
       effect: 'creative',
       creativeEffect: {
         limitProgress: 1,
-        prev: { translate: [0, '-6%', 0], scale: 0.96, opacity: 0 },
-        next: { translate: [0, '12%', 0], opacity: 0 },
-      },
-      mousewheel: {
-        forceToAxis: true,
-        thresholdDelta: 4,
-        thresholdTime: TRANSITION_MS,
+        prev: { translate: [0, 0, 0], scale: 1.3, opacity: 0 },
+        next: { translate: [0, 0, 0], scale: 0.82, opacity: 0 },
       },
       keyboard: { enabled: true, onlyInViewport: false, pageUpDown: true },
       hashNavigation: { watchState: true },
       on: {
         slideChange: (s) => setCurrent(s.activeIndex),
+        // Fundido algo más rápido que el zoom, para que los dos textos no se mezclen a medio camino
+        setTranslate: (s) => {
+          s.slides.forEach((slide) => {
+            const distance = Math.min(Math.abs((slide as HTMLElement & { progress: number }).progress), 1);
+            slide.style.opacity = String(Math.max(0, 1 - distance * 1.35));
+          });
+        },
       },
     });
 
-    html.classList.add('fp-ready');
-    // Doble frame: el navegador pinta el estado oculto antes de lanzar la entrada escalonada
-    requestAnimationFrame(() => requestAnimationFrame(() => swiper && setCurrent(swiper.activeIndex)));
+    container.addEventListener('wheel', onWheel, { passive: false });
+    setCurrent(swiper.activeIndex);
   };
 
   const disableFullpage = () => {
+    container.removeEventListener('wheel', onWheel);
     swiper?.destroy(true, true);
     swiper = null;
-    html.classList.remove('fp', 'fp-ready');
+    html.classList.remove('fp');
   };
 
   // ---------- Modo página con scroll (pantallas muy bajas) ----------

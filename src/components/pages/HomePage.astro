@@ -2,11 +2,10 @@
 /**
  * Portada (la usan / en español y /en/ en inglés; el idioma sale de la ruta):
  * una sola pantalla con 6 secciones que cambian con la rueda, el teclado,
- * los puntos laterales, el menú o un swipe (ver src/scripts/fullpage.ts).
+ * el menú o un swipe (ver src/scripts/fullpage.ts).
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../Header.astro';
-import SectionDots from '../SectionDots.astro';
 import Hero from '../sections/Hero.astro';
 import About from '../sections/About.astro';
 import Services from '../sections/Services.astro';
@@ -17,7 +16,6 @@ import Contact from '../sections/Contact.astro';
 
 <BaseLayout page="home" fullpage>
   <Header />
-  <SectionDots />
 
   <main class="fullpage" data-fullpage>
     <!-- Aquí dentro solo puede haber secciones: Swiper cuenta los hijos para saber qué sección es cada una.

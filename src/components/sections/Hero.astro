@@ -1,9 +1,10 @@
 ---
 /**
- * Sección 1 · Inicio: nombre, a qué me dedico, botón "Ver proyectos" y pista de la rueda.
+ * Sección 1 · Inicio: nombre, a qué me dedico, botón "Ver proyectos" y redes.
  * A la derecha, la foto de perfil recortada, fundida con el fondo negro.
  */
 import { Image } from 'astro:assets';
+import SocialIcons from '../SocialIcons.astro';
 import photo from '../../assets/perfil.png';
 import { getContent, sectionHash } from '../../i18n';
 
@@ -14,7 +15,6 @@ const hash = sectionHash(content, 'home');
 const [firstName, ...rest] = profile.name.split(' ');
 const lastName = rest.join(' ');
 const projectsHash = sectionHash(content, 'projects');
-const aboutHash = sectionHash(content, 'about');
 const contactHash = sectionHash(content, 'contact');
 ---
 
@@ -42,19 +42,11 @@ const contactHash = sectionHash(content, 'contact');
         <strong>{profile.role}.</strong>
         {hero.tagline}
       </p>
-      <div data-reveal style="--i: 3">
+      <div class="hero__actions" data-reveal style="--i: 3">
         <a class="btn" href={`#${projectsHash}`}>{hero.cta}</a>
+        <SocialIcons />
       </div>
     </div>
-
-    <a class="hero__hint label" href={`#${aboutHash}`}>
-      <svg class="hero__mouse" viewBox="0 0 20 30" width="16" height="24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-        <rect x="1" y="1" width="18" height="28" rx="9"></rect>
-        <path class="hero__wheel" d="M10 7v5" stroke-linecap="round"></path>
-      </svg>
-      <span class="hero__hint-wheel">{hero.hintWheel}</span>
-      <span class="hero__hint-touch">{hero.hintTouch}</span>
-    </a>
 
     <a class="hero__contact label" href={`#${contactHash}`}>{ui.contactSide}</a>
   </div>
@@ -71,7 +63,7 @@ const contactHash = sectionHash(content, 'contact');
     position: absolute;
     top: calc(var(--header-h) + 0.5rem);
     bottom: 0;
-    right: clamp(var(--dots-space), 9vw, 9rem);
+    right: clamp(var(--gutter), 9vw, 9rem);
     aspect-ratio: 758 / 1434;
     pointer-events: none;
   }
@@ -138,45 +130,18 @@ const contactHash = sectionHash(content, 'contact');
   }
 
   /* ---------- Pista para avanzar: rueda en escritorio, swipe en pantallas táctiles ---------- */
-  .hero__hint {
-    position: absolute;
-    left: var(--gutter);
-    bottom: clamp(1rem, 4vh, 2.5rem);
-    z-index: 1;
-    display: inline-flex;
+  /* Botón y redes en la misma línea */
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 0.85rem;
-    color: var(--ink-muted);
-    text-decoration: none;
-  }
-
-  .hero__hint:hover {
-    color: var(--ink);
-  }
-
-  .hero__hint-touch {
-    display: none;
-  }
-
-  @media (hover: none), (pointer: coarse) {
-    .hero__hint-wheel,
-    .hero__mouse {
-      display: none;
-    }
-
-    .hero__hint-touch {
-      display: inline;
-    }
-  }
-
-  :global(html:not(.fp)) .hero__hint {
-    display: none;
+    gap: 0.75rem 1.25rem;
   }
 
   /* ---------- "Contacto" en vertical, en el borde derecho ---------- */
   .hero__contact {
     position: absolute;
-    right: max(var(--gutter), var(--dots-space));
+    right: var(--gutter);
     bottom: clamp(1rem, 4vh, 2.5rem);
     z-index: 1;
     writing-mode: vertical-rl;
@@ -190,25 +155,7 @@ const contactHash = sectionHash(content, 'contact');
     color: var(--ink);
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .hero__wheel {
-      animation: wheel 1.8s ease-in-out infinite;
-    }
-  }
-
-  @keyframes wheel {
-    0%,
-    100% {
-      transform: translateY(0);
-      opacity: 1;
-    }
-    60% {
-      transform: translateY(5px);
-      opacity: 0.2;
-    }
-  }
-
-  /* En pantallas bajas el enlace vertical chocaría con el indicador de secciones */
+  /* En pantallas bajas se quita el enlace vertical */
   @media (max-height: 699px) {
     .hero__contact {
       display: none;

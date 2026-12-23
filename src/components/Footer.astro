@@ -1,5 +1,6 @@
 ---
-/** Footer: copyright y privacidad (las redes están en la cabecera). En la portada va dentro de la sección de contacto. */
+/** Footer: copyright, privacidad y redes. En la portada va dentro de la sección de contacto. */
+import SocialIcons from './SocialIcons.astro';
 import { getContent, pageUrl, toLang } from '../i18n';
 
 const { privacy, profile } = getContent(Astro.currentLocale);
@@ -10,6 +11,7 @@ const year = new Date().getFullYear();
 <footer class="footer">
   <p>© {year} {profile.name}</p>
   <a href={pageUrl('privacy', toLang(Astro.currentLocale))}>{privacy.title}</a>
+  <SocialIcons class="footer__socials" />
 </footer>
 
 <style>
@@ -36,9 +38,27 @@ const year = new Date().getFullYear();
     color: var(--ink);
   }
 
+  .footer :global(.footer__socials) {
+    margin-left: auto;
+  }
+
+  .footer :global(.social-icons__link) {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  /* Móvil: copyright y privacidad en dos líneas a la izquierda, redes a la derecha (no suma altura) */
   @media (max-width: 599px) {
     .footer {
-      gap: 0.25rem 1.25rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 0.25rem 0.75rem;
+    }
+
+    .footer :global(.footer__socials) {
+      grid-column: 2;
+      grid-row: 1 / span 2;
     }
   }
 </style>

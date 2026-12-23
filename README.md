@@ -41,9 +41,10 @@ Mientras esté vacío, el formulario abre el programa de correo del visitante co
 
 ## Cómo funciona la navegación
 
-- [src/scripts/fullpage.ts](src/scripts/fullpage.ts): Swiper vertical con rueda, teclado (flechas, AvPág/RePág),
-  swipe, puntos laterales y menú. La URL cambia con la sección (`#proyectos`) y los giros de rueda
-  durante la transición (0,8 s) se ignoran. Con "reducir movimiento" el cambio es instantáneo.
+- [src/scripts/fullpage.ts](src/scripts/fullpage.ts): Swiper vertical. La sección actual crece y se desvanece
+  mientras aparece la siguiente; con rueda o trackpad la transición avanza al ritmo del scroll y se completa
+  sola, como mucho una sección por gesto. También teclado (flechas, AvPág/RePág), swipe y menú. La URL cambia
+  con la sección (`#proyectos`). Con "reducir movimiento" el cambio es instantáneo.
 - En pantallas de menos de 500 px de alto (móvil en horizontal, zoom alto), de menos de 540 px en
   móvil o de menos de 580 px con ancho de tablet, la web pasa a ser una página normal con scroll, porque ahí el contenido no
   cabe en una sola pantalla. El valor está en [src/scripts/config.ts](src/scripts/config.ts).
@@ -69,7 +70,7 @@ Mientras esté vacío, el formulario abre el programa de correo del visitante co
 src/
 ├── data/          # contenido: textos y proyectos
 ├── assets/        # imágenes que Astro optimiza y la fuente del texto en contorno (fonts/)
-├── components/    # cabecera, puntos, footer, logo…, sections/ (las 6 secciones) y pages/ (portada y privacidad)
+├── components/    # cabecera, footer, logo…, sections/ (las 6 secciones) y pages/ (portada y privacidad)
 ├── layouts/       # <head> con SEO, Open Graph y fuentes (Orbitron y Exo 2)
 ├── pages/         # rutas: index y privacidad en español, en/ en inglés
 ├── scripts/       # navegación, pestañas, carrusel y formulario

@@ -40,7 +40,6 @@ export const ui = {
   navLabel: 'Secciones',
   menu: 'Menú',
   backHome: 'Volver al inicio',
-  dotsLabel: 'Indicador de secciones',
   newTab: '(se abre en una pestaña nueva)',
   techListLabel: 'Tecnologías',
   contactSide: 'Contacto',
@@ -64,8 +63,6 @@ export const hero = {
   // Debajo del nombre: a qué me dedico (el puesto sale de `profile.role`)
   tagline: 'Creo aplicaciones web y multiplataforma a medida, de la idea a la puesta en marcha.',
   cta: 'Ver proyectos',
-  hintWheel: 'Gira la rueda para avanzar',
-  hintTouch: 'Desliza hacia arriba para avanzar',
 };
 
 export const about = {

@@ -4,10 +4,9 @@
  * logo a la izquierda, menú en mayúsculas espaciadas y redes a la derecha.
  * Tiene fondo propio para que nada se lea por debajo (por ejemplo la foto del inicio).
  * En la página de privacidad (variant="page") solo muestra "Volver al inicio".
- * A la derecha: idioma (ES / EN), modo claro u oscuro y redes.
+ * A la derecha: idioma (ES / EN) y modo claro u oscuro.
  */
 import Logo from './Logo.astro';
-import SocialIcons from './SocialIcons.astro';
 import { getContent, languages, otherLang, pageUrl, toLang } from '../i18n';
 
 interface Props {
@@ -125,7 +124,6 @@ const flags = {
         </svg>
       </button>
 
-      <SocialIcons class="site-header__socials" />
     </div>
   </div>
 </header>
@@ -296,7 +294,7 @@ const flags = {
     color: var(--ink);
   }
 
-  /* ---- Herramientas de la derecha: idioma, tema y redes ---- */
+  /* ---- Herramientas de la derecha: idioma y tema ---- */
   .site-header__tools {
     display: flex;
     align-items: center;
@@ -387,11 +385,6 @@ const flags = {
     display: block;
   }
 
-  /* Separador fino entre tema y redes */
-  .site-header__tools :global(.site-header__socials) {
-    padding-left: 0.75rem;
-    border-left: 1px solid var(--line);
-  }
 
   /* ---- Menú: mayúsculas pequeñas y espaciadas, como en la referencia ---- */
   .site-nav__list {
@@ -504,7 +497,7 @@ const flags = {
   }
 
   /* Móvil y tablet: menú desplegable */
-  @media (max-width: 1279px) {
+  @media (max-width: 1099px) {
     .site-nav {
       order: 3;
     }
@@ -574,12 +567,6 @@ const flags = {
       white-space: nowrap;
     }
 
-    .site-header__tools :global(.site-header__socials) {
-      padding-left: 0.25rem;
-      border-left: 0;
-    }
-
-    .site-header__tools :global(.social-icons__link),
     .theme-toggle {
       width: 2.1rem;
     }

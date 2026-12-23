@@ -30,7 +30,6 @@ export const ui = {
   navLabel: 'Sections',
   menu: 'Menu',
   backHome: 'Back to home',
-  dotsLabel: 'Section indicator',
   newTab: '(opens in a new tab)',
   techListLabel: 'Technologies',
   contactSide: 'Contact',
@@ -45,8 +44,6 @@ export const ui = {
 export const hero = {
   tagline: 'I build custom web and cross-platform apps, from the first idea to launch.',
   cta: 'See projects',
-  hintWheel: 'Scroll to continue',
-  hintTouch: 'Swipe up to continue',
 };
 
 export const about = {

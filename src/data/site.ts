@@ -52,11 +52,11 @@ export const ui = {
   carouselService: 'servicio',
 };
 
-/** Redes sociales (pendiente: poner las URL de tus perfiles). */
+/** Redes sociales. */
 export const socials = [
-  { label: 'LinkedIn', url: 'https://www.linkedin.com/' },
+  { label: 'LinkedIn', url: 'https://www.linkedin.com/in/alvaro-del-valle-2a43062b1' },
   { label: 'GitHub', url: 'https://github.com/alvarodelvalle7' },
-  { label: 'Instagram', url: 'https://www.instagram.com/' },
+  { label: 'Instagram', url: 'https://www.instagram.com/delvalle_7/' },
 ];
 
 export const hero = {

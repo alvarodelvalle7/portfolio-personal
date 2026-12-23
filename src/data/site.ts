@@ -9,8 +9,8 @@ export const profile = {
   name: 'Alvaro del Valle',
   initials: 'AV',
   role: 'Desarrollador de software',
-  // Email público de contacto (pendiente: sustituir por el real).
-  email: 'hola@ejemplo.com',
+  // Email público de contacto (dedicado a la web).
+  email: 'avn.dev.zgz@gmail.com',
 };
 
 export const seo = {

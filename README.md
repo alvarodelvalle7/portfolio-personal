@@ -37,7 +37,8 @@ Las imágenes se optimizan solas al compilar (WebP, varios tamaños y carga dife
 
 En `contact.formEndpoint` (src/data/site.ts) va la URL a la que se envía el formulario como JSON
 (`name`, `email`, `message`). Sirve un servicio externo (por ejemplo Formspree) o una API propia con FastAPI.
-Mientras esté vacío, el formulario abre el programa de correo del visitante con el mensaje ya escrito.
+Ahora va a Formspree, que reenvía cada mensaje al email público. Si se deja vacío, el formulario abre el
+programa de correo del visitante con el mensaje ya escrito. Si cambias de servicio, actualiza la privacidad.
 
 ## Cómo funciona la navegación
 

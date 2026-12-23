@@ -120,7 +120,7 @@ export const contact = {
    * Sirve un servicio externo (p. ej. Formspree) o tu propia API (FastAPI).
    * Si está vacía, el formulario abre el programa de correo con el mensaje ya escrito.
    */
-  formEndpoint: '',
+  formEndpoint: 'https://formspree.io/f/maejlvqe',
   mailSubject: 'Contacto desde la web',
   tabForm: 'Escríbeme',
   tabOther: 'Otras vías',
@@ -153,7 +153,8 @@ export const privacy = {
     {
       title: 'Protección de datos',
       paragraphs: [
-        'Cuando me escribes desde el formulario de contacto o por email, trato tu nombre, tu email y tu mensaje con una única finalidad: responder a tu consulta. La base legal es tu consentimiento al enviarme el mensaje. No cedo tus datos a terceros salvo obligación legal y los conservo solo mientras dure la conversación.',
+        'Cuando me escribes desde el formulario de contacto o por email, trato tu nombre, tu email y tu mensaje con una única finalidad: responder a tu consulta. La base legal es tu consentimiento al enviarme el mensaje. Los conservo solo mientras dure la conversación.',
+        'El formulario se envía a través de Formspree (Formspree, Inc.), un servicio que me hace llegar tu mensaje al correo y que trata los datos en Estados Unidos. Puedes leer su política de privacidad en {formspree}. Aparte de ese servicio y de mi proveedor de correo (Google), no cedo tus datos a terceros salvo obligación legal.',
         'Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a {email}. Si crees que no se han respetado, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).',
       ],
     },

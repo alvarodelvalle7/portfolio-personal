@@ -9,6 +9,15 @@ import Footer from '../Footer.astro';
 import { getContent } from '../../i18n';
 
 const { privacy, profile } = getContent(Astro.currentLocale);
+
+// Marcas que se pueden usar en los textos de privacidad y el enlace por el que se cambian
+const links: Record<string, { label: string; attrs: Record<string, string> }> = {
+  '{email}': { label: profile.email, attrs: { href: `mailto:${profile.email}` } },
+  '{formspree}': {
+    label: 'formspree.io/legal/privacy-policy',
+    attrs: { href: 'https://formspree.io/legal/privacy-policy/', target: '_blank', rel: 'noopener noreferrer' },
+  },
+};
 ---
 
 <BaseLayout title={`${privacy.title} | ${profile.name}`} description={privacy.description} page="privacy">
@@ -27,19 +36,14 @@ const { privacy, profile } = getContent(Astro.currentLocale);
       privacy.blocks.map((block) => (
         <>
           <h2 class="subheading">{block.title}</h2>
-          {block.paragraphs.map((text) => {
-            // {email} se convierte en un enlace a tu email
-            const [before, after] = text.split('{email}');
-            return after === undefined ? (
-              <p>{text}</p>
-            ) : (
-              <p>
-                {before}
-                <a href={`mailto:${profile.email}`}>{profile.email}</a>
-                {after}
-              </p>
-            );
-          })}
+          {block.paragraphs.map((text) => (
+            <p>
+              {text.split(/(\{email\}|\{formspree\})/).map((part) => {
+                const link = links[part];
+                return link ? <a {...link.attrs}>{link.label}</a> : part;
+              })}
+            </p>
+          ))}
         </>
       ))
     }

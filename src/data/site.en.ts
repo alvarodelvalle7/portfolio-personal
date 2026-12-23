@@ -95,7 +95,7 @@ export const technologies = {
 export const contact = {
   title: 'Contact',
   intro: 'Got an idea or need an internal tool? Tell me about it and I will get back to you as soon as I can.',
-  formEndpoint: '',
+  formEndpoint: 'https://formspree.io/f/maejlvqe',
   mailSubject: 'Message from the website',
   tabForm: 'Write to me',
   tabOther: 'Email',
@@ -123,7 +123,8 @@ export const privacy = {
     {
       title: 'Data protection',
       paragraphs: [
-        'When you write to me through the contact form or by email, I process your name, email and message for one purpose only: to answer you. The legal basis is the consent you give by sending the message. I do not share your data with third parties unless required by law, and I keep it only for as long as the conversation lasts.',
+        'When you write to me through the contact form or by email, I process your name, email and message for one purpose only: to answer you. The legal basis is the consent you give by sending the message. I keep your data only for as long as the conversation lasts.',
+        'The form is sent through Formspree (Formspree, Inc.), a service that delivers your message to my inbox and processes the data in the United States. You can read its privacy policy at {formspree}. Apart from that service and my email provider (Google), I do not share your data with third parties unless required by law.',
         'You can exercise your rights of access, rectification, erasure, objection, restriction and portability by writing to {email}. If you believe they have not been respected, you can file a complaint with the Spanish Data Protection Agency (aepd.es).',
       ],
     },

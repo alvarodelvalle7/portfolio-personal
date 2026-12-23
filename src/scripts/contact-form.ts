@@ -124,7 +124,8 @@ export function initContactForm(form: HTMLFormElement): void {
       const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(data),
+        // `_subject` es el asunto del correo que envía Formspree
+        body: JSON.stringify({ ...data, _subject: `${msg.mailSubject}: ${data.name}` }),
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       setStatus(msg.success, 'success');

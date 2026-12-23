@@ -1,15 +1,15 @@
 ---
-/** Footer: copyright y aviso legal (las redes están en la cabecera). En la portada va dentro de la sección de contacto. */
+/** Footer: copyright y privacidad (las redes están en la cabecera). En la portada va dentro de la sección de contacto. */
 import { getContent, pageUrl, toLang } from '../i18n';
 
-const { legal, profile } = getContent(Astro.currentLocale);
+const { privacy, profile } = getContent(Astro.currentLocale);
 
 const year = new Date().getFullYear();
 ---
 
 <footer class="footer">
   <p>© {year} {profile.name}</p>
-  <a href={pageUrl('legal', toLang(Astro.currentLocale))}>{legal.linkLabel}</a>
+  <a href={pageUrl('privacy', toLang(Astro.currentLocale))}>{privacy.title}</a>
 </footer>
 
 <style>

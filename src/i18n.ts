@@ -18,7 +18,7 @@ export function getContent(locale: string | undefined) {
 }
 
 export type Content = ReturnType<typeof getContent>;
-export type SectionKey = 'home' | 'about' | 'services' | 'projects' | 'technologies' | 'process' | 'contact';
+export type SectionKey = 'home' | 'about' | 'services' | 'projects' | 'technologies' | 'contact';
 
 /** Hash de una sección en el idioma de `content` (p. ej. 'about' → 'sobre-mi'). */
 export function sectionHash(content: Content, key: SectionKey): string {
@@ -28,7 +28,7 @@ export function sectionHash(content: Content, key: SectionKey): string {
 /** Páginas de la web y su ruta en cada idioma. */
 const routes = {
   home: { es: '', en: 'en/' },
-  legal: { es: 'aviso-legal/', en: 'en/legal-notice/' },
+  privacy: { es: 'privacidad/', en: 'en/privacy/' },
 } as const;
 export type Page = keyof typeof routes;
 

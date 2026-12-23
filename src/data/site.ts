@@ -31,7 +31,6 @@ export const sections = [
   { key: 'services', hash: 'servicios', label: 'Servicios' },
   { key: 'projects', hash: 'proyectos', label: 'Proyectos' },
   { key: 'technologies', hash: 'tecnologias', label: 'Tecnologías' },
-  { key: 'process', hash: 'proceso', label: 'Proceso' },
   { key: 'contact', hash: 'contacto', label: 'Contacto' },
 ];
 
@@ -141,17 +140,6 @@ export const technologies = {
   ],
 };
 
-export const process = {
-  title: 'Proceso de trabajo',
-  intro: 'Cuatro pasos, de la primera reunión a la entrega.',
-  steps: [
-    { title: 'Reunión', text: 'Hablamos de tu empresa o club, de lo que necesitas y de cómo trabajáis hoy.' },
-    { title: 'Propuesta', text: 'Te envío una propuesta con alcance, plazos y presupuesto cerrados.' },
-    { title: 'Desarrollo', text: 'Construyo la solución y te enseño avances cada poco tiempo.' },
-    { title: 'Entrega y soporte', text: 'La pongo en marcha, te explico cómo usarla y sigo disponible para ajustes.' },
-  ],
-};
-
 export const contact = {
   title: 'Contacto',
   intro: '¿Tienes una idea o necesitas una herramienta interna? Cuéntamela y te responderé lo antes posible.',
@@ -179,34 +167,22 @@ export const contact = {
 };
 
 /**
- * Aviso legal y privacidad (plantilla orientativa basada en la LSSI y el RGPD).
- * Completa los datos [pendientes] y revísalo antes de publicar la web de forma definitiva.
+ * Privacidad: qué se hace con los datos que llegan por el formulario.
+ * La web es solo un portfolio (sin actividad económica): no lleva aviso legal con NIF ni domicilio.
  * En los párrafos, {email} se sustituye por el enlace a tu email.
  */
-export const legal = {
-  title: 'Aviso legal y privacidad',
-  linkLabel: 'Aviso legal',
-  description: 'Aviso legal y privacidad de la web de Alvaro del Valle.',
-  ownerTitle: 'Titular de la web',
-  owner: [
-    { label: 'Nombre', value: 'Alvaro del Valle' },
-    { label: 'NIF', value: '[pendiente]' },
-    { label: 'Domicilio', value: '[pendiente]' },
-  ],
+export const privacy = {
+  title: 'Privacidad',
+  description: 'Privacidad de la web de Alvaro del Valle.',
+  ownerTitle: 'Responsable',
+  owner: [{ label: 'Nombre', value: 'Alvaro del Valle' }],
   emailLabel: 'Email',
   blocks: [
     {
-      title: 'Uso de la web',
-      paragraphs: [
-        'Esta web presenta mis servicios como desarrollador de software y algunos de mis proyectos. Los textos, el diseño y el código son propiedad de su titular, salvo que se indique lo contrario. Los enlaces a webs externas se ofrecen como referencia y no me hago responsable de su contenido.',
-      ],
-    },
-    {
       title: 'Protección de datos',
       paragraphs: [
-        'Cuando me escribes desde el formulario de contacto o por email, trato tu nombre, tu email y tu mensaje con una única finalidad: responder a tu consulta. La base legal es tu consentimiento al enviarme el mensaje. No cedo tus datos a terceros salvo obligación legal y los conservo solo mientras dure la conversación o la relación profesional.',
+        'Cuando me escribes desde el formulario de contacto o por email, trato tu nombre, tu email y tu mensaje con una única finalidad: responder a tu consulta. La base legal es tu consentimiento al enviarme el mensaje. No cedo tus datos a terceros salvo obligación legal y los conservo solo mientras dure la conversación.',
         'Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a {email}. Si crees que no se han respetado, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).',
-        '[pendiente: si usas un servicio externo para el formulario, indica aquí cuál y dónde guarda los datos.]',
       ],
     },
     {

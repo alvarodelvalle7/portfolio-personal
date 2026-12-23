@@ -1,30 +1,30 @@
 ---
 /**
- * Aviso legal y privacidad (enlazado desde el footer), en el idioma de la ruta.
- * Los textos están en `legal` de src/data/site.ts (español) y site.en.ts (inglés).
+ * Privacidad (enlazada desde el footer), en el idioma de la ruta.
+ * Los textos están en `privacy` de src/data/site.ts (español) y site.en.ts (inglés).
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../Header.astro';
 import Footer from '../Footer.astro';
 import { getContent } from '../../i18n';
 
-const { legal, profile } = getContent(Astro.currentLocale);
+const { privacy, profile } = getContent(Astro.currentLocale);
 ---
 
-<BaseLayout title={`${legal.title} | ${profile.name}`} description={legal.description} page="legal">
+<BaseLayout title={`${privacy.title} | ${profile.name}`} description={privacy.description} page="privacy">
   <Header variant="page" />
 
-  <main class="legal">
-    <h1 class="heading">{legal.title}</h1>
+  <main class="privacy">
+    <h1 class="heading">{privacy.title}</h1>
 
-    <h2 class="subheading">{legal.ownerTitle}</h2>
+    <h2 class="subheading">{privacy.ownerTitle}</h2>
     <ul>
-      {legal.owner.map((item) => <li>{item.label}: {item.value}</li>)}
-      <li>{legal.emailLabel}: <a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+      {privacy.owner.map((item) => <li>{item.label}: {item.value}</li>)}
+      <li>{privacy.emailLabel}: <a href={`mailto:${profile.email}`}>{profile.email}</a></li>
     </ul>
 
     {
-      legal.blocks.map((block) => (
+      privacy.blocks.map((block) => (
         <>
           <h2 class="subheading">{block.title}</h2>
           {block.paragraphs.map((text) => {
@@ -49,7 +49,7 @@ const { legal, profile } = getContent(Astro.currentLocale);
 </BaseLayout>
 
 <style>
-  .legal {
+  .privacy {
     max-width: 46rem;
     margin-inline: auto;
     padding: calc(var(--header-h) + 3rem) var(--gutter) 3rem;
@@ -57,21 +57,21 @@ const { legal, profile } = getContent(Astro.currentLocale);
     gap: 1rem;
   }
 
-  .legal h2 {
+  .privacy h2 {
     margin-top: 1.5rem;
   }
 
-  .legal p,
-  .legal li {
+  .privacy p,
+  .privacy li {
     color: var(--ink-muted);
   }
 
-  .legal ul {
+  .privacy ul {
     display: grid;
     gap: 0.25rem;
   }
 
-  .legal :global(.footer) {
+  .privacy :global(.footer) {
     margin-top: 2.5rem;
   }
 </style>

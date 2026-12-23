@@ -22,7 +22,6 @@ export const sections = [
   { key: 'services', hash: 'services', label: 'Services' },
   { key: 'projects', hash: 'projects', label: 'Projects' },
   { key: 'technologies', hash: 'technologies', label: 'Tech' },
-  { key: 'process', hash: 'process', label: 'Process' },
   { key: 'contact', hash: 'contact', label: 'Contact' },
 ];
 
@@ -120,17 +119,6 @@ export const technologies = {
   ],
 };
 
-export const process = {
-  title: 'How we work together',
-  intro: 'Four steps, from the first meeting to delivery.',
-  steps: [
-    { title: 'Meeting', text: 'We talk about your company or club, what you need and how you work today.' },
-    { title: 'Proposal', text: 'I send you a proposal with a fixed scope, timeline and budget.' },
-    { title: 'Development', text: 'I build the solution and show you progress regularly.' },
-    { title: 'Launch and support', text: 'I launch it, show you how to use it and stay available for changes.' },
-  ],
-};
-
 export const contact = {
   title: 'Contact',
   intro: 'Got an idea or need an internal tool? Tell me about it and I will get back to you as soon as I can.',
@@ -152,30 +140,18 @@ export const contact = {
   },
 };
 
-export const legal = {
-  title: 'Legal notice and privacy',
-  linkLabel: 'Legal notice',
-  description: 'Legal notice and privacy policy of Alvaro del Valle’s website.',
-  ownerTitle: 'Website owner',
-  owner: [
-    { label: 'Name', value: 'Alvaro del Valle' },
-    { label: 'Tax ID (NIF)', value: '[pending]' },
-    { label: 'Address', value: '[pending]' },
-  ],
+export const privacy = {
+  title: 'Privacy',
+  description: 'Privacy policy of Alvaro del Valle’s website.',
+  ownerTitle: 'Data controller',
+  owner: [{ label: 'Name', value: 'Alvaro del Valle' }],
   emailLabel: 'Email',
   blocks: [
     {
-      title: 'Use of this website',
-      paragraphs: [
-        'This website presents my services as a software developer and some of my projects. The texts, design and code belong to the owner unless stated otherwise. Links to external websites are provided for reference and I am not responsible for their content.',
-      ],
-    },
-    {
       title: 'Data protection',
       paragraphs: [
-        'When you write to me through the contact form or by email, I process your name, email and message for one purpose only: to answer you. The legal basis is the consent you give by sending the message. I do not share your data with third parties unless required by law, and I keep it only for as long as the conversation or the working relationship lasts.',
+        'When you write to me through the contact form or by email, I process your name, email and message for one purpose only: to answer you. The legal basis is the consent you give by sending the message. I do not share your data with third parties unless required by law, and I keep it only for as long as the conversation lasts.',
         'You can exercise your rights of access, rectification, erasure, objection, restriction and portability by writing to {email}. If you believe they have not been respected, you can file a complaint with the Spanish Data Protection Agency (aepd.es).',
-        '[pending: if you use an external service for the form, state here which one and where it stores the data.]',
       ],
     },
     {

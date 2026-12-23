@@ -3,7 +3,7 @@
  * Cabecera fija (RF2) al estilo del header de referencia:
  * logo a la izquierda, menú en mayúsculas espaciadas y redes a la derecha.
  * Tiene fondo propio para que nada se lea por debajo (por ejemplo la foto del inicio).
- * En la página de aviso legal (variant="page") solo muestra "Volver al inicio".
+ * En la página de privacidad (variant="page") solo muestra "Volver al inicio".
  * A la derecha: idioma (ES / EN), modo claro u oscuro y redes.
  */
 import Logo from './Logo.astro';
@@ -17,7 +17,7 @@ const { variant = 'home' } = Astro.props;
 const isHome = variant === 'home';
 const lang = toLang(Astro.currentLocale);
 const { profile, sections, ui } = getContent(lang);
-const page = isHome ? 'home' : 'legal';
+const page = isHome ? 'home' : 'privacy';
 // Hashes de las secciones en el otro idioma, en el mismo orden: al cambiar de idioma
 // se mantiene la sección en la que estás.
 const otherHashes = getContent(otherLang(lang)).sections.map((s) => s.hash);

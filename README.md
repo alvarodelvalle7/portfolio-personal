@@ -23,7 +23,7 @@ No hace falta tocar componentes:
 
 | Qué | Dónde |
 |---|---|
-| Textos en español: secciones, email, redes, SEO, aviso legal | [src/data/site.ts](src/data/site.ts) |
+| Textos en español: secciones, email, redes, SEO, privacidad | [src/data/site.ts](src/data/site.ts) |
 | Los mismos textos en inglés | [src/data/site.en.ts](src/data/site.en.ts) (misma estructura: cambia los dos) |
 | Proyectos (tarjetas del carrusel), con su texto `es` y `en` | [src/data/projects.ts](src/data/projects.ts) + imagen en `src/assets/projects/` |
 | Foto del inicio | [src/assets/perfil.png](src/assets/perfil.png): recorte con fondo transparente, vertical |
@@ -69,9 +69,9 @@ Mientras esté vacío, el formulario abre el programa de correo del visitante co
 src/
 ├── data/          # contenido: textos y proyectos
 ├── assets/        # imágenes que Astro optimiza y la fuente del texto en contorno (fonts/)
-├── components/    # cabecera, puntos, footer, logo…, sections/ (las 7 secciones) y pages/ (portada y aviso legal)
+├── components/    # cabecera, puntos, footer, logo…, sections/ (las 6 secciones) y pages/ (portada y privacidad)
 ├── layouts/       # <head> con SEO, Open Graph y fuentes (Orbitron y Exo 2)
-├── pages/         # rutas: index y aviso-legal en español, en/ en inglés
+├── pages/         # rutas: index y privacidad en español, en/ en inglés
 ├── scripts/       # navegación, pestañas, carrusel y formulario
 └── styles/        # tokens de color y tipografía, estilos comunes
 ```

@@ -19,7 +19,6 @@ export const seo = {
 export const sections = [
   { key: 'home', hash: 'home', label: 'Home' },
   { key: 'about', hash: 'about', label: 'About' },
-  { key: 'services', hash: 'services', label: 'Services' },
   { key: 'projects', hash: 'projects', label: 'Projects' },
   { key: 'technologies', hash: 'technologies', label: 'Tech' },
   { key: 'contact', hash: 'contact', label: 'Contact' },
@@ -38,7 +37,6 @@ export const ui = {
   themeToLight: 'Switch to light mode',
   themeToDark: 'Switch to dark mode',
   carouselProject: 'project',
-  carouselService: 'service',
   carouselTool: 'tool',
 };
 
@@ -69,28 +67,6 @@ export const about = {
     {
       title: 'Developer at Zebra Ventures',
       text: 'Where I am now: I am part of their software development team.',
-    },
-  ],
-};
-
-export const services = {
-  title: 'Services',
-  intro: 'Custom software for companies and clubs.',
-  items: [
-    {
-      icon: 'web',
-      title: 'Web app development',
-      text: 'Designing the interface, programming the server logic, storing the data and publishing it to use from the browser.',
-    },
-    {
-      icon: 'multiplatform',
-      title: 'Cross-platform app development',
-      text: 'One codebase becomes mobile and desktop apps: screens, logic and data are shared.',
-    },
-    {
-      icon: 'agent',
-      title: 'Agent skills',
-      text: 'Describing tasks step by step and connecting tools so an AI assistant can do them: query data or generate documents.',
     },
   ],
 };

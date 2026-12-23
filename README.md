@@ -72,7 +72,7 @@ Mientras esté vacío, el formulario abre el programa de correo del visitante co
 src/
 ├── data/          # contenido: textos y proyectos
 ├── assets/        # imágenes que Astro optimiza y la fuente del texto en contorno (fonts/)
-├── components/    # cabecera, footer, logo…, sections/ (las 6 secciones) y pages/ (portada y privacidad)
+├── components/    # cabecera, footer, logo…, sections/ (las 5 secciones) y pages/ (portada y privacidad)
 ├── layouts/       # <head> con SEO, Open Graph y fuentes (Orbitron y Exo 2)
 ├── pages/         # rutas: index y privacidad en español, en/ en inglés
 ├── scripts/       # navegación, pestañas, carrusel y formulario

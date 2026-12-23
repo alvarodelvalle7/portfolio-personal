@@ -28,7 +28,6 @@ export const seo = {
 export const sections = [
   { key: 'home', hash: 'inicio', label: 'Inicio' },
   { key: 'about', hash: 'sobre-mi', label: 'Sobre mí' },
-  { key: 'services', hash: 'servicios', label: 'Servicios' },
   { key: 'projects', hash: 'proyectos', label: 'Proyectos' },
   { key: 'technologies', hash: 'tecnologias', label: 'Tecnologías' },
   { key: 'contact', hash: 'contacto', label: 'Contacto' },
@@ -49,7 +48,6 @@ export const ui = {
   themeToDark: 'Cambiar a modo oscuro',
   // Nombre de cada elemento en los carruseles, para los lectores de pantalla
   carouselProject: 'proyecto',
-  carouselService: 'servicio',
   carouselTool: 'elemento',
 };
 
@@ -88,29 +86,6 @@ export const about = {
     {
       title: 'Desarrollador en Zebra Ventures',
       text: 'Mi etapa actual: formo parte de su equipo de desarrollo de software.',
-    },
-  ],
-};
-
-export const services = {
-  title: 'Servicios',
-  intro: 'Software a medida para empresas y clubes.',
-  // `icon`: dibujo que aparece sobre el título (ver src/components/sections/Services.astro)
-  items: [
-    {
-      icon: 'web',
-      title: 'Desarrollo de aplicaciones web',
-      text: 'Se diseña la interfaz, se programa la lógica del servidor, se guardan los datos y se publica para usarla desde el navegador.',
-    },
-    {
-      icon: 'multiplatform',
-      title: 'Desarrollo de aplicaciones multiplataforma',
-      text: 'Con una sola base de código se crean apps para móvil y escritorio: pantallas, lógica y datos compartidos.',
-    },
-    {
-      icon: 'agent',
-      title: 'Agent skills',
-      text: 'Se describen tareas paso a paso y se conectan herramientas para que un asistente de IA las haga: consultar datos o generar documentos.',
     },
   ],
 };

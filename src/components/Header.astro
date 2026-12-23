@@ -518,6 +518,21 @@ const flags = {
       padding: 0.75rem var(--gutter) 1.5rem;
       background: var(--bg);
       border-bottom: 1px solid var(--line);
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    /* En pantalla completa la cabecera deja ver el fondo de la web: el desplegable dibuja ese
+       mismo fondo, a pantalla entera y alineado con el de detrás, para que no se note el corte */
+    :global(.fp) .site-nav__list::before {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      left: 0;
+      top: calc(-1 * var(--header-h));
+      width: 100%;
+      height: 100dvh;
+      background: var(--page-bg);
     }
 
     .site-nav.is-open .site-nav__list {

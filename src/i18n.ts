@@ -18,7 +18,7 @@ export function getContent(locale: string | undefined) {
 }
 
 export type Content = ReturnType<typeof getContent>;
-export type SectionKey = 'home' | 'about' | 'services' | 'projects' | 'technologies' | 'contact';
+export type SectionKey = 'home' | 'about' | 'projects' | 'technologies' | 'contact';
 
 /** Hash de una sección en el idioma de `content` (p. ej. 'about' → 'sobre-mi'). */
 export function sectionHash(content: Content, key: SectionKey): string {

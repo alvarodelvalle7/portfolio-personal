@@ -1,14 +1,13 @@
 ---
 /**
  * Portada (la usan / en español y /en/ en inglés; el idioma sale de la ruta):
- * una sola pantalla con 6 secciones que cambian con la rueda, el teclado,
+ * una sola pantalla con 5 secciones que cambian con la rueda, el teclado,
  * el menú o un swipe (ver src/scripts/fullpage.ts).
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../Header.astro';
 import Hero from '../sections/Hero.astro';
 import About from '../sections/About.astro';
-import Services from '../sections/Services.astro';
 import Projects from '../sections/Projects.astro';
 import Technologies from '../sections/Technologies.astro';
 import Contact from '../sections/Contact.astro';
@@ -23,7 +22,6 @@ import Contact from '../sections/Contact.astro';
     <div class="fullpage__track">
       <Hero />
       <About />
-      <Services />
       <Projects />
       <Technologies />
       <Contact />

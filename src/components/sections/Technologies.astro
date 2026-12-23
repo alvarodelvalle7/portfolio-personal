@@ -1,13 +1,15 @@
 ---
 /**
  * Sección 5 · Tecnologías: una ficha por herramienta con su logo, el área en la que encaja
- * y para qué la uso. Escritorio: fichas en dos filas. Tablet, móvil o poca altura: filas compactas.
+ * y para qué la uso. Las fichas van en una sola fila; si no caben, se desplaza en horizontal
+ * (arrastrando, con las flechas o con la rueda).
  */
+import CarouselControls from '../CarouselControls.astro';
 import TechIcon, { type TechIconName } from '../TechIcon.astro';
 import { getContent, sectionHash } from '../../i18n';
 
 const content = getContent(Astro.currentLocale);
-const { technologies } = content;
+const { technologies, ui } = content;
 const hash = sectionHash(content, 'technologies');
 ---
 
@@ -18,29 +20,36 @@ const hash = sectionHash(content, 'technologies');
       <p class="lead" data-reveal style="--i: 1">{technologies.intro}</p>
     </header>
 
-    <ul class="stack">
-      {
-        technologies.items.map((tech, i) => (
-          <li class="tech" data-reveal style={`--i: ${i + 2}`}>
-            <TechIcon class="tech__mark" name={tech.icon as TechIconName} size={160} />
-            <TechIcon class="tech__icon" name={tech.icon as TechIconName} size={40} />
-            <div class="tech__head">
-              <h3 class="tech__name">{tech.name}</h3>
-              <p class="tech__area">{tech.area}</p>
-            </div>
-            <p class="tech__text">{tech.text}</p>
-          </li>
-        ))
-      }
-    </ul>
+    <div class="carousel" data-carousel data-carousel-auto data-carousel-wheel data-carousel-item={ui.carouselTool}>
+      <div class="swiper carousel__viewport">
+        <ul class="swiper-wrapper stack">
+          {
+            technologies.items.map((tech, i) => (
+              <li class="swiper-slide tech" data-reveal style={`--i: ${i + 2}`}>
+                <TechIcon class="tech__mark" name={tech.icon as TechIconName} size={160} />
+                <TechIcon class="tech__icon" name={tech.icon as TechIconName} size={40} />
+                <div class="tech__head">
+                  <h3 class="tech__name">{tech.name}</h3>
+                  <p class="tech__area">{tech.area}</p>
+                </div>
+                <p class="tech__text">{tech.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <CarouselControls />
+    </div>
   </div>
 </section>
 
 <style>
+  /* Una sola fila. La separación entre fichas la pone el carrusel. */
   .stack {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1rem clamp(0.75rem, 1.5vw, 1.25rem);
+    grid-auto-flow: column;
+    grid-auto-columns: max-content;
+    grid-template-rows: repeat(3, auto);
   }
 
   /* Ficha con esquinas de visor; al pasar el ratón el marco y el logo se encienden.
@@ -50,11 +59,13 @@ const hash = sectionHash(content, 'technologies');
     --corner: 0.9rem;
     --c: var(--line-strong);
     position: relative;
-    grid-row: span 3;
+    grid-row: 1 / span 3;
+    width: min(15.5rem, 76vw);
+    height: auto;
     display: grid;
     grid-template-rows: subgrid;
     overflow: hidden;
-    padding: clamp(0.9rem, 2vh, 1.4rem) clamp(1rem, 1.4vw, 1.4rem);
+    padding: clamp(1.1rem, 2.5vh, 1.6rem) clamp(1rem, 1.4vw, 1.4rem);
     border: 1px solid var(--line);
     background:
       linear-gradient(var(--c), var(--c)) top left / var(--corner) 1px,
@@ -74,7 +85,7 @@ const hash = sectionHash(content, 'technologies');
   .tech :global(.tech__icon) {
     width: clamp(2rem, 4.5vh, 2.6rem);
     height: auto;
-    margin-bottom: clamp(0.5rem, 2.5vh, 1.75rem);
+    margin-bottom: clamp(1.5rem, 7vh, 4.5rem);
     color: var(--ink-muted);
     transition: color 200ms;
   }
@@ -130,98 +141,5 @@ const hash = sectionHash(content, 'technologies');
     color: var(--ink-muted);
     font-size: var(--text-sm);
     line-height: 1.5;
-  }
-
-  /* Tablet, móvil o poca altura: filas con el logo a la izquierda, nombre y área
-     en una línea, descripción debajo. En dos columnas si hay ancho. */
-  @media (max-width: 1099px), (max-height: 819px) {
-    .stack {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0 2rem;
-    }
-
-    .tech {
-      grid-row: auto;
-      grid-template-columns: 1.75rem minmax(0, 1fr);
-      grid-template-rows: auto auto;
-      align-content: start;
-      gap: 0.15rem 0.9rem;
-      padding: clamp(0.5rem, 1.4vh, 0.85rem) 0;
-      border: 0;
-      border-bottom: 1px solid var(--line);
-      background: none;
-    }
-
-    .tech :global(.tech__icon) {
-      grid-row: span 2;
-      width: 1.6rem;
-      margin: 0.1rem 0 0;
-    }
-
-    .tech :global(.tech__mark) {
-      display: none;
-    }
-
-    .tech__head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 0.75rem;
-    }
-
-    .tech__name {
-      font-size: 0.9375rem;
-    }
-
-    .tech__area {
-      white-space: nowrap;
-    }
-
-    .tech__text {
-      padding-top: 0;
-      border-top: 0;
-      font-size: 0.875rem;
-      line-height: 1.45;
-    }
-  }
-
-  @media (max-width: 699px) {
-    .stack {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .tech {
-      padding-block: clamp(0.35rem, 0.8vh, 0.75rem);
-    }
-
-    .tech__text {
-      font-size: 0.8125rem;
-      line-height: 1.35;
-    }
-  }
-
-  /* Móviles algo bajos: se quita la frase de entrada para dejar sitio a las siete herramientas */
-  @media (max-width: 699px) and (max-height: 759px) {
-    .lead {
-      display: none;
-    }
-  }
-
-  /* Móviles bajos: solo caben nombre y área */
-  @media (max-width: 699px) and (max-height: 659px) {
-    .tech__text {
-      display: none;
-    }
-
-    .tech {
-      grid-template-rows: auto;
-      align-items: center;
-      padding-block: clamp(0.6rem, 1.8vh, 0.95rem);
-    }
-
-    .tech :global(.tech__icon) {
-      grid-row: auto;
-      margin: 0;
-    }
   }
 </style>

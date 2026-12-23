@@ -39,6 +39,7 @@ export const ui = {
   themeToDark: 'Switch to dark mode',
   carouselProject: 'project',
   carouselService: 'service',
+  carouselTool: 'tool',
 };
 
 export const hero = {

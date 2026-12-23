@@ -49,7 +49,9 @@ Mientras esté vacío, el formulario abre el programa de correo del visitante co
   móvil o de menos de 580 px con ancho de tablet, la web pasa a ser una página normal con scroll, porque ahí el contenido no
   cabe en una sola pantalla. El valor está en [src/scripts/config.ts](src/scripts/config.ts).
 - Cuando algo no cabe en la pantalla se usan pestañas ([src/scripts/tabs.ts](src/scripts/tabs.ts)) o
-  carrusel ([src/scripts/carousel.ts](src/scripts/carousel.ts)), nunca scroll.
+  carrusel ([src/scripts/carousel.ts](src/scripts/carousel.ts)), nunca scroll vertical.
+- Las tecnologías van en una fila de fichas: si no caben, se desplaza en horizontal. La rueda recorre la fila
+  y, al llegar al final, el siguiente giro cambia de sección (`data-carousel-wheel`).
 - Dentro de `.fullpage__track` (src/components/pages/HomePage.astro) solo puede haber secciones: los componentes de
   sección no llevan `<script>`, que Astro insertaría ahí.
 

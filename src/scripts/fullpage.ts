@@ -3,7 +3,8 @@
  *
  * Usa Swiper en vertical con:
  *  - Rueda y trackpad (código propio, más abajo): la transición avanza al ritmo del scroll y,
- *    al soltar, se completa sola. Como mucho una sección por gesto.
+ *    al soltar, se completa sola. Como mucho una sección por gesto. Si la sección tiene una fila
+ *    horizontal (data-carousel-wheel), la rueda la recorre antes de pasar de sección.
  *  - Keyboard: flechas arriba/abajo y AvPág/RePág.
  *  - Touch (incluido en Swiper): swipe vertical en móvil.
  *  - HashNavigation: la URL cambia con la sección (#proyectos) y un enlace a #x lleva a esa sección.
@@ -58,6 +59,8 @@ export function initFullpage(container: HTMLElement): void {
   let locked = false;
   let snapTimer = 0;
   let quietTimer = 0;
+  let onRow = false; // el gesto actual está recorriendo una fila horizontal
+  const ROW_SPEED = 2; // píxeles de fila por cada píxel de rueda
 
   /** Completa el cambio hacia donde se estaba girando. */
   const finishGesture = () => {
@@ -69,19 +72,41 @@ export function initFullpage(container: HTMLElement): void {
     swiper.slideTo(swiper.activeIndex + direction);
   };
 
+  /** Desplaza la fila. Devuelve false si cabe entera o ya está en el extremo. */
+  const moveRow = (row: Swiper, delta: number) => {
+    if (row.isLocked || (delta > 0 ? row.isEnd : row.isBeginning)) return false;
+    const target = Math.max(row.maxTranslate(), Math.min(row.minTranslate(), row.translate - delta));
+    row.translateTo(target, reducedMotion.matches ? 0 : 250);
+    row.updateActiveIndex(); // mantiene al día los puntos
+    row.updateSlidesClasses();
+    return true;
+  };
+
   const onWheel = (e: WheelEvent) => {
     if (!swiper || e.ctrlKey) return; // Ctrl + rueda es el zoom del navegador
-    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    const row = sections[swiper.activeIndex].querySelector<HTMLElement & { swiper?: Swiper }>(
+      '[data-carousel-wheel] .carousel__viewport',
+    )?.swiper;
+    const sideways = Math.abs(e.deltaX) > Math.abs(e.deltaY);
+    if (sideways && !row) return;
     // Un cuadro de texto con scroll propio se desplaza normal hasta llegar a su borde
     const box = (e.target as Element).closest('textarea');
     if (box && (e.deltaY > 0 ? box.scrollTop + box.clientHeight < box.scrollHeight - 1 : box.scrollTop > 0)) return;
     e.preventDefault();
 
     clearTimeout(quietTimer);
-    quietTimer = window.setTimeout(() => (locked = false), QUIET_MS);
+    quietTimer = window.setTimeout(() => (locked = onRow = false), QUIET_MS);
     if (locked || swiper.animating) return;
 
-    const delta = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaY; // Firefox puede dar líneas en vez de píxeles
+    const raw = sideways ? e.deltaX : e.deltaY;
+    const delta = e.deltaMode === 1 ? raw * 40 : raw; // Firefox puede dar líneas en vez de píxeles
+    if (row && !progress) {
+      if (moveRow(row, sideways ? delta : delta * ROW_SPEED)) {
+        onRow = true;
+        return;
+      }
+      if (onRow || sideways) return; // el gesto que llega al final de la fila no cambia de sección
+    }
     progress = Math.max(-1, Math.min(1, progress + delta / (swiper.height * WHEEL_DISTANCE)));
     const index = swiper.activeIndex;
     const target = index + Math.sign(progress);

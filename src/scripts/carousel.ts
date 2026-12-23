@@ -1,11 +1,13 @@
 /**
- * Carrusel horizontal (Swiper): proyectos siempre y servicios solo en móvil.
+ * Carrusel horizontal (Swiper): proyectos y tecnologías siempre, servicios solo en móvil.
  * Cuando hay más contenido del que cabe, se pasa con flechas, puntos o arrastrando,
  * en lugar de hacer scroll (requisito del funcional).
  *
  * Marcado: <div class="carousel" data-carousel data-carousel-item="proyecto" (o "project")
  *               data-carousel-media="(max-width: 699px)"   ← media opcional
- *               data-carousel-single>                      ← opcional: un elemento por pantalla
+ *               data-carousel-single                       ← opcional: un elemento por pantalla
+ *               data-carousel-auto                         ← opcional: fila de desplazamiento libre; el ancho lo pone el CSS
+ *               data-carousel-wheel>                       ← opcional: la rueda recorre la fila (ver fullpage.ts)
  *            <div class="swiper carousel__viewport"><ul class="swiper-wrapper">…</ul></div>
  *            <CarouselControls />
  *          </div>
@@ -13,7 +15,7 @@
  * el resto del tiempo el contenido se muestra con su maquetación normal.
  */
 import Swiper from 'swiper';
-import { A11y, Navigation, Pagination } from 'swiper/modules';
+import { A11y, FreeMode, Navigation, Pagination } from 'swiper/modules';
 import 'swiper/css';
 
 export function initCarousel(carousel: HTMLElement): void {
@@ -24,6 +26,7 @@ export function initCarousel(carousel: HTMLElement): void {
   const Item = item.charAt(0).toUpperCase() + item.slice(1);
   const Items = items.charAt(0).toUpperCase() + items.slice(1);
   const single = 'carouselSingle' in carousel.dataset;
+  const auto = 'carouselAuto' in carousel.dataset;
   const media = carousel.dataset.carouselMedia;
   const mq = media ? matchMedia(media) : null;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -33,15 +36,18 @@ export function initCarousel(carousel: HTMLElement): void {
     // La clase va antes de crear Swiper: así mide las tarjetas ya maquetadas como carrusel
     carousel.classList.add('is-carousel');
     swiper = new Swiper(viewport, {
-      modules: [Navigation, Pagination, A11y],
-      slidesPerView: single ? 1 : 1.08,
+      modules: [Navigation, Pagination, A11y, FreeMode],
+      slidesPerView: auto ? 'auto' : single ? 1 : 1.08,
       spaceBetween: single ? 48 : 16,
+      freeMode: auto,
       speed: reducedMotion.matches ? 0 : 450,
       grabCursor: true,
       watchOverflow: true, // si caben todos, se ocultan flechas y puntos
       breakpoints: single
         ? undefined
-        : {
+        : auto
+          ? { 700: { spaceBetween: 20 } }
+          : {
             640: { slidesPerView: 2, spaceBetween: 20 },
             1024: { slidesPerView: 3, spaceBetween: 24 },
           },

@@ -50,6 +50,7 @@ export const ui = {
   // Nombre de cada elemento en los carruseles, para los lectores de pantalla
   carouselProject: 'proyecto',
   carouselService: 'servicio',
+  carouselTool: 'elemento',
 };
 
 /** Redes sociales. */
